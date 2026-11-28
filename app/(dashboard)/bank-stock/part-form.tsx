@@ -67,22 +67,22 @@ export function PartForm({ part }: { part?: BankPart }) {
   }
 
   const fieldClass =
-    "mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20";
+    "mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
   return (
     <form className="grid gap-4 sm:grid-cols-2" onSubmit={submit}>
-      <label className="text-sm font-bold text-stone-700">
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
         Jenis part
         <input className={fieldClass} name="partType" defaultValue={part?.jenis_part} maxLength={100} required />
       </label>
-      <label className="text-sm font-bold text-stone-700">
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
         Kondisi
         <select className={fieldClass} name="condition" defaultValue={part?.kondisi ?? "Copotan"} required>
           <option value="New">New</option>
           <option value="Copotan">Copotan</option>
         </select>
       </label>
-      <label className="text-sm font-bold text-stone-700">
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
         {editing ? "Tambah stok" : "Stok awal"}
         <input
           className={fieldClass}
@@ -94,22 +94,22 @@ export function PartForm({ part }: { part?: BankPart }) {
           required
         />
       </label>
-      <label className="text-sm font-bold text-stone-700">
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
         Modal per unit
         <input className={fieldClass} name="unitCost" type="number" min="0" step="1" defaultValue={part?.modal_per_unit} required />
       </label>
-      <label className="text-sm font-bold text-stone-700 sm:col-span-2">
+      <label className="text-sm font-bold text-[var(--text-secondary)] sm:col-span-2">
         Sumber
         <input className={fieldClass} name="source" defaultValue={part?.sumber ?? ""} maxLength={200} />
       </label>
-      {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700 sm:col-span-2" role="alert">{error}</p>}
+      {error && <p className="rounded-lg bg-red-950/40 p-3 text-sm text-red-400 sm:col-span-2" role="alert">{error}</p>}
       <div className="flex flex-wrap justify-end gap-3 sm:col-span-2">
         {editing && (
-          <button className="rounded-lg px-4 py-2 font-bold text-red-700 hover:bg-red-50" type="button" onClick={remove} disabled={pending}>
+          <button className="rounded-lg px-4 py-2 font-bold text-red-400 hover:bg-red-950/40" type="button" onClick={remove} disabled={pending}>
             Hapus
           </button>
         )}
-        <button className="rounded-lg bg-stone-950 px-4 py-2 font-bold text-white hover:bg-amber-700 disabled:opacity-60" type="submit" disabled={pending}>
+        <button className="rounded-lg bg-[var(--brand-primary)] px-4 py-2 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)] disabled:opacity-60" type="submit" disabled={pending}>
           {pending ? "Menyimpan..." : editing ? "Simpan / restock" : "Tambah part"}
         </button>
       </div>

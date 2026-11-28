@@ -41,7 +41,7 @@ export function ActivityLogTable({ logs }: { logs: LogEntry[] }) {
       {/* Filter chips */}
       <div className="flex flex-wrap gap-2">
         <button
-          className={`rounded-full px-3 py-1 text-xs font-bold transition ${!currentFilter ? "bg-[#198929] text-white" : "bg-[#f7faf7] text-[#5e6b61] hover:bg-[#dde5de]"}`}
+          className={`rounded-full px-3 py-1 text-xs font-bold transition ${!currentFilter ? "bg-[var(--brand-primary)] text-white" : "bg-[var(--background)] text-[var(--text-secondary)] hover:bg-[var(--border)]"}`}
           onClick={() => setFilter("")}
         >
           Semua
@@ -49,7 +49,7 @@ export function ActivityLogTable({ logs }: { logs: LogEntry[] }) {
         {aksiTypes.map((a) => (
           <button
             key={a}
-            className={`rounded-full px-3 py-1 text-xs font-bold transition ${currentFilter === a ? "bg-[#198929] text-white" : "bg-[#f7faf7] text-[#5e6b61] hover:bg-[#dde5de]"}`}
+            className={`rounded-full px-3 py-1 text-xs font-bold transition ${currentFilter === a ? "bg-[var(--brand-primary)] text-white" : "bg-[var(--background)] text-[var(--text-secondary)] hover:bg-[var(--border)]"}`}
             onClick={() => setFilter(a)}
           >
             {aksiLabels[a] ?? a}
@@ -58,9 +58,9 @@ export function ActivityLogTable({ logs }: { logs: LogEntry[] }) {
       </div>
 
       {/* Table */}
-      <div className="mt-3 overflow-x-auto rounded-2xl border border-[#dde5de] bg-white">
+      <div className="mt-3 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-[#dde5de] bg-[#f7faf7] text-xs font-bold uppercase text-[#5e6b61]">
+          <thead className="border-b border-[var(--border)] bg-[var(--background)] text-xs font-bold uppercase text-[var(--text-secondary)]">
             <tr>
               <th className="px-4 py-3">Waktu</th>
               <th className="px-4 py-3">Aksi</th>
@@ -69,27 +69,27 @@ export function ActivityLogTable({ logs }: { logs: LogEntry[] }) {
               <th className="px-4 py-3 hidden sm:table-cell">Detail</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#dde5de]">
+          <tbody className="divide-y divide-[var(--border)]">
             {filteredLogs.length === 0 ? (
               <tr>
-                <td className="px-4 py-8 text-center text-[#5e6b61]" colSpan={5}>
+                <td className="px-4 py-8 text-center text-[var(--text-secondary)]" colSpan={5}>
                   Belum ada log aktivitas.
                 </td>
               </tr>
             ) : (
               filteredLogs.map((l) => (
-                <tr key={l.id_log} className="hover:bg-[#f7faf7]">
-                  <td className="whitespace-nowrap px-4 py-3 text-xs text-[#5e6b61]">{formatDate(l.created_at)}</td>
+                <tr key={l.id_log} className="hover:bg-[var(--background)]">
+                  <td className="whitespace-nowrap px-4 py-3 text-xs text-[var(--text-secondary)]">{formatDate(l.created_at)}</td>
                   <td className="px-4 py-3">
-                    <span className="rounded-full bg-[#f7faf7] px-2 py-0.5 text-xs font-bold text-[#172019]">
+                    <span className="rounded-full bg-[var(--background)] px-2 py-0.5 text-xs font-bold text-[var(--text-primary)]">
                       {aksiLabels[l.aksi] ?? l.aksi}
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="text-xs font-bold uppercase text-[#5e6b61]">{l.user_role}</span>
+                    <span className="text-xs font-bold uppercase text-[var(--text-secondary)]">{l.user_role}</span>
                   </td>
-                  <td className="max-w-32 truncate px-4 py-3 text-xs font-mono text-[#5e6b61]">{l.target ?? "-"}</td>
-                  <td className="hidden max-w-48 truncate px-4 py-3 text-xs text-[#5e6b61] sm:table-cell">
+                  <td className="max-w-32 truncate px-4 py-3 text-xs font-mono text-[var(--text-secondary)]">{l.target ?? "-"}</td>
+                  <td className="hidden max-w-48 truncate px-4 py-3 text-xs text-[var(--text-secondary)] sm:table-cell">
                     {l.detail ? JSON.stringify(l.detail) : "-"}
                   </td>
                 </tr>
@@ -98,7 +98,7 @@ export function ActivityLogTable({ logs }: { logs: LogEntry[] }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-[#5e6b61]">Menampilkan {filteredLogs.length} dari {logs.length} entri log.</p>
+      <p className="mt-2 text-xs text-[var(--text-secondary)]">Menampilkan {filteredLogs.length} dari {logs.length} entri log.</p>
     </section>
   );
 }

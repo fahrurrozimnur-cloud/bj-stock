@@ -48,13 +48,13 @@ export default async function KatalogPage({
   const activeSort = sp.sort ?? "newest";
 
   return (
-    <main className="min-h-screen bg-[#f7faf7] text-[#172019]">
+    <main className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
       <CatalogViewTracker />
-      <header className="sticky top-0 z-10 bg-[#198929]">
+      <header className="sticky top-0 z-10 bg-[var(--brand-primary)]">
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-4 md:px-6 md:py-3">
-          <img src="/logo.svg" alt="BJ" className="h-14 w-auto shrink-0 md:h-10" />
+          <img src="/logo.svg" alt="Optimus Computindo" className="h-14 w-auto shrink-0 md:h-10" />
           <div>
-            <h1 className="text-lg font-bold text-white">BJ Laptop</h1>
+            <h1 className="text-lg font-bold text-white">Optimus Computindo</h1>
             <p className="mt-0.5 text-[12px] text-white/75">Katalog lengkap dan update.</p>
           </div>
         </div>
@@ -74,31 +74,28 @@ export default async function KatalogPage({
               <Link
                 key={unit.id_unit}
                 href={`/katalog/${unit.id_unit}`}
-                className="group flex flex-col overflow-hidden rounded-xl border border-[#dde5de] bg-white transition-shadow hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-shadow hover:shadow-md"
               >
-                <div className="relative aspect-[4/3] bg-[#eaf0ec]">
+                <div className="relative aspect-[4/3] bg-[var(--surface-2)]">
                   {photoUrl ? (
                     <Image src={photoUrl} alt="" fill className="object-cover" sizes="(max-width: 639px) calc((100vw - 52px) / 2), (max-width: 767px) calc((100vw - 64px) / 3), (max-width: 1023px) calc((100vw - 80px) / 3), (max-width: 1279px) calc((100vw - 96px) / 4), 208px" />
                   ) : (
-<div className="flex h-full flex-col items-center justify-center gap-2 text-[#5e6b61]/70">
+<div className="flex h-full flex-col items-center justify-center gap-2 text-[var(--text-secondary)]/70">
                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-[38%]"><rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M2 18h20l-1.5 2h-17z" /></svg>
                        <span className="text-center text-[11px] font-medium">Foto belum tersedia</span>
                      </div>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-3">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#5e6b61]">{unit.brand.replace(/^OC\d+\s+/i, "")}</p>
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)]">{unit.brand.replace(/^OC\d+\s+/i, "")}</p>
                   <p className="text-[13.5px] font-bold leading-tight">{(unit.judul ?? unit.model ?? "—").replace(/^OC\d+\s+/i, "")}</p>
-                  {unit.jenis_unit === "Reseller" && (
-                    <span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-amber-800">Stok mitra</span>
-                  )}
                   {unit.spek_saat_ini && (
-                    <p className="mt-1 truncate font-mono text-[10.5px] text-[#5e6b61]">{unit.spek_saat_ini}</p>
+                    <p className="mt-1 truncate font-mono text-[10.5px] text-[var(--text-secondary)]">{unit.spek_saat_ini}</p>
                   )}
-                  <div className="mt-auto border-t border-dashed border-[#dde5de] pt-2">
-                    <span className="font-mono text-[15px] font-bold text-[#12621e]">{formatCurrency(unit.harga_listing)}</span>
+                  <div className="mt-auto border-t border-dashed border-[var(--border)] pt-2">
+                    <span className="font-mono text-[15px] font-bold text-[var(--brand-text)]">{formatCurrency(unit.harga_listing)}</span>
                     {unit.jenis_unit !== "Reseller" && (
-                      <span className="block font-mono text-[9px] text-[#5e6b61]/70">{unit.id_unit}</span>
+                      <span className="block font-mono text-[9px] text-[var(--text-secondary)]/70">{unit.id_unit}</span>
                     )}
                   </div>
                 </div>
@@ -107,7 +104,7 @@ export default async function KatalogPage({
           })}
         </div>
         {filtered.length === 0 && (
-          <p className="px-5 pb-24 text-center text-sm text-[#5e6b61]">Tidak ada unit yang ditemukan.</p>
+          <p className="px-5 pb-24 text-center text-sm text-[var(--text-secondary)]">Tidak ada unit yang ditemukan.</p>
         )}
       </div>
     </main>

@@ -5,7 +5,7 @@ import { BrowserQRCodeReader, type IScannerControls } from "@zxing/browser";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-const unitIdPattern = /^BJ-[A-Z0-9]+-\d{4}-\d{3}$/;
+const unitIdPattern = /^[A-Z0-9]{2,5}-[A-Z0-9]+-\d{4}-\d{3}$/;
 const serviceIdPattern = /^(SVC-\d{4}-\d{3})(?:-[0-9A-F-]{36})?$/;
 export type ScanPurpose = "unit" | "sale" | "warranty" | "service";
 
@@ -123,37 +123,37 @@ export function Scanner({ purpose }: { purpose: ScanPurpose }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-      <section className="overflow-hidden rounded-2xl bg-stone-950 p-3">
+      <section className="overflow-hidden rounded-2xl bg-[var(--ink)] p-3">
         <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-black sm:aspect-video">
           <video className="h-full w-full object-cover" ref={videoRef} muted playsInline />
-          <div className="pointer-events-none absolute inset-1/2 aspect-square w-2/3 -translate-x-1/2 -translate-y-1/2 rounded-2xl border-4 border-amber-400 shadow-[0_0_0_999px_rgba(0,0,0,0.35)]" />
+          <div className="pointer-events-none absolute inset-1/2 aspect-square w-2/3 -translate-x-1/2 -translate-y-1/2 rounded-2xl border-4 border-[var(--brand-primary)] shadow-[0_0_0_999px_rgba(0,0,0,0.35)]" />
         </div>
         <p className="px-2 pb-1 pt-4 text-center text-sm font-bold text-white">
           Arahkan kamera ke QR unit atau tanda terima servis
         </p>
       </section>
 
-      <section className="h-fit rounded-2xl border border-stone-200 bg-white p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">Fallback</p>
+      <section className="h-fit rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-text)]">Fallback</p>
         <h2 className="mt-2 text-2xl font-black">Cari ID manual</h2>
-        <p className="mt-2 text-sm text-stone-600">Gunakan bila label QR rusak atau kamera tidak tersedia.</p>
+        <p className="mt-2 text-sm text-[var(--text-secondary)]">Gunakan bila label QR rusak atau kamera tidak tersedia.</p>
         <form className="mt-6" onSubmit={submitManual}>
-          <label className="text-sm font-bold text-stone-700">
+          <label className="text-sm font-bold text-[var(--text-secondary)]">
             {purpose === "unit" ? "ID unit atau servis" : "ID unit"}
             <input
-              className="mt-2 w-full rounded-xl border border-stone-300 px-4 py-3 font-mono uppercase outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20"
+              className="mt-2 w-full rounded-xl border border-[var(--border)] px-4 py-3 font-mono uppercase outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20"
               name="unitId"
-              placeholder={purpose === "unit" ? "BJ-HP-2607-001 / SVC-2607-001" : "BJ-HP-2607-001"}
+              placeholder={purpose === "unit" ? "OPT-HP-2607-001 / SVC-2607-001" : "OPT-HP-2607-001"}
               autoCapitalize="characters"
               required
             />
           </label>
-          <button className="mt-4 w-full rounded-xl bg-stone-950 px-4 py-3 font-bold text-white hover:bg-amber-700" type="submit">
+          <button className="mt-4 w-full rounded-xl bg-[var(--brand-primary)] px-4 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)]" type="submit">
             {purpose === "sale" ? "Buka form penjualan" : purpose === "warranty" ? "Cek garansi" : purpose === "service" ? "Terima servis unit" : "Buka detail"}
           </button>
         </form>
         {error && (
-          <div className="mt-5 rounded-xl bg-red-50 p-4 text-sm text-red-700" role="alert">
+          <div className="mt-5 rounded-xl bg-red-950/40 p-4 text-sm text-red-400" role="alert">
             <p>{error}</p>
             <button
               className="mt-3 font-bold underline"

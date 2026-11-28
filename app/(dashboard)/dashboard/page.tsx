@@ -26,14 +26,14 @@ const warrantySchema = z.array(z.object({
 }));
 
 const STATUS_COLORS: Record<(typeof unitStatuses)[number], string> = {
-  Masuk: "bg-slate-100 text-slate-700",
-  QC: "bg-amber-100 text-amber-800",
-  Ready: "bg-emerald-100 text-emerald-700",
+  Masuk: "bg-slate-900/40 text-slate-300",
+  QC: "bg-[var(--brand-primary)]/15 text-[var(--brand-text)]",
+  Ready: "bg-emerald-900/40 text-emerald-300",
   Listed: "bg-blue-100 text-blue-700",
   Dipesan: "bg-orange-100 text-orange-700",
-  Terjual: "bg-violet-100 text-violet-700",
-  Selesai: "bg-stone-100 text-stone-600",
-  Delisted: "bg-red-100 text-red-700",
+  Terjual: "bg-violet-900/40 text-violet-300",
+  Selesai: "bg-[var(--surface-2)] text-[var(--text-secondary)]",
+  Delisted: "bg-red-900/40 text-red-400",
 };
 
 export default async function DashboardPage() {
@@ -54,7 +54,7 @@ export default async function DashboardPage() {
   const warranties = warrantySchema.safeParse(warrantyResult.data);
 
   if (!summary.success || !services.success || !warranties.success) {
-    return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-50 p-4 text-[#c62828]" role="alert">Data dashboard gagal dimuat.</p></main>;
+    return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-950/40 p-4 text-[var(--danger)]" role="alert">Data dashboard gagal dimuat.</p></main>;
   }
 
   const totalUnits = summary.data.reduce((sum, item) => sum + item.jumlah, 0);
@@ -64,16 +64,16 @@ export default async function DashboardPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff751f]">Dashboard</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-secondary-text)]">Dashboard</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Ringkasan operasional</h1>
-        <p className="mt-2 text-[#5e6b61]">Status stok, servis aktif, dan garansi yang akan habis.</p>
+        <p className="mt-2 text-[var(--text-secondary)]">Status stok, servis aktif, dan garansi yang akan habis.</p>
       </header>
 
       <section className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Metric label="Total unit" value={totalUnits} tone="green" />
         <Metric label="Servis aktif" value={activeCount} tone="dark" />
         <Metric label="Garansi akan habis" value={warrantyCount} tone={warrantyCount > 0 ? "red" : "dark"} />
-        <Link href="/reports" className="flex min-w-0 items-center justify-center rounded-2xl bg-[#ff751f] p-4 text-white transition hover:bg-[#e6660f] sm:p-5">
+        <Link href="/reports" className="flex min-w-0 items-center justify-center rounded-2xl bg-[var(--brand-secondary)] p-4 text-white transition hover:bg-[var(--brand-secondary-strong)] sm:p-5">
           <span className="text-sm font-black uppercase">Lihat laporan →</span>
         </Link>
       </section>
@@ -85,8 +85,8 @@ export default async function DashboardPage() {
         ) : (
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {summary.data.map((item) => (
-              <article className="rounded-2xl border border-[#dde5de] bg-white p-4" key={item.status}>
-                <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${STATUS_COLORS[item.status] ?? "bg-slate-100 text-slate-700"}`}>{item.status}</span>
+              <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4" key={item.status}>
+                <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold ${STATUS_COLORS[item.status] ?? "bg-slate-900/40 text-slate-300"}`}>{item.status}</span>
                 <p className="mt-3 text-3xl font-black">{item.jumlah}</p>
               </article>
             ))}
@@ -98,23 +98,23 @@ export default async function DashboardPage() {
         <div className="flex items-end justify-between gap-3">
           <div>
             <h2 className="text-xl font-black">Servis aktif</h2>
-            <p className="mt-1 text-sm text-[#5e6b61]">{activeCount} order dalam proses</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">{activeCount} order dalam proses</p>
           </div>
-          <Link href="/service" className="text-sm font-bold text-[#198929] hover:underline">Semua servis →</Link>
+          <Link href="/service" className="text-sm font-bold text-[var(--brand-text)] hover:underline">Semua servis →</Link>
         </div>
         {services.data.length === 0 ? (
           <Empty text="Tidak ada servis aktif." />
         ) : (
-          <div className="mt-4 overflow-hidden rounded-2xl border border-[#dde5de] bg-white">
+          <div className="mt-4 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
             {services.data.map((item) => (
-              <Link className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dde5de] p-4 last:border-0 hover:bg-[#f7faf7]" href={`/service/${item.id_servis}`} key={item.id_servis}>
+              <Link className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] p-4 last:border-0 hover:bg-[var(--background)]" href={`/service/${item.id_servis}`} key={item.id_servis}>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">{item.status}</span>
-                    <span className="font-mono text-xs font-bold text-[#198929]">{item.id_servis}</span>
+                    <span className="rounded-full bg-[var(--brand-primary)]/15 px-2.5 py-1 text-xs font-bold text-[var(--brand-text)]">{item.status}</span>
+                    <span className="font-mono text-xs font-bold text-[var(--brand-text)]">{item.id_servis}</span>
                   </div>
                   <p className="mt-1 truncate font-black">{item.brand_model}</p>
-                  <p className="mt-0.5 text-sm text-[#5e6b61]">{item.jenis_servis} · masuk {formatDate(item.tanggal_masuk)}{item.estimasi_selesai ? ` · estimasi {formatDate(item.estimasi_selesai)}` : ""}</p>
+                  <p className="mt-0.5 text-sm text-[var(--text-secondary)]">{item.jenis_servis} · masuk {formatDate(item.tanggal_masuk)}{item.estimasi_selesai ? ` · estimasi {formatDate(item.estimasi_selesai)}` : ""}</p>
                 </div>
               </Link>
             ))}
@@ -126,24 +126,24 @@ export default async function DashboardPage() {
         <div className="flex items-end justify-between gap-3">
           <div>
             <h2 className="text-xl font-black">Garansi akan habis</h2>
-            <p className="mt-1 text-sm text-[#5e6b61]">Berakhir dalam 7 hari ({formatDate(today)})</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">Berakhir dalam 7 hari ({formatDate(today)})</p>
           </div>
-          <Link href="/warranty" className="text-sm font-bold text-[#198929] hover:underline">Semua garansi →</Link>
+          <Link href="/warranty" className="text-sm font-bold text-[var(--brand-text)] hover:underline">Semua garansi →</Link>
         </div>
         {warranties.data.length === 0 ? (
           <Empty text="Tidak ada garansi yang akan habis dalam 7 hari." />
         ) : (
           <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {warranties.data.map((item) => (
-              <Link className="rounded-2xl border border-[#dde5de] bg-white p-5 hover:bg-[#f7faf7]" href={`/units/${item.id_unit}`} key={item.id_unit}>
+              <Link className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 hover:bg-[var(--background)]" href={`/units/${item.id_unit}`} key={item.id_unit}>
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-xs font-bold text-[#198929]">{item.id_unit}</p>
+                    <p className="font-mono text-xs font-bold text-[var(--brand-text)]">{item.id_unit}</p>
                     <h3 className="mt-1 font-black">{item.brand}{item.model ? ` ${item.model}` : ""}</h3>
                   </div>
-                  <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${item.sisa_hari <= 2 ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800"}`}>{item.sisa_hari} hari lagi</span>
+                  <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${item.sisa_hari <= 2 ? "bg-red-900/40 text-red-400" : "bg-[var(--brand-primary)]/15 text-[var(--brand-text)]"}`}>{item.sisa_hari} hari lagi</span>
                 </div>
-                <p className="mt-3 text-sm text-[#5e6b61]">Berakhir {formatDate(item.tanggal_berakhir)}</p>
+                <p className="mt-3 text-sm text-[var(--text-secondary)]">Berakhir {formatDate(item.tanggal_berakhir)}</p>
               </Link>
             ))}
           </div>
@@ -154,10 +154,10 @@ export default async function DashboardPage() {
 }
 
 function Metric({ label, value, tone = "dark" }: { label: string; value: number | string; tone?: "dark" | "green" | "red" }) {
-  const color = tone === "green" ? "bg-[#198929] text-white" : tone === "red" ? "bg-[#c62828] text-white" : "bg-[#172019] text-white";
+  const color = tone === "green" ? "bg-[var(--brand-primary)] text-white" : tone === "red" ? "bg-[#c62828] text-white" : "bg-[var(--ink)] text-white";
   return <article className={`min-w-0 rounded-2xl p-4 sm:p-5 ${color}`}><p className="text-xs font-bold uppercase text-white/65">{label}</p><p className="mt-3 break-words text-lg font-black sm:text-2xl">{value}</p></article>;
 }
 
 function Empty({ text }: { text: string }) {
-  return <div className="mt-4 rounded-2xl border border-dashed border-[#dde5de] p-10 text-center text-[#5e6b61]">{text}</div>;
+  return <div className="mt-4 rounded-2xl border border-dashed border-[var(--border)] p-10 text-center text-[var(--text-secondary)]">{text}</div>;
 }

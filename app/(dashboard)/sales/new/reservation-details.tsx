@@ -6,7 +6,7 @@ import type { UnitOption } from "./types";
 type WibResult = { ok: true; value: string } | { ok: false; error: string };
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20";
+  "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
 /** Validates a `YYYY-MM-DDTHH:mm` shape and returns
  * `YYYY-MM-DDTHH:mm:00+07:00` without Date timezone reinterpretation. */
@@ -41,14 +41,14 @@ export function ReservationDetails({
   const listingPrice = selectedUnit?.listingPrice ?? null;
 
   return (
-    <section className="grid gap-5 rounded-2xl border border-stone-200 bg-white p-6 sm:grid-cols-2">
+    <section className="grid gap-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:grid-cols-2">
       <h2 className="text-xl font-black sm:col-span-2">Detail reservasi</h2>
-      <label className="text-sm font-bold text-stone-700">
-        Jumlah DP <span className="text-red-600">*</span>
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
+        Jumlah DP <span className="text-red-400">*</span>
         <input className={fieldClass} name="dpAmount" type="number" min="1" step="1" required />
       </label>
-      <label className="text-sm font-bold text-stone-700">
-        Harga disepakati <span className="text-red-600">*</span>
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
+        Harga disepakati <span className="text-red-400">*</span>
         <input
           className={fieldClass}
           name="agreedPrice"
@@ -59,14 +59,14 @@ export function ReservationDetails({
           required
         />
         {listingPrice !== null && (
-          <span className="mt-1 block text-xs text-stone-500">
+          <span className="mt-1 block text-xs text-[var(--text-secondary)]">
             Listing: {formatCurrency(listingPrice)}
           </span>
         )}
       </label>
-      <label className="col-span-2 flex items-center gap-3 rounded-xl bg-amber-50 p-4 text-sm text-stone-800">
+      <label className="col-span-2 flex items-center gap-3 rounded-xl bg-[var(--brand-primary)]/10 p-4 text-sm text-[var(--text-primary)]">
         <input
-          className="size-5 accent-amber-700"
+          className="size-5 accent-[var(--brand-primary)]"
           name="refundable"
           type="checkbox"
           defaultChecked
@@ -76,8 +76,8 @@ export function ReservationDetails({
           dibatalkan dalam waktu yang disepakati.
         </span>
       </label>
-      <label className="col-span-2 text-sm font-bold text-stone-700">
-        Batas waktu reservasi <span className="text-red-600">*</span>
+      <label className="col-span-2 text-sm font-bold text-[var(--text-secondary)]">
+        Batas waktu reservasi <span className="text-red-400">*</span>
         <input
           className={fieldClass}
           name="wibExpiry"
@@ -85,7 +85,7 @@ export function ReservationDetails({
           defaultValue={defaultWibExpiry()}
           required
         />
-        <span className="mt-1 block text-xs text-stone-500">
+        <span className="mt-1 block text-xs text-[var(--text-secondary)]">
           Waktu dalam WIB (Asia/Jakarta).
         </span>
       </label>

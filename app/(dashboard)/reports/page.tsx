@@ -27,7 +27,7 @@ export default async function ReportsPage({
   const start = parseDate(params.start, `${today.slice(0, 8)}01`);
   const end = parseDate(params.end, today);
   if (start > end) {
-    return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-50 p-4 text-[#c62828]" role="alert">Periode laporan tidak valid.</p></main>;
+    return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-950/40 p-4 text-[var(--danger)]" role="alert">Periode laporan tidak valid.</p></main>;
   }
   const supabase = await createClient();
   const { data: authData } = await supabase.auth.getUser();
@@ -48,29 +48,29 @@ export default async function ReportsPage({
 
   if (!margin.success || !turnover.success || !leads.success
     || !analytics7.success || !analytics30.success || !analytics7.data[0] || !analytics30.data[0]) {
-    return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-50 p-4 text-[#c62828]" role="alert">Data laporan gagal dimuat.</p></main>;
+    return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-950/40 p-4 text-[var(--danger)]" role="alert">Data laporan gagal dimuat.</p></main>;
   }
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <header className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff751f]">Laporan</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-secondary-text)]">Laporan</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Data untuk keputusan bisnis</h1>
-          <p className="mt-2 max-w-2xl text-[#5e6b61]">Margin per brand, kecepatan perputaran stock, sumber lead, dan sumber trafik katalog.</p>
+          <p className="mt-2 max-w-2xl text-[var(--text-secondary)]">Margin per brand, kecepatan perputaran stock, sumber lead, dan sumber trafik katalog.</p>
         </div>
-        <form className="grid grid-cols-2 gap-3 rounded-2xl border border-[#dde5de] bg-white p-4" method="get">
+        <form className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4" method="get">
           <DateFilter label="Dari" name="start" value={start} />
           <DateFilter label="Sampai" name="end" value={end} />
-          <button className="col-span-2 rounded-xl bg-[#172019] px-5 py-3 font-bold text-white hover:bg-[#198929]" type="submit">Terapkan periode</button>
+          <button className="col-span-2 rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)]" type="submit">Terapkan periode</button>
         </form>
       </header>
 
       <section className="mt-8">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff751f]">Katalog publik</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-secondary-text)]">Katalog publik</p>
           <h2 className="mt-1 text-2xl font-black">Performa katalog</h2>
-          <p className="mt-1 text-sm text-[#5e6b61]">Kunjungan staf yang sedang login tidak dihitung.</p>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">Kunjungan staf yang sedang login tidak dihitung.</p>
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <CatalogSection days={7} analytics={analytics7.data[0]} />
@@ -97,7 +97,7 @@ function parseDate(value: string | string[] | undefined, fallback: string) {
 }
 
 function DateFilter({ label, name, value }: { label: string; name: string; value: string }) {
-  return <label className="text-xs font-bold uppercase text-[#5e6b61]">{label}<input className="mt-1 w-full rounded-xl border border-[#dde5de] px-3 py-2 text-sm font-normal text-[#172019]" name={name} type="date" defaultValue={value} required /></label>;
+  return <label className="text-xs font-bold uppercase text-[var(--text-secondary)]">{label}<input className="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm font-normal text-[var(--text-primary)]" name={name} type="date" defaultValue={value} required /></label>;
 }
 
 

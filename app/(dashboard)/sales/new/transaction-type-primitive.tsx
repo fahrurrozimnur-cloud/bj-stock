@@ -4,10 +4,10 @@ import type { UnitOption } from "./types";
 import { formatCurrency } from "@/lib/format";
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20";
+  "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
 const cardClass =
-  "flex min-h-14 cursor-pointer items-center justify-center rounded-xl border-2 border-stone-200 px-4 py-3 text-center text-sm font-black has-checked:border-amber-700 has-checked:bg-amber-50 has-checked:text-amber-900 has-focus-visible:ring-2 has-focus-visible:ring-amber-600 has-focus-visible:ring-offset-2";
+  "flex min-h-14 cursor-pointer items-center justify-center rounded-xl border-2 border-[var(--border)] px-4 py-3 text-center text-sm font-black has-checked:border-[var(--brand-primary)] has-checked:bg-[var(--brand-primary)]/10 has-checked:text-[var(--brand-text)] has-focus-visible:ring-2 has-focus-visible:ring-[var(--brand-primary)] has-focus-visible:ring-offset-2";
 
 export function StepOnePrimitive({
   units,
@@ -26,10 +26,10 @@ export function StepOnePrimitive({
 }) {
   return (
     <div className="grid gap-6">
-      <section className="rounded-2xl border border-stone-200 bg-white p-6">
+      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
         <h2 className="text-xl font-black">Unit</h2>
-        <label className="mt-5 block text-sm font-bold text-stone-700">
-          Pilih unit <span className="text-red-600">*</span>
+        <label className="mt-5 block text-sm font-bold text-[var(--text-secondary)]">
+          Pilih unit <span className="text-red-400">*</span>
           <select
             className={fieldClass}
             value={unitId}
@@ -45,21 +45,21 @@ export function StepOnePrimitive({
           </select>
         </label>
         {selectedUnit && (
-          <div className="mt-4 rounded-2xl bg-stone-950 p-5 text-white md:hidden">
-            <p className="font-mono text-sm font-bold text-amber-400">{selectedUnit.id}</p>
-            <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
+          <div className="mt-4 rounded-2xl bg-[var(--ink)] p-5 text-white md:hidden">
+            <p className="font-mono text-sm font-bold text-[var(--brand-accent)]">{selectedUnit.id}</p>
+            <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
               Model unit
             </p>
             <p className="mt-1 text-2xl font-black">{selectedUnit.label}</p>
-            <div className="mt-4 border-t border-stone-800 pt-3">
-              <p className="text-xs font-bold uppercase text-stone-500">Total modal terkunci</p>
+            <div className="mt-4 border-t border-[var(--border-strong)] pt-3">
+              <p className="text-xs font-bold uppercase text-[var(--text-secondary)]">Total modal terkunci</p>
               <p className="mt-1 text-xl font-black">{formatCurrency(selectedUnit.totalCapital)}</p>
             </div>
           </div>
         )}
       </section>
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-6">
+      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
         <h2 className="text-xl font-black">Jenis transaksi</h2>
         <div className="mt-5 grid grid-cols-2 gap-3">
           <label className={cardClass}>

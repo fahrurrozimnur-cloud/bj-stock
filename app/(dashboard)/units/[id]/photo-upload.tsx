@@ -99,28 +99,28 @@ export function PhotoUploadForm({ id, currentCount }: { id: string; currentCount
 
   return (
     <form
-      className="mt-4 rounded-xl bg-stone-50 p-4"
+      className="mt-4 rounded-xl bg-[var(--surface-2)] p-4"
       onSubmit={(e) => {
         e.preventDefault();
         submit();
       }}
     >
-      <label className="block text-sm font-bold text-stone-700">
+      <label className="block text-sm font-bold text-[var(--text-secondary)]">
         Tambah foto ({remaining} slot tersisa)
         <input
           ref={fileRef}
-          className="mt-2 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#198929] file:px-4 file:py-2 file:font-bold file:text-white hover:file:bg-[#147522]"
+          className="mt-2 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--brand-primary)] file:px-4 file:py-2 file:font-bold file:text-white hover:file:bg-[var(--brand-strong)]"
           type="file"
           accept={ACCEPTED_TYPES.join(",")}
           multiple
           required
         />
-        <span className="mt-1 block text-xs font-normal text-stone-500">
+        <span className="mt-1 block text-xs font-normal text-[var(--text-secondary)]">
           JPG, PNG, atau WebP. Maks 5 MB per foto. Upload langsung ke penyimpanan.
         </span>
       </label>
       <button
-        className="mt-3 w-full rounded-xl bg-[#198929] px-4 py-3 font-bold text-white hover:bg-[#147522] disabled:cursor-wait disabled:opacity-60"
+        className="mt-3 w-full rounded-xl bg-[var(--brand-primary)] px-4 py-3 font-bold text-white hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60"
         type="submit"
         disabled={isBusy}
       >
@@ -132,8 +132,8 @@ export function PhotoUploadForm({ id, currentCount }: { id: string; currentCount
               ? "Menyimpan..."
               : "Upload foto"}
       </button>
-      {error && <p className="mt-2 text-sm text-red-600" role="alert">{error}</p>}
-      {message && <p className="mt-2 text-sm text-emerald-600" role="status">{message}</p>}
+      {error && <p className="mt-2 text-sm text-red-400" role="alert">{error}</p>}
+      {message && <p className="mt-2 text-sm text-emerald-300" role="status">{message}</p>}
     </form>
   );
 }

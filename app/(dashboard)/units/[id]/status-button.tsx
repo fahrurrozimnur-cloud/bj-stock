@@ -50,7 +50,7 @@ export function StatusButton({
         <label className="mb-3 block text-sm font-bold text-stone-200">
           Harga listing
           <input
-            className="mt-2 w-full rounded-xl border border-stone-700 bg-stone-900 px-4 py-3 text-white outline-none focus:border-amber-400"
+            className="mt-2 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--ink)] px-4 py-3 text-white outline-none focus:border-[var(--brand-primary)]"
             name="listingPrice"
             type="number"
             min="1"
@@ -61,7 +61,7 @@ export function StatusButton({
         </label>
       )}
       <button
-        className="w-full rounded-xl bg-white px-4 py-3 font-black text-stone-950 hover:bg-amber-400 disabled:cursor-wait disabled:opacity-60"
+        className="w-full rounded-xl bg-[var(--surface)] px-4 py-3 font-black text-[var(--text-primary)] hover:bg-[var(--brand-accent)] disabled:cursor-wait disabled:opacity-60"
         type="submit"
         disabled={pending}
       >

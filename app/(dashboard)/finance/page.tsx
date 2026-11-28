@@ -66,7 +66,7 @@ export default async function FinancePage({
 
   if (accountsResult.error || cashFlowResult.error || receivablesResult.error || profitLossResult.error
     || !accounts.success || !cashFlow.success || !receivables.success || !profitLoss.success || !profitLoss.data[0]) {
-    return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-50 p-4 text-[#c62828]" role="alert">Data Finance gagal dimuat.</p></main>;
+    return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-950/40 p-4 text-[var(--danger)]" role="alert">Data Finance gagal dimuat.</p></main>;
   }
 
   const summary = profitLoss.data[0];
@@ -76,14 +76,14 @@ export default async function FinancePage({
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <header className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff751f]">Finance</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-secondary-text)]">Finance</p>
           <h1 className="mt-2 text-4xl font-black tracking-tight">Kas yang bisa ditelusuri</h1>
-          <p className="mt-2 max-w-2xl text-[#5e6b61]">Jurnal otomatis, piutang, retur, dan laba-rugi dalam satu jejak transaksi.</p>
+          <p className="mt-2 max-w-2xl text-[var(--text-secondary)]">Jurnal otomatis, piutang, retur, dan laba-rugi dalam satu jejak transaksi.</p>
         </div>
-        <form className="grid grid-cols-2 gap-3 rounded-2xl border border-[#dde5de] bg-white p-4" method="get">
+        <form className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4" method="get">
           <DateFilter label="Dari" name="start" value={start} />
           <DateFilter label="Sampai" name="end" value={end} />
-          <button className="col-span-2 rounded-xl bg-[#172019] px-5 py-3 font-bold text-white hover:bg-[#198929]" type="submit">Terapkan periode</button>
+          <button className="col-span-2 rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)]" type="submit">Terapkan periode</button>
         </form>
       </header>
 
@@ -110,14 +110,14 @@ export default async function FinancePage({
       />
 
       <section className="mt-10">
-        <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff751f]">F-FIN-03</p><h2 className="mt-1 text-2xl font-black">Piutang</h2></div><span className="rounded-full bg-[#ffdc50] px-3 py-1 text-sm font-black">{receivables.data.filter((item) => item.status === "Belum Lunas").length} terbuka</span></div>
+        <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-secondary-text)]">F-FIN-03</p><h2 className="mt-1 text-2xl font-black">Piutang</h2></div><span className="rounded-full bg-[var(--brand-accent)] px-3 py-1 text-sm font-black">{receivables.data.filter((item) => item.status === "Belum Lunas").length} terbuka</span></div>
         {receivables.data.length === 0 ? <Empty text="Belum ada piutang." /> : (
           <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {receivables.data.map((item) => (
-              <article className="rounded-2xl border border-[#dde5de] bg-white p-5" key={`${item.source_type}-${item.source_id}`}>
-                <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-xs font-bold text-[#198929]">{item.source_id}</p><h3 className="mt-1 font-black">{item.customer ?? item.source_type}</h3></div><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${item.status === "Lunas" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}>{item.status}</span></div>
-                <p className="mt-5 text-xs font-bold uppercase text-[#5e6b61]">Sisa tagihan</p><p className="mt-1 text-2xl font-black">{formatCurrency(item.sisa_tagihan)}</p>
-                <p className="mt-3 text-sm text-[#5e6b61]">Dibayar {formatCurrency(item.total_dibayar)} dari {formatCurrency(item.total_tagihan)}{item.umur_hari > 0 ? ` · lewat ${item.umur_hari} hari` : ""}</p>
+              <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5" key={`${item.source_type}-${item.source_id}`}>
+                <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-xs font-bold text-[var(--brand-text)]">{item.source_id}</p><h3 className="mt-1 font-black">{item.customer ?? item.source_type}</h3></div><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${item.status === "Lunas" ? "bg-emerald-900/40 text-emerald-300" : "bg-[var(--brand-primary)]/10 text-[var(--brand-text)]"}`}>{item.status}</span></div>
+                <p className="mt-5 text-xs font-bold uppercase text-[var(--text-secondary)]">Sisa tagihan</p><p className="mt-1 text-2xl font-black">{formatCurrency(item.sisa_tagihan)}</p>
+                <p className="mt-3 text-sm text-[var(--text-secondary)]">Dibayar {formatCurrency(item.total_dibayar)} dari {formatCurrency(item.total_tagihan)}{item.umur_hari > 0 ? ` · lewat ${item.umur_hari} hari` : ""}</p>
               </article>
             ))}
           </div>
@@ -125,13 +125,13 @@ export default async function FinancePage({
       </section>
 
       <section className="mt-10">
-        <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff751f]">F-FIN-01</p><h2 className="mt-1 text-2xl font-black">Arus kas</h2></div>
+        <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-secondary-text)]">F-FIN-01</p><h2 className="mt-1 text-2xl font-black">Arus kas</h2></div>
         {cashFlow.data.length === 0 ? <Empty text="Tidak ada transaksi pada periode ini." /> : (
-          <div className="mt-4 overflow-hidden rounded-2xl border border-[#dde5de] bg-white">
+          <div className="mt-4 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
             {cashFlow.data.map((item) => (
-              <article className="grid gap-3 border-b border-[#dde5de] p-5 last:border-0 sm:grid-cols-[1fr_auto] sm:items-center" key={item.id_transaksi}>
-                <div><div className="flex flex-wrap items-center gap-2"><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${item.arah === "Masuk" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}>{item.arah}</span><h3 className="font-black">{item.kategori}</h3>{item.is_reversal && <span className="text-xs font-bold text-[#ff751f]">REVERSAL</span>}</div><p className="mt-2 text-sm text-[#5e6b61]">{item.akun} · {formatDate(item.tanggal)}{item.catatan ? ` · ${item.catatan}` : ""}</p></div>
-                <p className={`text-xl font-black sm:text-right ${item.arah === "Masuk" ? "text-emerald-700" : "text-red-700"}`}>{item.arah === "Masuk" ? "+" : "-"}{formatCurrency(item.jumlah)}</p>
+              <article className="grid gap-3 border-b border-[var(--border)] p-5 last:border-0 sm:grid-cols-[1fr_auto] sm:items-center" key={item.id_transaksi}>
+                <div><div className="flex flex-wrap items-center gap-2"><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${item.arah === "Masuk" ? "bg-emerald-900/40 text-emerald-300" : "bg-red-950/40 text-red-400"}`}>{item.arah}</span><h3 className="font-black">{item.kategori}</h3>{item.is_reversal && <span className="text-xs font-bold text-[var(--brand-secondary-text)]">REVERSAL</span>}</div><p className="mt-2 text-sm text-[var(--text-secondary)]">{item.akun} · {formatDate(item.tanggal)}{item.catatan ? ` · ${item.catatan}` : ""}</p></div>
+                <p className={`text-xl font-black sm:text-right ${item.arah === "Masuk" ? "text-emerald-300" : "text-red-400"}`}>{item.arah === "Masuk" ? "+" : "-"}{formatCurrency(item.jumlah)}</p>
               </article>
             ))}
           </div>
@@ -147,18 +147,18 @@ function parseDate(value: string | string[] | undefined, fallback: string) {
 }
 
 function DateFilter({ label, name, value }: { label: string; name: string; value: string }) {
-  return <label className="text-xs font-bold uppercase text-[#5e6b61]">{label}<input className="mt-1 w-full rounded-xl border border-[#dde5de] px-3 py-2 text-base font-normal text-[#172019]" name={name} type="date" defaultValue={value} required /></label>;
+  return <label className="text-xs font-bold uppercase text-[var(--text-secondary)]">{label}<input className="mt-1 w-full rounded-xl border border-[var(--border)] px-3 py-2 text-base font-normal text-[var(--text-primary)]" name={name} type="date" defaultValue={value} required /></label>;
 }
 
 function Metric({ label, value, tone = "dark" }: { label: string; value: number | string; tone?: "dark" | "green" | "red" }) {
-  const color = tone === "green" ? "bg-[#198929] text-white" : tone === "red" ? "bg-[#c62828] text-white" : "bg-[#172019] text-white";
+  const color = tone === "green" ? "bg-[var(--brand-primary)] text-white" : tone === "red" ? "bg-[#c62828] text-white" : "bg-[var(--ink)] text-white";
   return <article className={`min-w-0 rounded-2xl p-4 sm:p-5 ${color}`}><p className="text-xs font-bold uppercase text-white/65">{label}</p><p className="mt-3 break-words text-lg font-black sm:text-2xl">{formatCurrency(value)}</p></article>;
 }
 
 function SmallMetric({ label, value }: { label: string; value: number | string }) {
-  return <article className="rounded-2xl border border-[#dde5de] bg-white p-4"><p className="text-xs font-bold uppercase text-[#5e6b61]">{label}</p><p className="mt-2 font-black">{formatCurrency(value)}</p></article>;
+  return <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4"><p className="text-xs font-bold uppercase text-[var(--text-secondary)]">{label}</p><p className="mt-2 font-black">{formatCurrency(value)}</p></article>;
 }
 
 function Empty({ text }: { text: string }) {
-  return <div className="mt-4 rounded-2xl border border-dashed border-[#dde5de] p-10 text-center text-[#5e6b61]">{text}</div>;
+  return <div className="mt-4 rounded-2xl border border-dashed border-[var(--border)] p-10 text-center text-[var(--text-secondary)]">{text}</div>;
 }

@@ -27,16 +27,16 @@ export default async function AppSettingsPage() {
   if (error) {
     return (
       <main className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
-        <h1 className="text-2xl font-black text-[#172019]">Pengaturan Aplikasi</h1>
-        <p className="mt-2 rounded-xl bg-red-50 p-4 text-sm text-red-700">Gagal memuat pengaturan: {error.message}</p>
+        <h1 className="text-2xl font-black text-[var(--text-primary)]">Pengaturan Aplikasi</h1>
+        <p className="mt-2 rounded-xl bg-red-950/40 p-4 text-sm text-red-400">Gagal memuat pengaturan: {error.message}</p>
       </main>
     );
   }
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
-      <h1 className="text-2xl font-black text-[#172019]">Pengaturan Aplikasi</h1>
-      <p className="mt-1 text-sm text-[#5e6b61]">
+      <h1 className="text-2xl font-black text-[var(--text-primary)]">Pengaturan Aplikasi</h1>
+      <p className="mt-1 text-sm text-[var(--text-secondary)]">
         {isOwner ? "Ubah nilai default, kontak, dan lokasi toko untuk katalog." : "Lihat nilai pengaturan (read-only)."}
       </p>
       <AppSettingsForm settings={settings} isOwner={isOwner} />

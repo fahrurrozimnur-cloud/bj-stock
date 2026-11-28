@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 type Account = { id: string; name: string };
 type Transaction = { id: string; label: string };
 
-const fieldClass = "mt-2 w-full rounded-xl border border-[#dde5de] bg-white px-4 py-3 text-base text-[#172019] outline-none focus:border-[#198929] focus:ring-2 focus:ring-[#198929]/20";
+const fieldClass = "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
 export function FinanceForms({
   accounts,
@@ -63,15 +63,15 @@ export function FinanceForms({
   }
 
   const button = (
-    <button className="mt-5 w-full rounded-xl bg-[#198929] px-5 py-3 font-black text-white hover:bg-[#147522] disabled:cursor-wait disabled:opacity-60" disabled={pending} type="submit">
+    <button className="mt-5 w-full rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-black text-white hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60" disabled={pending} type="submit">
       {pending ? "Memproses..." : "Simpan transaksi"}
     </button>
   );
 
   return (
-    <section className="mt-8 rounded-3xl bg-[#172019] p-4 text-white sm:p-6">
+    <section className="mt-8 rounded-3xl bg-[var(--ink)] p-4 text-white sm:p-6">
       <div className="px-2 py-2">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffdc50]">Input Admin</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-accent)]">Input Admin</p>
         <h2 className="mt-2 text-2xl font-black">Catat peristiwa keuangan</h2>
         <p className="mt-1 text-sm text-white/65">Pilih satu formulir. Semua nominal divalidasi ulang di database.</p>
       </div>
@@ -150,7 +150,7 @@ function FinanceForm({ title, description, onSubmit, children }: { title: string
   return (
     <details className="group rounded-2xl border border-white/10 bg-white/5 open:bg-white/10">
       <summary className="cursor-pointer list-none p-5 marker:hidden">
-        <span className="flex items-center justify-between gap-3"><span className="font-black">{title}</span><span className="text-xl text-[#ffdc50] group-open:rotate-45">+</span></span>
+        <span className="flex items-center justify-between gap-3"><span className="font-black">{title}</span><span className="text-xl text-[var(--brand-accent)] group-open:rotate-45">+</span></span>
         <span className="mt-1 block text-sm text-white/60">{description}</span>
       </summary>
       <form className="grid gap-4 border-t border-white/10 p-5" onSubmit={onSubmit}>{children}</form>

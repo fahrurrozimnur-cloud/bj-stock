@@ -4,7 +4,7 @@ import { normalizeWhatsapp } from "@/lib/validation/whatsapp";
 import type { Customer } from "./types";
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20";
+  "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
 export function CustomerFields({
   customerId,
@@ -16,9 +16,9 @@ export function CustomerFields({
   readonly customers: readonly Customer[];
 }) {
   return (
-    <section className="rounded-2xl border border-stone-200 bg-white p-6">
+    <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
       <h2 className="text-xl font-black">Customer</h2>
-      <label className="mt-5 block text-sm font-bold text-stone-700">
+      <label className="mt-5 block text-sm font-bold text-[var(--text-secondary)]">
         Pilih customer tersimpan
         <select
           className={fieldClass}
@@ -37,11 +37,11 @@ export function CustomerFields({
 
       {!customerId && (
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          <label className="text-sm font-bold text-stone-700">
-            Nama <span className="text-red-600">*</span>
+          <label className="text-sm font-bold text-[var(--text-secondary)]">
+            Nama <span className="text-red-400">*</span>
             <input className={fieldClass} name="customerName" maxLength={100} required />
           </label>
-          <label className="text-sm font-bold text-stone-700">
+          <label className="text-sm font-bold text-[var(--text-secondary)]">
             Nomor WA
             <input
               className={fieldClass}
@@ -55,7 +55,7 @@ export function CustomerFields({
               }}
             />
           </label>
-          <label className="text-sm font-bold text-stone-700">
+          <label className="text-sm font-bold text-[var(--text-secondary)]">
             Segmen
             <select className={fieldClass} name="customerSegment" defaultValue="">
               <option value="">Belum ditentukan</option>
@@ -65,7 +65,7 @@ export function CustomerFields({
               <option>Lainnya</option>
             </select>
           </label>
-          <label className="text-sm font-bold text-stone-700">
+          <label className="text-sm font-bold text-[var(--text-secondary)]">
             Sumber lead
             <select className={fieldClass} name="customerSource" defaultValue="">
               <option value="">Belum ditentukan</option>

@@ -42,9 +42,9 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-8 space-y-5">
       <label className="block">
-        <span className="mb-2 block text-sm font-bold text-stone-700">Email</span>
+        <span className="mb-2 block text-sm font-bold text-[var(--text-secondary)]">Email</span>
         <input
-          className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20"
+          className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 outline-none transition focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20"
           name="email"
           type="email"
           autoComplete="email"
@@ -52,9 +52,9 @@ export function LoginForm() {
         />
       </label>
       <label className="block">
-        <span className="mb-2 block text-sm font-bold text-stone-700">Password</span>
+        <span className="mb-2 block text-sm font-bold text-[var(--text-secondary)]">Password</span>
         <input
-          className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20"
+          className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 outline-none transition focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20"
           name="password"
           type="password"
           autoComplete="current-password"
@@ -63,12 +63,12 @@ export function LoginForm() {
         />
       </label>
       {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+        <p className="rounded-lg bg-red-950/40 px-3 py-2 text-sm text-red-400" role="alert">
           {error}
         </p>
       )}
       <button
-        className="w-full rounded-xl bg-stone-950 px-4 py-3 font-bold text-white transition hover:bg-amber-700 disabled:cursor-wait disabled:opacity-60"
+        className="w-full rounded-xl bg-[var(--brand-primary)] px-4 py-3 font-bold text-white transition shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60"
         type="submit"
         disabled={busy}
       >

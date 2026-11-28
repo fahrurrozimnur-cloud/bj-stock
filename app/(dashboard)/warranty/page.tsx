@@ -4,7 +4,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { ClaimForm } from "./claim-form";
 
-const unitIdPattern = /^BJ-[A-Z0-9]+-\d{4}-\d{3}$/;
+const unitIdPattern = /^[A-Z0-9]{2,5}-[A-Z0-9]+-\d{4}-\d{3}$/;
 const unitSchema = z.object({
   id_unit: z.string(),
   brand: z.string(),
@@ -64,18 +64,18 @@ export default async function WarrantyPage({
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link className="text-sm font-bold text-amber-700 hover:text-amber-900" href="/warranty">Cari unit lain</Link>
-          <p className="mt-6 font-mono text-sm font-bold text-amber-700">{unit.data.id_unit}</p>
+          <Link className="text-sm font-bold text-[var(--brand-text)] hover:text-[var(--brand-text)]" href="/warranty">Cari unit lain</Link>
+          <p className="mt-6 font-mono text-sm font-bold text-[var(--brand-text)]">{unit.data.id_unit}</p>
           <h1 className="mt-2 text-4xl font-black tracking-tight">{unit.data.brand} {unit.data.model}</h1>
-          <p className="mt-2 text-stone-600">Serial: {unit.data.serial_number ?? "-"} · Status unit: {unit.data.status}</p>
+          <p className="mt-2 text-[var(--text-secondary)]">Serial: {unit.data.serial_number ?? "-"} · Status unit: {unit.data.status}</p>
         </div>
-        <Link className="rounded-xl border border-stone-300 bg-white px-5 py-3 font-bold hover:border-amber-600" href={`/units/${unit.data.id_unit}`}>Detail unit</Link>
+        <Link className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 font-bold hover:border-[var(--brand-primary)]" href={`/units/${unit.data.id_unit}`}>Detail unit</Link>
       </div>
 
       {!warranty.success ? (
-        <section className="mt-8 rounded-2xl border border-dashed border-stone-300 p-10 text-center">
+        <section className="mt-8 rounded-2xl border border-dashed border-[var(--border)] p-10 text-center">
           <h2 className="text-xl font-black">Belum ada garansi</h2>
-          <p className="mt-2 text-stone-600">Garansi otomatis dibuat saat unit selesai dijual.</p>
+          <p className="mt-2 text-[var(--text-secondary)]">Garansi otomatis dibuat saat unit selesai dijual.</p>
         </section>
       ) : (
         <>
@@ -94,29 +94,29 @@ export default async function WarrantyPage({
 
           {warranty.data.status === "Aktif" && ["admin", "owner"].includes(authData.user?.app_metadata.role ?? "") && (
             <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_auto]">
-              <details className="rounded-2xl border border-stone-200 bg-white p-6">
-                <summary className="cursor-pointer text-lg font-black text-amber-800">Buat klaim garansi manual</summary>
+              <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+                <summary className="cursor-pointer text-lg font-black text-[var(--brand-text)]">Buat klaim garansi manual</summary>
                 <ClaimForm unitId={unit.data.id_unit} defaultDate={new Date().toISOString().slice(0, 10)} />
               </details>
-              <Link className="rounded-2xl bg-[#198929] px-6 py-5 text-center font-black text-white hover:bg-[#147522] sm:self-start" href={`/service/new?unit=${unit.data.id_unit}&claim=1`}>Buat order servis klaim</Link>
+              <Link className="rounded-2xl bg-[var(--brand-primary)] px-6 py-5 text-center font-black text-white hover:bg-[var(--brand-strong)] sm:self-start" href={`/service/new?unit=${unit.data.id_unit}&claim=1`}>Buat order servis klaim</Link>
             </div>
           )}
 
-          <section className="mt-6 rounded-2xl border border-stone-200 bg-white p-6">
+          <section className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
             <h2 className="text-2xl font-black">Riwayat klaim</h2>
-            {(claimsResult.error || !claims.success) && <p className="mt-5 rounded-xl bg-red-50 p-4 text-red-700">Riwayat klaim gagal dimuat.</p>}
-            {claims.success && claims.data.length === 0 && <p className="mt-5 text-stone-500">Belum ada klaim pada garansi ini.</p>}
+            {(claimsResult.error || !claims.success) && <p className="mt-5 rounded-xl bg-red-950/40 p-4 text-red-400">Riwayat klaim gagal dimuat.</p>}
+            {claims.success && claims.data.length === 0 && <p className="mt-5 text-[var(--text-secondary)]">Belum ada klaim pada garansi ini.</p>}
             {claims.success && claims.data.length > 0 && (
               <div className="mt-5 divide-y divide-stone-100">
                 {claims.data.map((claim) => (
                   <div className="grid gap-3 py-5 sm:grid-cols-[1fr_auto]" key={claim.id_klaim}>
                     <div>
                       <p className="font-black">{claim.keluhan}</p>
-                      <p className="mt-1 text-sm text-stone-600">Tindakan: {claim.tindakan ?? "Belum dicatat"}</p>
+                      <p className="mt-1 text-sm text-[var(--text-secondary)]">Tindakan: {claim.tindakan ?? "Belum dicatat"}</p>
                     </div>
                     <div className="sm:text-right">
                       <p className="font-black">{formatCurrency(claim.biaya)}</p>
-                      <p className="mt-1 text-sm text-stone-500">{formatDate(claim.tanggal)}</p>
+                      <p className="mt-1 text-sm text-[var(--text-secondary)]">{formatDate(claim.tanggal)}</p>
                     </div>
                   </div>
                 ))}
@@ -132,20 +132,20 @@ export default async function WarrantyPage({
 function WarrantyLookup({ error }: { error?: string }) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Aftersales</p>
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-text)]">Aftersales</p>
       <h1 className="mt-2 text-4xl font-black tracking-tight">Cek garansi unit</h1>
-      <p className="mt-2 text-stone-600">Scan QR unit atau masukkan ID untuk melihat masa garansi dan riwayat klaim.</p>
-      <div className="mt-8 grid gap-4 rounded-2xl border border-stone-200 bg-white p-6 sm:grid-cols-[1fr_auto] sm:items-end">
+      <p className="mt-2 text-[var(--text-secondary)]">Scan QR unit atau masukkan ID untuk melihat masa garansi dan riwayat klaim.</p>
+      <div className="mt-8 grid gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:grid-cols-[1fr_auto] sm:items-end">
         <form className="contents" method="get">
-          <label className="text-sm font-bold text-stone-700">
+          <label className="text-sm font-bold text-[var(--text-secondary)]">
             ID unit
-            <input className="mt-2 w-full rounded-xl border border-stone-300 px-4 py-3 font-mono uppercase outline-none focus:border-amber-600" name="unit" placeholder="BJ-HP-2607-001" required />
+            <input className="mt-2 w-full rounded-xl border border-[var(--border)] px-4 py-3 font-mono uppercase outline-none focus:border-[var(--brand-primary)]" name="unit" placeholder="OPT-HP-2607-001" required />
           </label>
-          <button className="rounded-xl bg-stone-950 px-5 py-3 font-bold text-white hover:bg-amber-700" type="submit">Cari garansi</button>
+          <button className="rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)]" type="submit">Cari garansi</button>
         </form>
       </div>
-      <Link className="mt-4 inline-block font-bold text-amber-700 hover:text-amber-900" href="/scan?purpose=warranty">Atau scan QR unit</Link>
-      {error && <p className="mt-6 rounded-xl bg-red-50 p-4 text-red-700" role="alert">{error}</p>}
+      <Link className="mt-4 inline-block font-bold text-[var(--brand-text)] hover:text-[var(--brand-text)]" href="/scan?purpose=warranty">Atau scan QR unit</Link>
+      {error && <p className="mt-6 rounded-xl bg-red-950/40 p-4 text-red-400" role="alert">{error}</p>}
     </main>
   );
 }

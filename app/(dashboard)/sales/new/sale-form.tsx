@@ -142,8 +142,8 @@ export function SaleForm({
     <form className="grid gap-6" onSubmit={submit}>
       {transactionType === "sale" && (
         <ol className="grid grid-cols-2 gap-2" aria-label="Tahapan transaksi">
-          <li className={`rounded-xl px-4 py-3 text-center text-sm font-black ${step === 1 ? "bg-stone-950 text-white" : "bg-stone-100 text-stone-500"}`}>1. Detail transaksi</li>
-          <li className={`rounded-xl px-4 py-3 text-center text-sm font-black ${step === 2 ? "bg-stone-950 text-white" : "bg-stone-100 text-stone-500"}`}>2. Pengujian unit</li>
+          <li className={`rounded-xl px-4 py-3 text-center text-sm font-black ${step === 1 ? "bg-[var(--ink)] text-white" : "bg-[var(--surface-2)] text-[var(--text-secondary)]"}`}>1. Detail transaksi</li>
+          <li className={`rounded-xl px-4 py-3 text-center text-sm font-black ${step === 2 ? "bg-[var(--ink)] text-white" : "bg-[var(--surface-2)] text-[var(--text-secondary)]"}`}>2. Pengujian unit</li>
         </ol>
       )}
 
@@ -161,13 +161,13 @@ export function SaleForm({
           <ReservationDetails key={unitId} selectedUnit={selectedUnit} />
         )}
 
-        {error && <p className="rounded-xl bg-red-50 p-4 text-sm text-red-700" role="alert">{error}</p>}
+        {error && <p className="rounded-xl bg-red-950/40 p-4 text-sm text-red-400" role="alert">{error}</p>}
         {transactionType === "sale" ? (
-          <button className="rounded-xl bg-amber-700 px-6 py-4 font-black text-white hover:bg-amber-800" type="button" onClick={goToTest}>
+          <button className="rounded-xl bg-[var(--brand-primary)] px-6 py-4 font-black text-white hover:bg-[var(--brand-strong)]" type="button" onClick={goToTest}>
             Selanjutnya: pengujian unit
           </button>
         ) : (
-          <button className="rounded-xl bg-amber-700 px-6 py-4 font-black text-white hover:bg-amber-800 disabled:cursor-wait disabled:opacity-60" type="submit" disabled={pending}>
+          <button className="rounded-xl bg-[var(--brand-primary)] px-6 py-4 font-black text-white hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60" type="submit" disabled={pending}>
             {pending ? "Memproses..." : "Konfirmasi reservasi"}
           </button>
         )}
@@ -175,17 +175,17 @@ export function SaleForm({
 
       {showStep2 && (
         <div className="grid gap-6">
-          <section className="rounded-2xl bg-stone-950 p-5 text-white">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-stone-400">Unit yang diuji</p>
+          <section className="rounded-2xl bg-[var(--ink)] p-5 text-white">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">Unit yang diuji</p>
             <p className="mt-2 text-xl font-black">{selectedUnit?.label ?? "—"}</p>
-            <p className="mt-1 font-mono text-sm text-amber-400">{selectedUnit?.id ?? ""}</p>
+            <p className="mt-1 font-mono text-sm text-[var(--brand-accent)]">{selectedUnit?.id ?? ""}</p>
           </section>
           <SaleTestSection onBlockedChange={setBlocked} />
-          {error && <p className="rounded-xl bg-red-50 p-4 text-sm text-red-700" role="alert">{error}</p>}
-          <p className="text-center text-sm font-medium text-stone-600">Pastikan test sudah ditinjau pembeli sebelum pembayaran. Konfirmasi menyimpan test dan transaksi sekaligus.</p>
+          {error && <p className="rounded-xl bg-red-950/40 p-4 text-sm text-red-400" role="alert">{error}</p>}
+          <p className="text-center text-sm font-medium text-[var(--text-secondary)]">Pastikan test sudah ditinjau pembeli sebelum pembayaran. Konfirmasi menyimpan test dan transaksi sekaligus.</p>
           <div className="grid grid-cols-2 gap-3">
-            <button className="rounded-xl border border-stone-300 px-4 py-4 font-bold text-stone-700 hover:bg-stone-100" type="button" onClick={() => setStep(1)} disabled={pending}>Kembali</button>
-            <button className="rounded-xl bg-amber-700 px-4 py-4 font-black text-white hover:bg-amber-800 disabled:cursor-wait disabled:opacity-60" type="submit" disabled={pending || blocked}>
+            <button className="rounded-xl border border-[var(--border)] px-4 py-4 font-bold text-[var(--text-secondary)] hover:bg-[var(--surface-2)]" type="button" onClick={() => setStep(1)} disabled={pending}>Kembali</button>
+            <button className="rounded-xl bg-[var(--brand-primary)] px-4 py-4 font-black text-white hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60" type="submit" disabled={pending || blocked}>
               {pending ? "Memproses..." : blocked ? "Diblokir" : "Konfirmasi penjualan"}
             </button>
           </div>

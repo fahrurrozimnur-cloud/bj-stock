@@ -39,14 +39,14 @@ export function ServicePartForm({ id, parts, defaultDate }: { id: string; parts:
   }
 
   if (parts.length === 0) {
-    return <p className="rounded-xl bg-red-50 p-4 text-sm font-bold text-[#c62828]">Tidak ada part dengan stok tersedia.</p>;
+    return <p className="rounded-xl bg-red-950/40 p-4 text-sm font-bold text-[var(--danger)]">Tidak ada part dengan stok tersedia.</p>;
   }
 
   return (
     <form className="grid gap-4 sm:grid-cols-[1fr_180px_auto] sm:items-end" onSubmit={submit}>
       <label className="text-sm font-bold">
         Part dari Bank Stock
-        <select className="mt-2 w-full rounded-xl border border-[#dde5de] bg-white px-4 py-3" name="partId" required defaultValue="">
+        <select className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3" name="partId" required defaultValue="">
           <option value="" disabled>Pilih part</option>
           {parts.map((part) => (
             <option value={part.id} key={part.id}>{part.name} · stok {part.stock} · {formatCurrency(part.cost)}</option>
@@ -55,12 +55,12 @@ export function ServicePartForm({ id, parts, defaultDate }: { id: string; parts:
       </label>
       <label className="text-sm font-bold">
         Tanggal
-        <input className="mt-2 w-full rounded-xl border border-[#dde5de] px-4 py-3" name="date" type="date" defaultValue={defaultDate} required />
+        <input className="mt-2 w-full rounded-xl border border-[var(--border)] px-4 py-3" name="date" type="date" defaultValue={defaultDate} required />
       </label>
-      <button className="rounded-xl bg-[#ff751f] px-5 py-3 font-black text-white hover:bg-[#d85b0b] disabled:bg-stone-400" type="submit" disabled={pending}>
+      <button className="rounded-xl bg-[var(--brand-secondary)] px-5 py-3 font-black text-white hover:bg-[var(--brand-secondary-strong)] disabled:bg-stone-400" type="submit" disabled={pending}>
         {pending ? "Menambah..." : "Pakai part"}
       </button>
-      {error && <p className="rounded-xl bg-red-50 p-4 text-sm text-[#c62828] sm:col-span-3" role="alert">{error}</p>}
+      {error && <p className="rounded-xl bg-red-950/40 p-4 text-sm text-[var(--danger)] sm:col-span-3" role="alert">{error}</p>}
     </form>
   );
 }

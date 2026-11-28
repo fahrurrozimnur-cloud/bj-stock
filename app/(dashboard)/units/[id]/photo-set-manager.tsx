@@ -267,30 +267,30 @@ export function PhotoSetManager({ unitId, sets, canManage, unitStatus }: PhotoSe
   }
 
   return (
-    <section className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6" aria-labelledby="photo-sets-heading">
+    <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6" aria-labelledby="photo-sets-heading">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">Media internal</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-text)]">Media internal</p>
           <h2 id="photo-sets-heading" className="mt-1 text-2xl font-black">Set foto unit</h2>
-          <p className="mt-2 text-sm text-stone-600">Pilih beberapa foto sekaligus, lalu upload dalam satu proses. Label Set 1, Set 2 dibuat otomatis.</p>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">Pilih beberapa foto sekaligus, lalu upload dalam satu proses. Label Set 1, Set 2 dibuat otomatis.</p>
         </div>
         {canManage && (
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={createSet} disabled={busy !== null} className="min-h-11 rounded-xl bg-[#198929] px-4 py-3 font-bold text-white hover:bg-[#147522] disabled:cursor-wait disabled:opacity-60">
+            <button type="button" onClick={createSet} disabled={busy !== null} className="min-h-11 rounded-xl bg-[var(--brand-primary)] px-4 py-3 font-bold text-white hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60">
               {busy === "create" ? "Membuat..." : "Buat set foto"}
             </button>
-            <button type="button" onClick={clearSelection} disabled={busy !== null || !canClearSelection} title={!canClearSelection ? "Pilihan set tidak dapat dihapus saat unit berstatus Listed." : undefined} className="min-h-11 rounded-xl border border-stone-300 px-4 py-3 font-bold text-stone-700 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" onClick={clearSelection} disabled={busy !== null || !canClearSelection} title={!canClearSelection ? "Pilihan set tidak dapat dihapus saat unit berstatus Listed." : undefined} className="min-h-11 rounded-xl border border-[var(--border)] px-4 py-3 font-bold text-[var(--text-secondary)] hover:bg-[var(--surface-2)] disabled:cursor-not-allowed disabled:opacity-50">
               Hapus pilihan
             </button>
           </div>
         )}
       </div>
 
-      {error && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
-      {status && <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700" role="status">{status}</p>}
+      {error && <p className="mt-4 rounded-xl bg-red-950/40 p-3 text-sm text-red-400" role="alert">{error}</p>}
+      {status && <p className="mt-4 rounded-xl bg-emerald-900/40 p-3 text-sm text-emerald-300" role="status">{status}</p>}
 
       {sets.length === 0 ? (
-        <p className="mt-6 rounded-xl bg-stone-50 p-4 text-sm text-stone-600">Belum ada set foto.</p>
+        <p className="mt-6 rounded-xl bg-[var(--surface-2)] p-4 text-sm text-[var(--text-secondary)]">Belum ada set foto.</p>
       ) : (
         <div className="mt-6 space-y-5">
           {sets.map((set) => (
@@ -372,23 +372,23 @@ function PhotoSetCard({ set, canManage, busy, canClearSelection, cleanupPending,
   const uploading = busy === `batch-${set.id_set}`;
 
   return (
-    <article className="rounded-xl border border-stone-200 bg-stone-50 p-3 sm:p-4">
+    <article className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-lg font-black">Set {set.display_ordinal}</h3>
-          <p className="text-sm text-stone-600">{set.photo_count}/4 foto · {set.is_complete ? "Lengkap" : "Draft"}</p>
-          {!canClearSelection && <p className="mt-1 text-sm text-amber-800">Pilihan set tidak dapat dihapus saat unit berstatus Listed.</p>}
+          <p className="text-sm text-[var(--text-secondary)]">{set.photo_count}/4 foto · {set.is_complete ? "Lengkap" : "Draft"}</p>
+          {!canClearSelection && <p className="mt-1 text-sm text-[var(--brand-text)]">Pilihan set tidak dapat dihapus saat unit berstatus Listed.</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {set.is_selected && <span className="rounded-full bg-[#198929] px-3 py-1 text-xs font-bold text-white">Terpilih</span>}
+          {set.is_selected && <span className="rounded-full bg-[var(--brand-primary)] px-3 py-1 text-xs font-bold text-white">Terpilih</span>}
           {canManage && !set.is_selected && (
-            <button type="button" className="min-h-11 rounded-lg border border-red-300 px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-50 disabled:opacity-50" disabled={busy !== null} onClick={() => onDelete(set)}>Hapus set</button>
+            <button type="button" className="min-h-11 rounded-lg border border-red-800 px-3 py-2 text-sm font-bold text-red-400 hover:bg-red-950/40 disabled:opacity-50" disabled={busy !== null} onClick={() => onDelete(set)}>Hapus set</button>
           )}
         </div>
       </div>
 
       {cleanupPending && canManage && (
-        <button type="button" className="mt-3 min-h-11 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800 disabled:opacity-50" disabled={busy !== null} onClick={() => onCleanup(set.id_set)}>Coba cleanup lagi</button>
+        <button type="button" className="mt-3 min-h-11 rounded-lg border border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 px-3 py-2 text-sm font-bold text-[var(--brand-text)] disabled:opacity-50" disabled={busy !== null} onClick={() => onCleanup(set.id_set)}>Coba cleanup lagi</button>
       )}
 
       {set.photos.length > 0 ? (
@@ -413,35 +413,35 @@ function PhotoSetCard({ set, canManage, busy, canClearSelection, cleanupPending,
           ))}
         </div>
       ) : (
-        <p className="mt-4 rounded-xl bg-white p-4 text-sm text-stone-500">Belum ada foto di set ini.</p>
+        <p className="mt-4 rounded-xl bg-[var(--surface)] p-4 text-sm text-[var(--text-secondary)]">Belum ada foto di set ini.</p>
       )}
 
       {canManage && (
         <form
-          className="mt-4 rounded-xl bg-white p-4"
+          className="mt-4 rounded-xl bg-[var(--surface)] p-4"
           onSubmit={(event) => {
             event.preventDefault();
             onUpload(set);
           }}
         >
-          <label className="block text-sm font-bold text-stone-700">
+          <label className="block text-sm font-bold text-[var(--text-secondary)]">
             {set.is_complete ? "Ganti 4 foto sekaligus" : <>Tambah foto ({remaining} slot tersisa)</>}
             <input
               key={`${set.id_set}-${inputResetVersion}`}
-              className="mt-2 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#198929] file:px-4 file:py-2 file:font-bold file:text-white hover:file:bg-[#147522]"
+              className="mt-2 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--brand-primary)] file:px-4 file:py-2 file:font-bold file:text-white hover:file:bg-[var(--brand-strong)]"
               type="file" multiple
               accept={PHOTO_TYPES.join(",")}
               required
               disabled={busy !== null}
               onChange={(event) => onChooseFiles(set, Array.from(event.target.files ?? []))}
             />
-            <span className="mt-1 block text-xs font-normal text-stone-500">
+            <span className="mt-1 block text-xs font-normal text-[var(--text-secondary)]">
               {set.is_complete ? "Pilih tepat 4 foto untuk mengganti set ini." : `JPG, PNG, atau WebP. Maks 5 MB per foto. Bisa pilih hingga ${remaining} foto sekaligus.`}
             </span>
           </label>
-          {selectedFileCount > 0 && <p className="mt-2 text-sm text-stone-600">{selectedFileCount} foto siap diupload.</p>}
+          {selectedFileCount > 0 && <p className="mt-2 text-sm text-[var(--text-secondary)]">{selectedFileCount} foto siap diupload.</p>}
           <button
-            className="mt-3 w-full rounded-xl bg-[#198929] px-4 py-3 font-bold text-white hover:bg-[#147522] disabled:cursor-wait disabled:opacity-60"
+            className="mt-3 w-full rounded-xl bg-[var(--brand-primary)] px-4 py-3 font-bold text-white hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60"
             type="submit"
             disabled={busy !== null || selectedFileCount === 0}
           >
@@ -453,17 +453,17 @@ function PhotoSetCard({ set, canManage, busy, canClearSelection, cleanupPending,
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {canManage ? (
           <>
-            <button type="button" className="min-h-11 rounded-lg bg-[#198929] px-3 py-2 text-sm font-bold text-white disabled:opacity-50" disabled={!set.is_complete || set.is_selected || busy !== null} onClick={() => onSelect(set)}>
+            <button type="button" className="min-h-11 rounded-lg bg-[var(--brand-primary)] px-3 py-2 text-sm font-bold text-white disabled:opacity-50" disabled={!set.is_complete || set.is_selected || busy !== null} onClick={() => onSelect(set)}>
               {busy === `select-${set.id_set}` ? "Memilih..." : "Pilih set"}
             </button>
             {set.is_selected && (
-              <button type="button" className="min-h-11 rounded-lg border border-stone-300 px-3 py-2 text-sm font-bold text-stone-700 disabled:opacity-50" disabled={busy !== null || !canClearSelection} onClick={onClear}>Hapus pilihan</button>
+              <button type="button" className="min-h-11 rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-bold text-[var(--text-secondary)] disabled:opacity-50" disabled={busy !== null || !canClearSelection} onClick={onClear}>Hapus pilihan</button>
             )}
-            {!set.is_complete && <span className="text-sm text-stone-600">Lengkapi 4 foto untuk memilih.</span>}
-            {set.is_selected && <span className="text-sm text-stone-600">Set terpilih tidak dapat dihapus; ganti keempat foto sekaligus.</span>}
+            {!set.is_complete && <span className="text-sm text-[var(--text-secondary)]">Lengkapi 4 foto untuk memilih.</span>}
+            {set.is_selected && <span className="text-sm text-[var(--text-secondary)]">Set terpilih tidak dapat dihapus; ganti keempat foto sekaligus.</span>}
           </>
         ) : (
-          <span className="text-sm text-stone-600">Teknisi: lihat saja, tanpa kontrol pengelolaan.</span>
+          <span className="text-sm text-[var(--text-secondary)]">Teknisi: lihat saja, tanpa kontrol pengelolaan.</span>
         )}
       </div>
     </article>

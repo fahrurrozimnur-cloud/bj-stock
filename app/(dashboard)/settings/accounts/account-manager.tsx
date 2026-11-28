@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { UserInfo } from "./page";
 
-const fieldClass = "w-full rounded-xl border border-[#dde5de] bg-white px-4 py-3 text-base text-[#172019] outline-none focus:border-[#198929] focus:ring-2 focus:ring-[#198929]/20";
+const fieldClass = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
 function formatDate(iso: string | null) {
   if (!iso) return "-";
@@ -69,9 +69,9 @@ export function AccountManager({ users, currentUserId }: { users: UserInfo[]; cu
 
   const roleBadge = (role: string) => {
     const colors: Record<string, string> = {
-      owner: "bg-[#ffdc50] text-[#172019]",
-      admin: "bg-[#198929] text-white",
-      teknisi: "bg-[#5e6b61] text-white",
+      owner: "bg-[var(--brand-accent)] text-[var(--text-primary)]",
+      admin: "bg-[var(--brand-primary)] text-white",
+      teknisi: "bg-[var(--text-secondary)] text-white",
     };
     return (
       <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold uppercase ${colors[role] ?? "bg-gray-200 text-gray-700"}`}>
@@ -82,12 +82,12 @@ export function AccountManager({ users, currentUserId }: { users: UserInfo[]; cu
 
   return (
     <>
-      {error && <p className="mt-4 rounded-xl bg-red-50 p-4 text-sm text-red-700" role="alert">{error}</p>}
-      {message && <p className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-700" role="status">{message}</p>}
+      {error && <p className="mt-4 rounded-xl bg-red-950/40 p-4 text-sm text-red-400" role="alert">{error}</p>}
+      {message && <p className="mt-4 rounded-xl bg-emerald-900/40 p-4 text-sm text-emerald-300" role="status">{message}</p>}
 
       {/* Create Account Form */}
-      <section className="mt-6 rounded-3xl bg-[#172019] px-4 py-5 text-white sm:p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffdc50]">Buat Akun Baru</p>
+      <section className="mt-6 rounded-3xl bg-[var(--ink)] px-4 py-5 text-white sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-accent)]">Buat Akun Baru</p>
         <h2 className="mt-1 text-lg font-black sm:text-xl">Tambah Admin / Teknisi</h2>
         <form className="mt-4 space-y-3.5" onSubmit={createAccount}>
           <div>
@@ -106,7 +106,7 @@ export function AccountManager({ users, currentUserId }: { users: UserInfo[]; cu
             </select>
           </div>
           <button
-            className="w-full rounded-xl bg-[#198929] px-5 py-3.5 text-sm font-black text-white hover:bg-[#147522] disabled:cursor-wait disabled:opacity-60"
+            className="w-full rounded-xl bg-[var(--brand-primary)] px-5 py-3.5 text-sm font-black text-white hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60"
             disabled={pending}
             type="submit"
           >
@@ -120,41 +120,41 @@ export function AccountManager({ users, currentUserId }: { users: UserInfo[]; cu
 
       {/* User List — Mobile card view */}
       <section className="mt-6">
-        <h2 className="text-lg font-black text-[#172019]">Daftar Akun</h2>
+        <h2 className="text-lg font-black text-[var(--text-primary)]">Daftar Akun</h2>
         <div className="mt-3 space-y-3 sm:hidden">
           {users.map((u) => (
-            <div key={u.id} className="rounded-2xl border border-[#dde5de] bg-white px-4 py-3.5">
+            <div key={u.id} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold text-[#172019]">{u.email}</p>
-                  {u.nama && <p className="mt-0.5 text-sm text-[#5e6b61]">{u.nama}</p>}
+                  <p className="truncate font-semibold text-[var(--text-primary)]">{u.email}</p>
+                  {u.nama && <p className="mt-0.5 text-sm text-[var(--text-secondary)]">{u.nama}</p>}
                 </div>
                 {roleBadge(u.role)}
               </div>
               <div className="mt-2 flex items-center gap-1.5">
-                <span className={`inline-block h-1.5 w-1.5 rounded-full ${u.banned ? "bg-red-600" : "bg-[#198929]"}`} />
-                <span className={`text-xs font-bold ${u.banned ? "text-red-600" : "text-[#198929]"}`}>
+                <span className={`inline-block h-1.5 w-1.5 rounded-full ${u.banned ? "bg-red-600" : "bg-[var(--brand-primary)]"}`} />
+                <span className={`text-xs font-bold ${u.banned ? "text-red-400" : "text-[var(--brand-text)]"}`}>
                   {u.banned ? "Nonaktif" : "Aktif"}
                 </span>
-                {(u.id === currentUserId && u.role !== "owner") && <span className="ml-auto text-xs text-[#5e6b61]">Akun Anda</span>}
+                {(u.id === currentUserId && u.role !== "owner") && <span className="ml-auto text-xs text-[var(--text-secondary)]">Akun Anda</span>}
               </div>
               {u.role !== "owner" && u.id !== currentUserId && (
-                <div className="mt-3 border-t border-[#dde5de] pt-3">
+                <div className="mt-3 border-t border-[var(--border)] pt-3">
                   {u.banned ? (
-                    <button className="w-full rounded-xl bg-[#198929] py-3 text-sm font-bold text-white hover:bg-[#147522] disabled:opacity-50" disabled={pending} onClick={() => toggleAccount(u.id, "reactivate")}>Aktifkan Akun</button>
+                    <button className="w-full rounded-xl bg-[var(--brand-primary)] py-3 text-sm font-bold text-white hover:bg-[var(--brand-strong)] disabled:opacity-50" disabled={pending} onClick={() => toggleAccount(u.id, "reactivate")}>Aktifkan Akun</button>
                   ) : (
-                    <button className="w-full rounded-xl border-2 border-red-600 bg-white py-3 text-sm font-bold text-red-600 hover:bg-red-50 disabled:opacity-50" disabled={pending} onClick={() => toggleAccount(u.id, "deactivate")}>Nonaktifkan Akun</button>
+                    <button className="w-full rounded-xl border-2 border-red-600 bg-[var(--surface)] py-3 text-sm font-bold text-red-400 hover:bg-red-950/40 disabled:opacity-50" disabled={pending} onClick={() => toggleAccount(u.id, "deactivate")}>Nonaktifkan Akun</button>
                   )}
                 </div>
               )}
-              {u.role === "owner" && <div className="mt-3 border-t border-[#dde5de] pt-3 text-center text-xs text-[#5e6b61]">Akun Owner — tidak bisa dinonaktifkan</div>}
+              {u.role === "owner" && <div className="mt-3 border-t border-[var(--border)] pt-3 text-center text-xs text-[var(--text-secondary)]">Akun Owner — tidak bisa dinonaktifkan</div>}
             </div>
           ))}
         </div>
         {/* User List — Desktop table view */}
-        <div className="mt-3 hidden overflow-x-auto rounded-2xl border border-[#dde5de] bg-white sm:block">
+        <div className="mt-3 hidden overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] sm:block">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#dde5de] bg-[#f7faf7] text-xs font-bold uppercase text-[#5e6b61]">
+            <thead className="border-b border-[var(--border)] bg-[var(--background)] text-xs font-bold uppercase text-[var(--text-secondary)]">
               <tr>
                 <th className="px-4 py-3">Email</th>
                 <th className="px-4 py-3">Nama</th>
@@ -163,25 +163,25 @@ export function AccountManager({ users, currentUserId }: { users: UserInfo[]; cu
                 <th className="px-4 py-3">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#dde5de]">
+            <tbody className="divide-y divide-[var(--border)]">
               {users.map((u) => (
-                <tr key={u.id} className="hover:bg-[#f7faf7]">
-                  <td className="max-w-48 truncate px-4 py-3 font-medium text-[#172019]">{u.email}</td>
-                  <td className="px-4 py-3 text-[#5e6b61]">{u.nama ?? "-"}</td>
+                <tr key={u.id} className="hover:bg-[var(--background)]">
+                  <td className="max-w-48 truncate px-4 py-3 font-medium text-[var(--text-primary)]">{u.email}</td>
+                  <td className="px-4 py-3 text-[var(--text-secondary)]">{u.nama ?? "-"}</td>
                   <td className="px-4 py-3">{roleBadge(u.role)}</td>
                   <td className="px-4 py-3">
-                    {u.banned ? <span className="text-xs font-bold text-red-600">Nonaktif</span> : <span className="text-xs font-bold text-[#198929]">Aktif</span>}
+                    {u.banned ? <span className="text-xs font-bold text-red-400">Nonaktif</span> : <span className="text-xs font-bold text-[var(--brand-text)]">Aktif</span>}
                   </td>
                   <td className="px-4 py-3">
                     {u.role !== "owner" && u.id !== currentUserId && (
                       u.banned ? (
-                        <button className="rounded-lg bg-[#198929] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#147522] disabled:opacity-50" disabled={pending} onClick={() => toggleAccount(u.id, "reactivate")}>Aktifkan</button>
+                        <button className="rounded-lg bg-[var(--brand-primary)] px-3 py-1.5 text-xs font-bold text-white hover:bg-[var(--brand-strong)] disabled:opacity-50" disabled={pending} onClick={() => toggleAccount(u.id, "reactivate")}>Aktifkan</button>
                       ) : (
                         <button className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-50" disabled={pending} onClick={() => toggleAccount(u.id, "deactivate")}>Nonaktifkan</button>
                       )
                     )}
-                    {u.role === "owner" && <span className="text-xs text-[#5e6b61]">Owner</span>}
-                    {u.id === currentUserId && u.role !== "owner" && <span className="text-xs text-[#5e6b61]">Anda</span>}
+                    {u.role === "owner" && <span className="text-xs text-[var(--text-secondary)]">Owner</span>}
+                    {u.id === currentUserId && u.role !== "owner" && <span className="text-xs text-[var(--text-secondary)]">Anda</span>}
                   </td>
                 </tr>
               ))}

@@ -1,7 +1,7 @@
 "use client";
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20";
+  "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
 export function DirectSaleDetails({
   listingPrice,
@@ -13,10 +13,10 @@ export function DirectSaleDetails({
   readonly defaultWarrantyDays: number;
 }) {
   return (
-    <section className="grid gap-5 rounded-2xl border border-stone-200 bg-white p-6 sm:grid-cols-2">
+    <section className="grid gap-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:grid-cols-2">
       <h2 className="text-xl font-black sm:col-span-2">Detail penjualan langsung</h2>
-      <label className="text-sm font-bold text-stone-700">
-        Harga jual <span className="text-red-600">*</span>
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
+        Harga jual <span className="text-red-400">*</span>
         <input
           className={fieldClass}
           name="salePrice"
@@ -27,8 +27,8 @@ export function DirectSaleDetails({
           required
         />
       </label>
-      <label className="text-sm font-bold text-stone-700">
-        Tanggal transaksi <span className="text-red-600">*</span>
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
+        Tanggal transaksi <span className="text-red-400">*</span>
         <input
           className={fieldClass}
           name="transactionDate"
@@ -37,8 +37,8 @@ export function DirectSaleDetails({
           required
         />
       </label>
-      <label className="text-sm font-bold text-stone-700">
-        Durasi garansi (hari) <span className="text-red-600">*</span>
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
+        Durasi garansi (hari) <span className="text-red-400">*</span>
         <input
           className={fieldClass}
           name="warrantyDays"
@@ -49,7 +49,7 @@ export function DirectSaleDetails({
           required
         />
       </label>
-      <label className="text-sm font-bold text-stone-700">
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
         Channel
         <select className={fieldClass} name="channel" defaultValue="Offline" required>
           <option>Offline</option>
@@ -59,7 +59,7 @@ export function DirectSaleDetails({
           <option>WA</option>
         </select>
       </label>
-      <label className="text-sm font-bold text-stone-700">
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
         Metode bayar
         <select className={fieldClass} name="paymentMethod" defaultValue="Tunai" required>
           <option>Tunai</option>

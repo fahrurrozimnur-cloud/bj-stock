@@ -38,11 +38,11 @@ export function KatalogDetailClient({
       <div className="mx-auto md:grid md:max-w-5xl md:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] md:items-start md:gap-6 md:px-6 md:py-6">
         {/* Gallery */}
         {publicPhotos.length > 0 ? (
-          <div className="overflow-hidden md:rounded-2xl md:border md:border-[#dde5de] md:bg-white md:shadow-sm">
+          <div className="overflow-hidden md:rounded-2xl md:border md:border-[var(--border)] md:bg-[var(--surface)] md:shadow-sm">
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="relative aspect-[4/3] w-full bg-[#eaf0ec]"
+              className="relative aspect-[4/3] w-full bg-[var(--surface-2)]"
             >
               <Image
                 src={publicPhotos[activeIdx]}
@@ -53,14 +53,14 @@ export function KatalogDetailClient({
               />
             </button>
             {publicPhotos.length > 1 && (
-              <div className="flex gap-1.5 overflow-x-auto bg-white px-5 py-2">
+              <div className="flex gap-1.5 overflow-x-auto bg-[var(--surface)] px-5 py-2">
                 {publicPhotos.map((url, i) => (
                   <button
                     key={url}
                     type="button"
                     onClick={() => setActiveIdx(i)}
                     className={`h-13 w-13 shrink-0 overflow-hidden rounded-md border-2 ${
-                      i === activeIdx ? "border-[#198929]" : "border-transparent"
+                      i === activeIdx ? "border-[var(--brand-primary)]" : "border-transparent"
                     }`}
                   >
                     <Image
@@ -77,13 +77,13 @@ export function KatalogDetailClient({
             )}
           </div>
         ) : (
-          <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 bg-[#eaf0ec] text-[#5e6b61]">
+          <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 bg-[var(--surface-2)] text-[var(--text-secondary)]">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-[24%]"><rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M2 18h20l-1.5 2h-17z" /></svg>
             <span className="text-sm font-medium">Foto belum tersedia</span>
           </div>
         )}
 
-        <div className="min-w-0 md:overflow-hidden md:rounded-2xl md:border md:border-[#dde5de] md:bg-white md:shadow-sm">
+        <div className="min-w-0 md:overflow-hidden md:rounded-2xl md:border md:border-[var(--border)] md:bg-[var(--surface)] md:shadow-sm">
           {children}
         </div>
       </div>
