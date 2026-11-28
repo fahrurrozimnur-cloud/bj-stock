@@ -2,9 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { StatusButton } from "./status-button";
-import { UpgradeForm } from "./upgrade-form";
 import { DelistButton, ReactivateButton } from "./delist-form";
-import { DowngradePartButton } from "./downgrade-part-button";
 import { EditSpecButton } from "./edit-spec-button";
 import { PhotoUploadForm } from "./photo-upload";
 import { PhotoGallery } from "./photo-gallery";
@@ -26,7 +24,7 @@ export default async function UnitDetailPage({ params }: { params: Promise<{ id:
     return <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><p className="rounded-xl bg-red-950/40 p-4 text-red-400" role="alert">{result.message}</p></main>;
   }
 
-  const { unit, upgrades, parts, specHistory, isAdmin, isTeknisi, activeReservationId, warnings } = result;
+  const { unit, specHistory, isAdmin, warnings } = result;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
@@ -52,20 +50,8 @@ export default async function UnitDetailPage({ params }: { params: Promise<{ id:
               <StatusButton id={unit.id_unit} nextStatus={unit.status === "Listed" ? null : nextStatusOrNull(unit.status)} listingPrice={unit.harga_listing} />
             )}
             <div className="mt-5 flex flex-wrap gap-3">
-              {isAdmin && (unit.status === "Ready" || unit.status === "Listed") && (
-                <Link className="rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-[var(--text-primary)] hover:bg-[var(--brand-primary)]" href={`/sales/new?unit=${unit.id_unit}`}>Transaksi</Link>
-              )}
-              {isAdmin && unit.status === "Dipesan" && activeReservationId && (
-                <Link className="rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-[var(--text-primary)] hover:bg-[var(--brand-primary)]" href={`/sales/new?reservation=${activeReservationId}`}>Lunasi reservasi</Link>
-              )}
-              {isAdmin && unit.status === "Dipesan" && !activeReservationId && (
-                <Link className="rounded-xl border border-[var(--border-strong)] px-5 py-3 font-bold hover:border-[var(--brand-primary)] hover:text-[var(--brand-accent)]" href="/sales?view=reservations">Lihat reservasi</Link>
-              )}
-              {(unit.status === "Terjual" || unit.status === "Selesai") && (
-                <Link className="rounded-xl border border-[var(--border-strong)] px-5 py-3 font-bold hover:border-[var(--brand-primary)] hover:text-[var(--brand-accent)]" href={`/warranty?unit=${unit.id_unit}`}>Lihat garansi</Link>
-              )}
-              {(isAdmin || isTeknisi) && (
-                <Link className="rounded-xl border border-[var(--border-strong)] px-5 py-3 font-bold hover:border-[var(--brand-secondary)] hover:text-[var(--brand-secondary-text)]" href={`/service/new?unit=${unit.id_unit}`}>Terima servis</Link>
+              {unit.status === "Listed" && (
+                <Link className="rounded-xl border border-[var(--border-strong)] px-5 py-3 font-bold hover:border-[var(--brand-primary)] hover:text-[var(--brand-accent)]" href={`/katalog/${unit.id_unit}`} target="_blank">Lihat di katalog</Link>
               )}
               {isAdmin && (unit.status === "Ready" || unit.status === "Listed") && <DelistButton id={unit.id_unit} />}
             </div>
@@ -106,40 +92,6 @@ export default async function UnitDetailPage({ params }: { params: Promise<{ id:
             </details>
           </section>
 
-          <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-text)]">Riwayat biaya</p>
-                <h2 className="mt-1 text-2xl font-black">Upgrade Log</h2>
-              </div>
-            </div>
-            {(isAdmin || isTeknisi) && (
-              <details className="mt-5 rounded-xl bg-[var(--surface-2)] p-4">
-                <summary className="cursor-pointer font-bold text-[var(--brand-text)]">Tambah upgrade / downgrade</summary>
-                <UpgradeForm key={unit.spek_saat_ini} unitId={unit.id_unit} defaultDate={new Date().toISOString().slice(0, 10)} currentSpecs={unit.spek_saat_ini} parts={parts.map((p) => ({ idPart: p.id_part, name: p.jenis_part, stock: p.stock_qty, cost: p.modal_per_unit }))} />
-              </details>
-            )}
-            {upgrades.length === 0 ? (
-              <p className="mt-6 text-[var(--text-secondary)]">Belum ada upgrade pada unit ini.</p>
-            ) : (
-              <div className="mt-6 divide-y divide-stone-100">
-                {upgrades.map((upgrade) => (
-                  <div className="flex items-start justify-between gap-4 py-4" key={upgrade.id_log}>
-                    <div>
-                      <p className="font-bold">{upgrade.jenis === "downgrade" ? "Downgrade spek" : upgrade.id_part ?? "Jasa tanpa part"}</p>
-                      {upgrade.spek_setelah && <p className="mt-1 whitespace-pre-wrap text-sm text-[var(--text-secondary)]">Spek setelah: {upgrade.spek_setelah}</p>}
-                      <p className="mt-1 text-sm text-[var(--text-secondary)]">{upgrade.catatan ?? "Tanpa catatan"}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className={upgrade.jenis === "downgrade" ? "font-black text-red-400" : "font-black"}>{upgrade.jenis === "downgrade" ? "−" : ""}{formatCurrency(upgrade.biaya)}</p>
-                      <p className="mt-1 text-xs text-[var(--text-secondary)]">{formatDate(upgrade.tanggal)}</p>
-                      {(isAdmin || isTeknisi) && upgrade.jenis === "part" && upgrade.id_part && <DowngradePartButton unitId={unit.id_unit} logId={upgrade.id_log} partId={upgrade.id_part} />}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
         </div>
 
         <aside className="h-fit rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center lg:sticky lg:top-6">

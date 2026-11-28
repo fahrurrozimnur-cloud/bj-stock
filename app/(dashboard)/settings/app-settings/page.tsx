@@ -12,9 +12,9 @@ export type AppSetting = {
 export default async function AppSettingsPage() {
   const supabase = await createClient();
   const { data: authData } = await supabase.auth.getUser();
-  if (!authData.user) redirect("/scan");
+  if (!authData.user) redirect("/units");
   const role = authData.user.app_metadata.role;
-  if (role !== "admin" && role !== "owner") redirect("/scan");
+  if (role !== "admin" && role !== "owner") redirect("/units");
 
   const { data, error } = await supabase
     .from("app_settings")

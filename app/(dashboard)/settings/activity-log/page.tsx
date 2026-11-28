@@ -17,7 +17,7 @@ export type LogEntry = {
 export default async function ActivityLogPage() {
   const supabase = await createClient();
   const { data: authData } = await supabase.auth.getUser();
-  if (authData.user?.app_metadata.role !== "owner") redirect("/scan");
+  if (authData.user?.app_metadata.role !== "owner") redirect("/units");
 
   const { data, error } = await supabase
     .from("admin_actions_log")

@@ -19,7 +19,7 @@ export type UserInfo = {
 export default async function AccountsPage() {
   const supabase = await createClient();
   const { data: authData } = await supabase.auth.getUser();
-  if (authData.user?.app_metadata.role !== "owner") redirect("/scan");
+  if (authData.user?.app_metadata.role !== "owner") redirect("/units");
 
   const supabaseAdmin = await createAdminClient();
   const { data, error } = await supabaseAdmin.auth.admin.listUsers({ perPage: 100 });

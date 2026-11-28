@@ -8,7 +8,7 @@ export default async function SettingsLayout({ children }: { children: React.Rea
   const { data } = await supabase.auth.getUser();
   const role = data.user?.app_metadata.role;
 
-  if (!data.user || role !== "owner") redirect("/scan");
+  if (!data.user || role !== "owner") redirect("/units");
 
   return <>{children}</>;
 }

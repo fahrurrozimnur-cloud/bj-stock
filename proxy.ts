@@ -34,18 +34,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/dashboard/:path*",
     "/units/:path*",
-    "/bank-stock/:path*",
-    "/sales/:path*",
-    "/warranty/:path*",
-    "/service/:path*",
-    "/customers/:path*",
-    "/scan/:path*",
-    "/finance/:path*",
-    "/reports/:path*",
-    "/export/:path*",
-    "/help/:path*",
     "/settings/:path*",
   ],
 };

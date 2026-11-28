@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { unitDetailSchema, upgradeHistorySchema } from "@/lib/validation/unit";
+import { unitDetailSchema } from "@/lib/validation/unit";
 
 const idSchema = z.string().min(1).max(100);
 
@@ -30,16 +30,10 @@ export async function GET(
       return NextResponse.json({ error: "ID unit tidak valid." }, { status: 400 });
     }
 
-    const [unitResult, historyResult] = await Promise.all([
-      supabase.from("units").select("*").eq("id_unit", parsedId.data).maybeSingle(),
-      supabase
-        .from("upgrade_log")
-        .select("id_log, id_part, jenis, biaya, spek_setelah, tanggal, catatan")
-        .eq("id_unit", parsedId.data)
-        .order("tanggal", { ascending: false }),
-    ]);
+    // Fase katalog: upgrade log belum diaktifkan, jadi daftar upgrade selalu kosong.
+    const unitResult = await supabase.from("units").select("*").eq("id_unit", parsedId.data).maybeSingle();
 
-    if (unitResult.error || historyResult.error) {
+    if (unitResult.error) {
       return NextResponse.json({ error: "Detail unit gagal dimuat." }, { status: 500 });
     }
     if (!unitResult.data) {
@@ -47,12 +41,11 @@ export async function GET(
     }
 
     const unit = unitDetailSchema.safeParse(unitResult.data);
-    const upgrades = upgradeHistorySchema.safeParse(historyResult.data);
-    if (!unit.success || !upgrades.success) {
+    if (!unit.success) {
       return NextResponse.json({ error: "Format data unit tidak valid." }, { status: 500 });
     }
 
-    return NextResponse.json({ unit: unit.data, upgrades: upgrades.data });
+    return NextResponse.json({ unit: unit.data, upgrades: [] });
   } catch (error) {
     console.error("GET /api/units/[id] failed", error);
     return NextResponse.json({ error: "Terjadi kesalahan server." }, { status: 500 });
