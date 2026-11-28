@@ -3,8 +3,9 @@
 Website katalog toko laptop yang **terisi dan ter-update otomatis dari katalog WhatsApp
 Business**, plus dashboard internal (stok, penjualan, servis, garansi, keuangan).
 
-Versi pertama: **Optimus Computindo**, ditandai dengan tag git
-`projek-katalog-website-otomatis-v1` di repo `fahrurrozimnur-cloud/bj-stock`.
+Versi pertama: **Optimus Computindo**. Snapshot v1 disimpan di branch
+`projek-katalog-website-otomatis-v1` (repo `fahrurrozimnur-cloud/bj-stock`). Pengembangan Optimus
+berlanjut di branch `optimus`.
 
 ---
 

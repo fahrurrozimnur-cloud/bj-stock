@@ -9,7 +9,7 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 ## Fork Optimus Computindo — 28 November 2026
 
-Bagian dari **PROJEK KATALOG WEBSITE OTOMATIS**: playbook lengkap & checklist toko baru di `docs/PROJEK-KATALOG-WEBSITE-OTOMATIS.md`, skrip database `scripts/apply-migrations.py`, tag `projek-katalog-website-otomatis-v1`.
+Bagian dari **PROJEK KATALOG WEBSITE OTOMATIS**: playbook lengkap & checklist toko baru di `docs/PROJEK-KATALOG-WEBSITE-OTOMATIS.md`, skrip database `scripts/apply-migrations.py`, snapshot di branch `projek-katalog-website-otomatis-v1`.
 
 Repo `fahrurrozimnur-cloud/bj-stock` branch **`optimus`** = BJ Stock (upstream `mobimku/bj-stock` @ `ae1d5f8`) yang dipakai untuk **Optimus Computindo**. Branch `master` tetap salinan kode BJ asli; jangan deploy production dari `master`.
 
