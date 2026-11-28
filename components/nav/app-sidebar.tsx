@@ -15,7 +15,7 @@ export function AppSidebar({ role, email }: { role: AppRole; email: string }) {
     <aside className="hidden h-screen w-64 shrink-0 flex-col overflow-hidden bg-[var(--brand-primary)] text-white md:flex md:h-screen">
       <Link className="flex shrink-0 items-center gap-3 border-b border-white/15 px-6 py-5 text-xl font-black tracking-tight" href="/units">
         <Image className="size-10 shrink-0" src={logo} alt="" priority />
-        <span>OPTIMUS <span className="text-[#22d3ee]">STOCK</span></span>
+        <span>OPTIMUS <span className="text-[#fbbf24]">STOCK</span></span>
       </Link>
       <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain p-4" aria-label="Navigasi utama">
         {itemsForRole(role).map((item) => {

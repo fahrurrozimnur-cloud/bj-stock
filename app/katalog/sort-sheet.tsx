@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 const sorts = [
@@ -18,6 +18,7 @@ export function CatalogSortSheet({
   price: string;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [selSort, setSelSort] = useState(activeSort);
 
   function apply() {
@@ -25,7 +26,7 @@ export function CatalogSortSheet({
     if (price) p.set("price", price);
     if (selSort !== "newest") p.set("sort", selSort);
     const qs = p.toString();
-    router.push(`/katalog${qs ? "?" + qs : ""}`);
+    router.push(`${pathname}${qs ? "?" + qs : ""}`);
     (document.getElementById("sortSheet") as HTMLDialogElement)?.close();
   }
 

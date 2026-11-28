@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
-/* Optimus Computindo — tema gelap hitam/ungu "cyberpunk".
+/* Optimus Computindo — tema gelap hitam/merah tua, selaras banner header katalog.
    Semua warna komponen merujuk variabel ini; versi cetak (invoice/tanda terima)
    memakai palet terang di blok @media print di bawah. */
 :root {
   color-scheme: dark;
-  --brand-primary: #a855f7;
-  --brand-strong: #7e22ce;
-  --brand-text: #d8b4fe;
-  --brand-secondary: #d946ef;
-  --brand-secondary-strong: #c026d3;
-  --brand-secondary-text: #f0abfc;
-  --brand-accent: #22d3ee;
+  --brand-primary: #a3161d;
+  --brand-strong: #7f1015;
+  --brand-text: #fca5a5;
+  --brand-secondary: #c2410c;
+  --brand-secondary-strong: #9a3412;
+  --brand-secondary-text: #fdba74;
+  --brand-accent: #fbbf24;
   --warning-text: #fcd34d;
-  --ink: #05020a;
-  --background: #0a0612;
-  --surface: #130b20;
-  --surface-2: #1b1130;
-  --surface-3: #261842;
-  --text-primary: #f3e8ff;
-  --text-secondary: #b9abd6;
-  --text-muted: #8b7dab;
-  --border: #2f2149;
-  --border-strong: #4c3575;
+  --ink: #070303;
+  --background: #0c0707;
+  --surface: #160c0d;
+  --surface-2: #1f1112;
+  --surface-3: #2b1718;
+  --text-primary: #fbefef;
+  --text-secondary: #c9abac;
+  --text-muted: #9a7d7e;
+  --border: #3a2223;
+  --border-strong: #5e3335;
   --danger: #f87171;
   --info: #38bdf8;
   background: var(--background);
@@ -31,7 +31,7 @@
 }
 
 ::selection {
-  background: #a855f7;
+  background: #a3161d;
   color: #ffffff;
 }
 
@@ -68,24 +68,24 @@ textarea {
 @media print {
   :root {
     color-scheme: light;
-    --brand-primary: #7e22ce;
-    --brand-strong: #6b21a8;
-    --brand-text: #6b21a8;
-    --brand-secondary: #a21caf;
-    --brand-secondary-strong: #86198f;
-    --brand-secondary-text: #86198f;
-    --brand-accent: #0891b2;
+    --brand-primary: #991b1b;
+    --brand-strong: #7f1d1d;
+    --brand-text: #7f1d1d;
+    --brand-secondary: #c2410c;
+    --brand-secondary-strong: #9a3412;
+    --brand-secondary-text: #9a3412;
+    --brand-accent: #b45309;
     --warning-text: #92400e;
-    --ink: #120a1f;
+    --ink: #1f0a0a;
     --background: #ffffff;
     --surface: #ffffff;
-    --surface-2: #f5f3ff;
-    --surface-3: #ede9fe;
-    --text-primary: #120a1f;
-    --text-secondary: #4b4563;
-    --text-muted: #6b6485;
-    --border: #ddd6fe;
-    --border-strong: #a78bfa;
+    --surface-2: #fef2f2;
+    --surface-3: #fee2e2;
+    --text-primary: #1f0a0a;
+    --text-secondary: #574041;
+    --text-muted: #7a5f60;
+    --border: #fecaca;
+    --border-strong: #f87171;
     --danger: #b91c1c;
   }
 

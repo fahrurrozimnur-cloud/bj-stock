@@ -20,13 +20,13 @@ type Unit = ReturnType<typeof buildUnitListRows>[number];
 
 const statusColor: Record<(typeof statuses)[number], string> = {
   Masuk: "bg-sky-900/40 text-sky-300",
-  QC: "bg-violet-900/40 text-violet-300",
+  QC: "bg-amber-900/40 text-amber-300",
   Ready: "bg-emerald-900/40 text-emerald-300",
   Listed: "bg-[var(--brand-primary)]/15 text-[var(--brand-text)]",
   Dipesan: "bg-orange-100 text-orange-800",
   Terjual: "bg-stone-800 text-white",
   Selesai: "bg-[var(--surface-3)] text-[var(--text-secondary)]",
-  Delisted: "bg-red-900/40 text-red-300",
+  Delisted: "bg-zinc-800 text-zinc-300",
 };
 
 function viewHref(filters: Filters, view: (typeof views)[number]) {
@@ -149,7 +149,7 @@ export default async function UnitsPage({ searchParams }: { readonly searchParam
           <p className="mt-2 text-[var(--text-secondary)]">Pantau posisi setiap laptop dari masuk sampai selesai.</p>
         </div>
         {['admin', 'owner'].includes(authData.user?.app_metadata.role ?? '') && (
-          <Link className="flex min-h-11 items-center rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)] active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" href="/units/new">Tambah unit</Link>
+          <Link className="flex min-h-11 items-center rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)] active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" href="/units/new">Tambah unit</Link>
         )}
       </div>
 

@@ -83,7 +83,7 @@ export default async function FinancePage({
         <form className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4" method="get">
           <DateFilter label="Dari" name="start" value={start} />
           <DateFilter label="Sampai" name="end" value={end} />
-          <button className="col-span-2 rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)]" type="submit">Terapkan periode</button>
+          <button className="col-span-2 rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)]" type="submit">Terapkan periode</button>
         </form>
       </header>
 

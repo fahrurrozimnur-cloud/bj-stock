@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const prices = [
   { label: "Semua harga", value: "" },
@@ -10,6 +11,8 @@ const prices = [
 ];
 
 export function CatalogFilterBar({ activePrice, activeSort }: { activePrice: string; activeSort: string }) {
+  // Catalog is served at both "/" (home) and "/katalog"; keep filters on the current one.
+  const pathname = usePathname();
   return (
     <div className="space-y-2 px-5 pt-4 md:flex md:items-center md:justify-between md:space-y-0 md:px-6 md:pt-5">
       <div className="flex flex-wrap gap-1.5">
@@ -21,7 +24,7 @@ export function CatalogFilterBar({ activePrice, activeSort }: { activePrice: str
           return (
           <Link
             key={price.value}
-            href={`/katalog${query ? `?${query}` : ""}`}
+            href={`${pathname}${query ? `?${query}` : ""}`}
             className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition ${
               activePrice === price.value
                 ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"

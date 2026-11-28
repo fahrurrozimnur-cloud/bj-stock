@@ -92,7 +92,7 @@ export function CatalogHeader({ links: contacts }: { readonly links: CatalogCont
   const links = buildLinks(contacts);
 
   return (
-    <header className="z-10 bg-[#b5222b] bg-[url('/katalog-header.webp')] bg-cover bg-top md:sticky md:top-0">
+    <header className="z-10 bg-[#9f1a21] bg-[url('/katalog-header.webp')] bg-cover bg-top md:sticky md:top-0">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-4 md:flex-row md:items-center md:gap-6 md:px-6 md:py-3">
         <div className="flex min-w-0 items-center gap-4">
           <img src="/logo.png" alt="Optimus Computindo" width={56} height={56} className="h-14 w-14 shrink-0 md:h-11 md:w-11" />

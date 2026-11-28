@@ -146,7 +146,7 @@ export function UnitForm({ defaultDate }: { defaultDate: string }) {
       )}
       <div className="flex justify-end md:col-span-2">
         <button
-          className="rounded-xl bg-[var(--brand-primary)] px-6 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60"
+          className="rounded-xl bg-[var(--brand-primary)] px-6 py-3 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60"
           type="submit"
           disabled={pending}
         >

@@ -59,7 +59,7 @@ export default async function SalesPage({
           <h1 className="mt-2 text-4xl font-black tracking-tight">Penjualan</h1>
           <p className="mt-2 text-[var(--text-secondary)]">Invoice, harga jual, margin aktual, dan reservasi DP.</p>
         </div>
-        {admin && <Link className="rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)]" href="/scan?purpose=sale">Scan unit untuk dijual</Link>}
+        {admin && <Link className="rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)]" href="/scan?purpose=sale">Scan unit untuk dijual</Link>}
       </div>
 
       <div className="mt-6 flex gap-1 rounded-xl bg-[var(--surface-2)] p-1" role="tablist">

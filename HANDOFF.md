@@ -7,6 +7,18 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 ---
 
+## Tema Merah Tua + Katalog Jadi Home Page — 28 November 2026
+
+**Dibangun**
+- `app/globals.css`: palet ungu/cyan diganti merah tua selaras banner (`--brand-primary #a3161d`, `--brand-strong #7f1015`, teks harga `#fca5a5`, aksen emas `#fbbf24`, netral hitam kemerahan). Palet print ikut merah. Glow tombol `rgba(168,85,247)` → `rgba(163,22,29)`; tulisan "STOCK" di nav jadi emas.
+- Badge status yang bentrok dengan merah: `Delisted` → abu (zinc), `QC` (Daftar Unit) → amber, `Terjual` (Dashboard) → stone.
+- `/` sekarang menampilkan katalog publik (re-export `app/katalog/page.tsx`, metadata judul toko). Sebelumnya `/` → `/dashboard` → `/login` bagi pengunjung. `/katalog` tetap jalan; filter/urutkan memakai path aktif; tombol Kembali di detail unit → `/`.
+- Staf: login lewat `/login` (setelah login tetap ke `/units`); dashboard di `/dashboard`.
+
+**Cara uji**: buka `/` (360/390/1280px), klik filter harga → tetap di `/`, buka `/login`. tsc + `next build` lulus.
+
+---
+
 ## Katalog Optimus: Header Banner Merah + Link Kontak — 28 November 2026
 
 **Dibangun**
@@ -40,7 +52,7 @@ Repo `fahrurrozimnur-cloud/bj-stock` branch **`optimus`** = BJ Stock (upstream `
 
 **Perubahan kode di branch `optimus`**
 - Rebrand ke Optimus Computindo (nama, alamat Yogyakarta, invoice/tanda terima). Logo resmi: `assets/logo.png` (import next/image), `public/logo.png` (header katalog), `app/icon.png` & `app/apple-icon.png` (favicon).
-- Tema gelap hitam/ungu/cyan lewat variabel CSS di `app/globals.css`; palet terang otomatis saat print.
+- Tema gelap hitam/merah tua lewat variabel CSS di `app/globals.css` (sebelumnya ungu/cyan); palet terang otomatis saat print.
 - `202611280001_configurable_unit_id_prefix.sql`: prefix ID unit dari `app_settings.unit_id_prefix` (default `BJ`; Optimus = `OPT`). Regex scan/garansi menerima prefix 2–5 karakter.
 - `202611280002_restrict_photo_remediation_view.sql`: view diagnostik `unit_photo_set_remediation` tidak lagi bisa dibaca role `anon`.
 - Katalog publik: unit `Reseller` hasil mirror katalog WA Optimus ditampilkan sebagai stok Optimus (bukan "Stok mitra").

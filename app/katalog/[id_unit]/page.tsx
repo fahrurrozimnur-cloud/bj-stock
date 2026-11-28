@@ -94,7 +94,7 @@ export default async function KatalogDetailPage({
           <p className="mt-2 text-sm text-[var(--text-secondary)]">
             Unit dengan kode <strong className="font-mono">{id_unit}</strong> tidak ditemukan atau sudah tidak tersedia untuk dijual.
           </p>
-          <Link href="/katalog" className="mt-6 inline-block rounded-xl bg-[var(--brand-primary)] px-6 py-3 text-sm font-bold text-white">
+          <Link href="/" className="mt-6 inline-block rounded-xl bg-[var(--brand-primary)] px-6 py-3 text-sm font-bold text-white">
             Kembali ke Katalog
           </Link>
         </div>
@@ -114,7 +114,7 @@ export default async function KatalogDetailPage({
     <main className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
       <CatalogDetailTracker idUnit={unit.id_unit} />
       <div className="mx-auto flex max-w-5xl items-center gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-5 py-4 md:border-b-0 md:bg-transparent md:px-6 md:pb-0">
-        <Link href="/katalog" className="flex items-center gap-1 text-sm font-medium text-[var(--text-secondary)]">
+        <Link href="/" className="flex items-center gap-1 text-sm font-medium text-[var(--text-secondary)]">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
           Kembali
         </Link>

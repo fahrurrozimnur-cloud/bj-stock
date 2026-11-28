@@ -141,7 +141,7 @@ function WarrantyLookup({ error }: { error?: string }) {
             ID unit
             <input className="mt-2 w-full rounded-xl border border-[var(--border)] px-4 py-3 font-mono uppercase outline-none focus:border-[var(--brand-primary)]" name="unit" placeholder="OPT-HP-2607-001" required />
           </label>
-          <button className="rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)]" type="submit">Cari garansi</button>
+          <button className="rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)]" type="submit">Cari garansi</button>
         </form>
       </div>
       <Link className="mt-4 inline-block font-bold text-[var(--brand-text)] hover:text-[var(--brand-text)]" href="/scan?purpose=warranty">Atau scan QR unit</Link>

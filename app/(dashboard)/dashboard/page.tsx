@@ -31,9 +31,9 @@ const STATUS_COLORS: Record<(typeof unitStatuses)[number], string> = {
   Ready: "bg-emerald-900/40 text-emerald-300",
   Listed: "bg-blue-100 text-blue-700",
   Dipesan: "bg-orange-100 text-orange-700",
-  Terjual: "bg-violet-900/40 text-violet-300",
+  Terjual: "bg-stone-800 text-white",
   Selesai: "bg-[var(--surface-2)] text-[var(--text-secondary)]",
-  Delisted: "bg-red-900/40 text-red-400",
+  Delisted: "bg-zinc-800 text-zinc-300",
 };
 
 export default async function DashboardPage() {
