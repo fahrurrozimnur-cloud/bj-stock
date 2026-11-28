@@ -87,16 +87,16 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <Link className="text-sm font-bold text-[#198929] hover:text-[#147522]" href="/customers">Kembali ke daftar customer</Link>
-      <section className="mt-6 overflow-hidden rounded-3xl border border-[#dde5de] bg-white">
-        <header className="bg-[#198929] p-7 text-white sm:p-9">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffdc50]">Profil customer</p>
+      <Link className="text-sm font-bold text-[var(--brand-text)] hover:text-[var(--brand-text)]" href="/customers">Kembali ke daftar customer</Link>
+      <section className="mt-6 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)]">
+        <header className="bg-[var(--brand-primary)] p-7 text-white sm:p-9">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-accent)]">Profil customer</p>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
             <div><h1 className="text-4xl font-black tracking-tight">{customer.data.nama}</h1><p className="mt-2 text-white/75">Terdaftar {formatDate(customer.data.created_at.slice(0, 10))}</p></div>
             <div className="flex items-center gap-2">
               {["admin", "owner"].includes(role) && <EditCustomerButton customer={{ id_customer: customer.data.id_customer, nama: customer.data.nama, kontak_wa: customer.data.kontak_wa, segmen: customer.data.segmen, sumber_lead: customer.data.sumber_lead }} />}
               {["admin", "owner"].includes(role) && <DeleteCustomerButton idCustomer={customer.data.id_customer} />}
-              {customer.data.kontak_wa && <a className="rounded-xl bg-white px-5 py-3 font-black text-[#147522]" href={"https://wa.me/" + customer.data.kontak_wa.replace(/\D/g, "")} target="_blank" rel="noreferrer">WA</a>}
+              {customer.data.kontak_wa && <a className="rounded-xl bg-[var(--surface)] px-5 py-3 font-black text-[var(--brand-text)]" href={"https://wa.me/" + customer.data.kontak_wa.replace(/\D/g, "")} target="_blank" rel="noreferrer">WA</a>}
             </div>
           </div>
         </header>
@@ -109,18 +109,18 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
 
       <section className="mt-8">
         <div className="flex items-end justify-between gap-4">
-          <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff751f]">F-CRM-01</p><h2 className="mt-2 text-3xl font-black">Timeline transaksi</h2></div>
-          <p className="text-sm font-bold text-[#5e6b61]">{sales.data.length} pembelian · {services.data.length} servis</p>
+          <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-secondary-text)]">F-CRM-01</p><h2 className="mt-2 text-3xl font-black">Timeline transaksi</h2></div>
+          <p className="text-sm font-bold text-[var(--text-secondary)]">{sales.data.length} pembelian · {services.data.length} servis</p>
         </div>
 
-        {timeline.length === 0 ? <div className="mt-6 rounded-2xl border border-dashed border-[#dde5de] p-12 text-center text-[#5e6b61]">Belum ada transaksi pada profil ini.</div> : (
-          <div className="relative mt-6 space-y-4 before:absolute before:bottom-6 before:left-[19px] before:top-6 before:w-px before:bg-[#dde5de]">
+        {timeline.length === 0 ? <div className="mt-6 rounded-2xl border border-dashed border-[var(--border)] p-12 text-center text-[var(--text-secondary)]">Belum ada transaksi pada profil ini.</div> : (
+          <div className="relative mt-6 space-y-4 before:absolute before:bottom-6 before:left-[19px] before:top-6 before:w-px before:bg-[var(--border)]">
             {timeline.map((item) => (
-              <Link className="relative grid grid-cols-[40px_1fr] gap-4 rounded-2xl border border-[#dde5de] bg-white p-5 transition hover:border-[#198929] hover:shadow-md" href={item.href} key={`${item.kind}-${item.id}`}>
-                <div className={`relative z-10 flex size-10 items-center justify-center rounded-full text-sm font-black text-white ${item.kind === "Pembelian" ? "bg-[#ff751f]" : "bg-[#198929]"}`}>{item.kind === "Pembelian" ? "J" : "S"}</div>
+              <Link className="relative grid grid-cols-[40px_1fr] gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition hover:border-[var(--brand-primary)] hover:shadow-md" href={item.href} key={`${item.kind}-${item.id}`}>
+                <div className={`relative z-10 flex size-10 items-center justify-center rounded-full text-sm font-black text-white ${item.kind === "Pembelian" ? "bg-[var(--brand-secondary)]" : "bg-[var(--brand-primary)]"}`}>{item.kind === "Pembelian" ? "J" : "S"}</div>
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#f7faf7] px-2 py-1 text-xs font-bold">{item.kind}</span><span className="font-mono text-xs text-[#5e6b61]">{item.id}</span></div><h3 className="mt-2 text-xl font-black">{item.title}</h3><p className="mt-1 text-sm text-[#5e6b61]">{item.description}</p></div>
-                  <div className="text-right"><p className="font-black text-[#198929]">{formatCurrency(item.amount)}</p><p className="mt-1 text-sm text-[#5e6b61]">{formatDate(item.date)}</p></div>
+                  <div><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-[var(--background)] px-2 py-1 text-xs font-bold">{item.kind}</span><span className="font-mono text-xs text-[var(--text-secondary)]">{item.id}</span></div><h3 className="mt-2 text-xl font-black">{item.title}</h3><p className="mt-1 text-sm text-[var(--text-secondary)]">{item.description}</p></div>
+                  <div className="text-right"><p className="font-black text-[var(--brand-text)]">{formatCurrency(item.amount)}</p><p className="mt-1 text-sm text-[var(--text-secondary)]">{formatDate(item.date)}</p></div>
                 </div>
               </Link>
             ))}
@@ -132,9 +132,9 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
 }
 
 function Detail({ label, value }: { label: string; value: string | null }) {
-  return <div><p className="text-xs font-bold uppercase text-[#5e6b61]">{label}</p><p className="mt-2 font-black">{value ?? "-"}</p></div>;
+  return <div><p className="text-xs font-bold uppercase text-[var(--text-secondary)]">{label}</p><p className="mt-2 font-black">{value ?? "-"}</p></div>;
 }
 
 function LoadError() {
-  return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-50 p-4 text-[#c62828]" role="alert">Profil customer gagal dimuat.</p></main>;
+  return <main className="mx-auto max-w-5xl px-4 py-12"><p className="rounded-xl bg-red-950/40 p-4 text-[var(--danger)]" role="alert">Profil customer gagal dimuat.</p></main>;
 }

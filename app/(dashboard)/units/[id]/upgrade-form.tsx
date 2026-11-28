@@ -65,11 +65,11 @@ export function UpgradeForm({
   }
 
   const fieldClass =
-    "mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20";
+    "mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
   return (
-    <form className="mt-5 grid gap-4 border-t border-stone-100 pt-5 sm:grid-cols-2" onSubmit={submit}>
-      <label className="text-sm font-bold text-stone-700">
+    <form className="mt-5 grid gap-4 border-t border-[var(--border)] pt-5 sm:grid-cols-2" onSubmit={submit}>
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
         Jenis transaksi
         <select className={fieldClass} value={type} onChange={(event) => setType(event.target.value as typeof type)}>
           <option value="part" disabled={!parts.length}>Part dari Bank Stock</option>
@@ -77,12 +77,12 @@ export function UpgradeForm({
           <option value="downgrade">Downgrade spek (kurangi modal)</option>
         </select>
       </label>
-      <label className="text-sm font-bold text-stone-700">
+      <label className="text-sm font-bold text-[var(--text-secondary)]">
         Tanggal
         <input className={fieldClass} name="date" type="date" defaultValue={defaultDate} required />
       </label>
       {type === "part" ? (
-        <label className="text-sm font-bold text-stone-700 sm:col-span-2">
+        <label className="text-sm font-bold text-[var(--text-secondary)] sm:col-span-2">
           Part tersedia
           <select className={fieldClass} name="partId" required>
             {parts.map((part) => (
@@ -93,32 +93,32 @@ export function UpgradeForm({
           </select>
         </label>
       ) : type === "service" ? (
-        <label className="text-sm font-bold text-stone-700 sm:col-span-2">
+        <label className="text-sm font-bold text-[var(--text-secondary)] sm:col-span-2">
           Biaya jasa
           <input className={fieldClass} name="cost" type="number" min="0" step="1" required />
         </label>
       ) : (
         <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2">
-          <label className="text-sm font-bold text-stone-700">
+          <label className="text-sm font-bold text-[var(--text-secondary)]">
             Pengurangan modal
             <input className={fieldClass} name="cost" type="number" min="1" step="1" required />
           </label>
-          <p className="self-end rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+          <p className="self-end rounded-lg bg-[var(--brand-primary)]/10 p-3 text-sm text-[var(--brand-text)]">
             Part copotan tidak otomatis masuk Bank Stock. Catat terpisah bila masih layak dipakai.
           </p>
-          <label className="text-sm font-bold text-stone-700 sm:col-span-2">
+          <label className="text-sm font-bold text-[var(--text-secondary)] sm:col-span-2">
             Spek saat ini setelah downgrade
             <textarea className={fieldClass} name="currentSpecs" defaultValue={currentSpecs ?? ""} maxLength={2000} rows={4} required />
           </label>
         </div>
       )}
-      <label className="text-sm font-bold text-stone-700 sm:col-span-2">
+      <label className="text-sm font-bold text-[var(--text-secondary)] sm:col-span-2">
         Catatan
         <textarea className={fieldClass} name="notes" maxLength={1000} rows={2} />
       </label>
-      {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700 sm:col-span-2" role="alert">{error}</p>}
+      {error && <p className="rounded-lg bg-red-950/40 p-3 text-sm text-red-400 sm:col-span-2" role="alert">{error}</p>}
       <div className="flex justify-end sm:col-span-2">
-        <button className="rounded-lg bg-stone-950 px-4 py-2 font-bold text-white hover:bg-amber-700 disabled:opacity-60" type="submit" disabled={pending}>
+        <button className="rounded-lg bg-[var(--brand-primary)] px-4 py-2 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)] disabled:opacity-60" type="submit" disabled={pending}>
           {pending ? "Menyimpan..." : type === "downgrade" ? "Simpan downgrade" : "Tambah upgrade"}
         </button>
       </div>

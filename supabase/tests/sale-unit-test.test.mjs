@@ -33,7 +33,7 @@ assert.equal(stored.rows[0].id_unit, "UNIT-ADMIN");
 assert.equal(stored.rows[0].location, "Toko utama");
 assert.equal(
   stored.rows[0].acknowledgement_text,
-  "Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi BJ Laptop maupun hak konsumen berdasarkan hukum yang berlaku.",
+  "Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi Optimus Computindo maupun hak konsumen berdasarkan hukum yang berlaku.",
 );
 assert.equal(stored.rows[0].has_confirmed_at, true);
 assert.deepEqual(stored.rows[0].test_results, completeUnitTest.test_results);

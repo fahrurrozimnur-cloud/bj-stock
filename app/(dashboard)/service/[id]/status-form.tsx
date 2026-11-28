@@ -28,11 +28,11 @@ export function StatusForm({
   const [error, setError] = useState("");
   const target = status === "Diambil" ? null : nextStatus[status];
   const fieldClass =
-    "mt-2 w-full rounded-xl border border-[#dde5de] bg-white px-4 py-3 outline-none focus:border-[#198929] focus:ring-2 focus:ring-[#198929]/20";
+    "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
   if (!target || (target === "Diambil" && !["admin", "owner"].includes(role))) {
     return status === "Selesai" && !["admin", "owner"].includes(role)
-      ? <p className="rounded-xl bg-[#ffdc50]/35 p-4 text-sm font-bold">Menunggu admin atau owner menyerahkan perangkat kepada customer.</p>
+      ? <p className="rounded-xl bg-[var(--brand-accent)]/35 p-4 text-sm font-bold">Menunggu admin atau owner menyerahkan perangkat kepada customer.</p>
       : null;
   }
 
@@ -68,8 +68,8 @@ export function StatusForm({
   }
 
   return (
-    <form className="rounded-2xl border border-[#dde5de] bg-white p-6" onSubmit={submit}>
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff751f]">Tahap berikutnya</p>
+    <form className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6" onSubmit={submit}>
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-secondary-text)]">Tahap berikutnya</p>
       <h2 className="mt-2 text-2xl font-black">{target}</h2>
       {target === "Diagnosa" && (
         <label className="mt-5 block text-sm font-bold">
@@ -95,9 +95,9 @@ export function StatusForm({
           </label>
         </div>
       )}
-      {target === "Diambil" && <p className="mt-4 text-sm text-[#5e6b61]">Konfirmasi perangkat sudah diserahkan. Garansi servis dimulai hari ini.</p>}
-      {error && <p className="mt-4 rounded-xl bg-red-50 p-4 text-sm text-[#c62828]" role="alert">{error}</p>}
-      <button className={`mt-5 w-full rounded-xl px-5 py-3 font-black text-white disabled:bg-stone-400 ${target === "Diambil" ? "bg-[#ff751f] hover:bg-[#d85b0b]" : "bg-[#198929] hover:bg-[#147522]"}`} type="submit" disabled={pending}>
+      {target === "Diambil" && <p className="mt-4 text-sm text-[var(--text-secondary)]">Konfirmasi perangkat sudah diserahkan. Garansi servis dimulai hari ini.</p>}
+      {error && <p className="mt-4 rounded-xl bg-red-950/40 p-4 text-sm text-[var(--danger)]" role="alert">{error}</p>}
+      <button className={`mt-5 w-full rounded-xl px-5 py-3 font-black text-white disabled:bg-stone-400 ${target === "Diambil" ? "bg-[var(--brand-secondary)] hover:bg-[var(--brand-secondary-strong)]" : "bg-[var(--brand-primary)] hover:bg-[var(--brand-strong)]"}`} type="submit" disabled={pending}>
         {pending ? "Memproses..." : `Ubah status ke ${target}`}
       </button>
     </form>

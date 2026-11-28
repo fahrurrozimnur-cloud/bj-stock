@@ -20,7 +20,7 @@ export async function seedWarrantySale(db, fixture) {
        tester_email, acknowledgement_text, confirmed_at
      ) values (
        $1, $2::jsonb, $3::jsonb, 'Toko utama', $4, 'owner@bjstock.test',
-       'Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi BJ Laptop maupun hak konsumen berdasarkan hukum yang berlaku.',
+       'Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi Optimus Computindo maupun hak konsumen berdasarkan hukum yang berlaku.',
        now()
      ) returning id_sale_test`,
     [oldUnitId, JSON.stringify(completeUnitTest.test_results), JSON.stringify(completeUnitTest.blocking_checks), OWNER_ID],

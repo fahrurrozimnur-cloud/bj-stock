@@ -68,7 +68,7 @@ export function DelistButton({ id }: { id: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-xl border border-red-700 px-5 py-3 font-bold text-red-700 hover:bg-red-50"
+        className="rounded-xl border border-red-700 px-5 py-3 font-bold text-red-400 hover:bg-red-950/40"
       >
         Delist unit
       </button>
@@ -81,27 +81,27 @@ export function DelistButton({ id }: { id: string }) {
         }}
         className="fixed inset-0 z-50 m-0 flex h-full w-full max-h-full max-w-full items-center justify-center bg-black/60 p-4 backdrop:bg-black/40 [&:not([open])]:hidden"
       >
-        <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="w-full max-w-lg rounded-2xl bg-[var(--surface)] p-6 shadow-2xl">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-black text-red-700">Delist Unit</h2>
+            <h2 className="text-xl font-black text-red-400">Delist Unit</h2>
             <button
               type="button"
               onClick={handleClose}
-              className="flex size-8 items-center justify-center rounded-full text-stone-500 hover:bg-stone-100"
+              className="flex size-8 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--surface-2)]"
               aria-label="Tutup"
             >
               ✕
             </button>
           </div>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Unit akan dikeluarkan dari stok aktif. Tidak bisa dihapus bila ada servis aktif.
           </p>
 
           <form className="mt-5 grid gap-4" onSubmit={submit}>
-            <label className="block text-sm font-bold text-stone-700">
+            <label className="block text-sm font-bold text-[var(--text-secondary)]">
               Jenis delist
               <select
-                className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 outline-none focus:border-red-500"
+                className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-[var(--text-primary)] outline-none focus:border-red-500"
                 name="jenis"
                 required
                 defaultValue=""
@@ -113,10 +113,10 @@ export function DelistButton({ id }: { id: string }) {
                 <option value="hilang">Hilang / dicuri</option>
               </select>
             </label>
-            <label className="block text-sm font-bold text-stone-700">
+            <label className="block text-sm font-bold text-[var(--text-secondary)]">
               Alasan
               <textarea
-                className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 outline-none focus:border-red-500"
+                className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-[var(--text-primary)] outline-none focus:border-red-500"
                 name="alasan"
                 rows={3}
                 maxLength={500}
@@ -126,23 +126,23 @@ export function DelistButton({ id }: { id: string }) {
             </label>
 
             {confirm && (
-              <div className="rounded-xl bg-red-50 border border-red-200 p-4">
-                <p className="text-sm font-bold text-red-900">
+              <div className="rounded-xl bg-red-950/40 border border-red-800 p-4">
+                <p className="text-sm font-bold text-red-300">
                   ⚠️ Peringatan: unit akan DIHAPUS PERMANEN
                 </p>
-                <p className="mt-1 text-sm text-red-700">
+                <p className="mt-1 text-sm text-red-400">
                   Beserta upgrade log, foto, dan semua riwayat. Aksi ini tidak dapat dibatalkan.
                 </p>
               </div>
             )}
 
-            {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+            {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
 
             <div className="flex gap-3">
               <button
                 type="button"
                 onClick={handleClose}
-                className="flex-1 rounded-xl border border-stone-300 px-4 py-3 font-bold text-stone-700 hover:bg-stone-100"
+                className="flex-1 rounded-xl border border-[var(--border)] px-4 py-3 font-bold text-[var(--text-secondary)] hover:bg-[var(--surface-2)]"
               >
                 Batal
               </button>

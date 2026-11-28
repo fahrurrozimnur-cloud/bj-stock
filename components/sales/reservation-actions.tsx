@@ -62,7 +62,7 @@ export function ReservationActions({ reservationId, isRefundable, role }: Props)
     <>
       {isOwner && isRefundable && (
         <button
-          className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-50 disabled:opacity-50"
+          className="rounded-lg border border-red-800 px-3 py-1.5 text-xs font-bold text-red-400 hover:bg-red-950/40 disabled:opacity-50"
           type="button"
           disabled={pending === "refund"}
           onClick={refund}
@@ -72,7 +72,7 @@ export function ReservationActions({ reservationId, isRefundable, role }: Props)
       )}
       {isAdmin && !isRefundable && (
         <button
-          className="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-bold text-stone-600 hover:bg-stone-50 disabled:opacity-50"
+          className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-bold text-[var(--text-secondary)] hover:bg-[var(--surface-2)] disabled:opacity-50"
           type="button"
           disabled={pending === "forfeit"}
           onClick={forfeit}
@@ -80,7 +80,7 @@ export function ReservationActions({ reservationId, isRefundable, role }: Props)
           {pending === "forfeit" ? "Memproses..." : "Hanguskan"}
         </button>
       )}
-      {error && <p className="col-span-full mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p className="col-span-full mt-1 text-xs text-red-400">{error}</p>}
     </>
   );
 }

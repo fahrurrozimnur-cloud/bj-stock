@@ -20,7 +20,7 @@ await db.query(
      tester_user_id, tester_email, acknowledgement_text, confirmed_at
    ) values (
      $1, $2, $3::jsonb, $4::jsonb, 'Toko utama', $5, 'owner@bjstock.test',
-     'Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi BJ Laptop maupun hak konsumen berdasarkan hukum yang berlaku.',
+     'Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi Optimus Computindo maupun hak konsumen berdasarkan hukum yang berlaku.',
      now()
    )`,
   [

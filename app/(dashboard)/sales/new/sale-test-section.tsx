@@ -33,10 +33,10 @@ export function SaleTestSection({ onBlockedChange }: { readonly onBlockedChange:
   }
 
   return (
-    <section className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Sebelum pembayaran</p>
+    <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-text)]">Sebelum pembayaran</p>
       <h2 className="mt-2 text-xl font-black">Pengujian unit</h2>
-      <p className="mt-2 text-sm text-stone-600">Lengkapi seluruh hasil dan tinjau bersama pembeli sebelum transaksi dikonfirmasi.</p>
+      <p className="mt-2 text-sm text-[var(--text-secondary)]">Lengkapi seluruh hasil dan tinjau bersama pembeli sebelum transaksi dikonfirmasi.</p>
 
       <div className="mt-6 grid gap-4">
         {SALE_TEST_CATEGORIES.map((category, index) => (
@@ -44,35 +44,35 @@ export function SaleTestSection({ onBlockedChange }: { readonly onBlockedChange:
         ))}
       </div>
 
-      <div className="mt-8 border-t border-stone-200 pt-6">
+      <div className="mt-8 border-t border-[var(--border)] pt-6">
         <h3 className="font-black">Pemeriksaan blocker</h3>
-        <p className="mt-1 text-sm text-stone-600">Jawab Ya atau Tidak untuk setiap temuan. Satu jawaban Ya memblokir penjualan.</p>
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">Jawab Ya atau Tidak untuk setiap temuan. Satu jawaban Ya memblokir penjualan.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {SALE_TEST_BLOCKERS.map((item) => (
-            <fieldset className="min-w-0 rounded-xl border border-stone-200 p-4" key={item.key}>
-              <legend className="px-1 text-sm font-bold text-stone-800">{item.label}</legend>
+            <fieldset className="min-w-0 rounded-xl border border-[var(--border)] p-4" key={item.key}>
+              <legend className="px-1 text-sm font-bold text-[var(--text-primary)]">{item.label}</legend>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <BlockerOption itemKey={item.key} label="Ya" value="yes" onChange={() => answerBlocker(item.key, true)} />
                 <BlockerOption itemKey={item.key} label="Tidak" value="no" onChange={() => answerBlocker(item.key, false)} />
               </div>
-              {blockingAnswers[item.key] === true && <p className="mt-3 text-xs font-bold text-red-700">Temuan ini harus diselesaikan sebelum penjualan.</p>}
+              {blockingAnswers[item.key] === true && <p className="mt-3 text-xs font-bold text-red-400">Temuan ini harus diselesaikan sebelum penjualan.</p>}
             </fieldset>
           ))}
         </div>
         {blocked && (
-          <p className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-800" role="alert">
+          <p className="mt-4 rounded-xl border border-red-800 bg-red-950/40 p-4 text-sm font-bold text-red-300" role="alert">
             Penjualan diblokir. Selesaikan semua temuan blocker dan ubah jawabannya menjadi Tidak.
           </p>
         )}
       </div>
 
-      <div className="mt-8 grid gap-5 border-t border-stone-200 pt-6">
-        <label className="text-sm font-bold text-stone-700">
-          Lokasi pengujian <span className="text-red-600">*</span>
-          <input className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20" name="testLocation" defaultValue="Toko BJ Laptop, Bangunjiwo" maxLength={120} required />
+      <div className="mt-8 grid gap-5 border-t border-[var(--border)] pt-6">
+        <label className="text-sm font-bold text-[var(--text-secondary)]">
+          Lokasi pengujian <span className="text-red-400">*</span>
+          <input className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20" name="testLocation" defaultValue="Toko Optimus Computindo, Yogyakarta" maxLength={120} required />
         </label>
-        <label className="flex items-start gap-3 rounded-xl bg-amber-50 p-4 text-sm text-stone-800">
-          <input className="mt-1 size-5 shrink-0 accent-amber-700" name="buyerAcknowledged" type="checkbox" required />
+        <label className="flex items-start gap-3 rounded-xl bg-[var(--brand-primary)]/10 p-4 text-sm text-[var(--text-primary)]">
+          <input className="mt-1 size-5 shrink-0 accent-[var(--brand-primary)]" name="buyerAcknowledged" type="checkbox" required />
           <span><strong>Persetujuan pembeli.</strong> {SALE_TEST_ACKNOWLEDGEMENT}</span>
         </label>
       </div>
@@ -85,20 +85,20 @@ function TestCategoryField({ category, index }: { readonly category: (typeof SAL
   const needsNote = status === "Ada Catatan" || status === "Tidak Diuji";
 
   return (
-    <fieldset className="min-w-0 rounded-xl border border-stone-200 p-4">
-      <legend className="px-1 text-sm font-black text-stone-900"><span className="mr-2 text-amber-700">{index}.</span>{category.label}</legend>
+    <fieldset className="min-w-0 rounded-xl border border-[var(--border)] p-4">
+      <legend className="px-1 text-sm font-black text-[var(--text-primary)]"><span className="mr-2 text-[var(--brand-text)]">{index}.</span>{category.label}</legend>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {SALE_TEST_STATUSES.map((option) => (
-          <label className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-stone-200 px-2 py-3 text-center text-xs font-bold has-checked:border-amber-700 has-checked:bg-amber-50 has-checked:text-amber-900 has-focus-visible:ring-2 has-focus-visible:ring-amber-600 has-focus-visible:ring-offset-2" key={option}>
+          <label className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] px-2 py-3 text-center text-xs font-bold has-checked:border-[var(--brand-primary)] has-checked:bg-[var(--brand-primary)]/10 has-checked:text-[var(--brand-text)] has-focus-visible:ring-2 has-focus-visible:ring-[var(--brand-primary)] has-focus-visible:ring-offset-2" key={option}>
             <input className="sr-only" name={`test.${category.key}.status`} type="radio" value={option} required onChange={() => setStatus(option)} />
             {option}
           </label>
         ))}
       </div>
       {status && (
-        <label className="mt-3 block text-xs font-bold text-stone-700">
-          {status === "Tidak Diuji" ? "Alasan tidak diuji" : "Catatan hasil"} {needsNote ? <span className="text-red-600">*</span> : <span className="font-medium text-stone-500">(opsional)</span>}
-          <textarea className="mt-2 w-full resize-y rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20" name={`test.${category.key}.note`} rows={2} maxLength={160} required={needsNote} />
+        <label className="mt-3 block text-xs font-bold text-[var(--text-secondary)]">
+          {status === "Tidak Diuji" ? "Alasan tidak diuji" : "Catatan hasil"} {needsNote ? <span className="text-red-400">*</span> : <span className="font-medium text-[var(--text-secondary)]">(opsional)</span>}
+          <textarea className="mt-2 w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20" name={`test.${category.key}.note`} rows={2} maxLength={160} required={needsNote} />
         </label>
       )}
     </fieldset>
@@ -107,7 +107,7 @@ function TestCategoryField({ category, index }: { readonly category: (typeof SAL
 
 function BlockerOption({ itemKey, label, value, onChange }: { readonly itemKey: SaleTestBlockerKey; readonly label: string; readonly value: "yes" | "no"; readonly onChange: () => void }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-stone-200 px-3 py-2 text-sm font-bold has-checked:border-stone-950 has-checked:bg-stone-950 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-amber-600 has-focus-visible:ring-offset-2">
+    <label className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-bold has-checked:border-[var(--border-strong)] has-checked:bg-[var(--ink)] has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-[var(--brand-primary)] has-focus-visible:ring-offset-2">
       <input className="sr-only" name={`blocker.${itemKey}`} type="radio" value={value} required onChange={onChange} />
       {label}
     </label>

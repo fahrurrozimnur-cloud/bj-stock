@@ -10,7 +10,7 @@ insert into public.units (
   modal_awal,
   tanggal_masuk
 ) values (
-  'BJ-HP-2607-001',
+  'OPT-HP-2607-001',
   'HP',
   'EliteBook 840 G5',
   'SEED-HP-001',
@@ -113,7 +113,7 @@ insert into public.upgrade_log (
   tanggal,
   catatan
 ) values (
-  'BJ-HP-2607-001',
+  'OPT-HP-2607-001',
   'BS-RAM-001',
   'part',
   250000,
@@ -135,7 +135,7 @@ insert into public.units (
   status,
   tanggal_masuk
 ) values (
-  'BJ-DELL-2607-002',
+  'OPT-DELL-2607-002',
   'Dell',
   'Latitude 7490',
   'SEED-DELL-001',
@@ -160,7 +160,7 @@ with seeded_sale_test as (
     acknowledgement_text,
     confirmed_at
   ) values (
-    'BJ-DELL-2607-002',
+    'OPT-DELL-2607-002',
     '{
       "identity_spec_serial":{"status":"Lulus"},
       "physical_casing_hinges":{"status":"Lulus"},
@@ -187,7 +187,7 @@ with seeded_sale_test as (
     'Toko utama',
     '00000000-0000-4000-8000-000000000001',
     'seed@bjstock.test',
-    'Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi BJ Laptop maupun hak konsumen berdasarkan hukum yang berlaku.',
+    'Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi Optimus Computindo maupun hak konsumen berdasarkan hukum yang berlaku.',
     '2026-07-10 09:00:00+07'
   )
   returning id_sale_test
@@ -205,7 +205,7 @@ insert into public.sales (
 )
 select
   'INV-2607-001',
-  'BJ-DELL-2607-002',
+  'OPT-DELL-2607-002',
   id_customer,
   3800000,
   800000,

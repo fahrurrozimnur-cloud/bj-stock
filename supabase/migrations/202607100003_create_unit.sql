@@ -28,7 +28,7 @@ begin
   select coalesce(max((regexp_match(id_unit, '([0-9]+)$'))[1]::integer), 0) + 1
   into next_number
   from public.units
-  where id_unit like 'BJ-%-' || month_code || '-%';
+  where id_unit like 'OPT-%-' || month_code || '-%';
 
   if next_number > 999 then
     raise exception 'Nomor unit bulanan sudah mencapai batas 999';
@@ -47,7 +47,7 @@ begin
     modal_awal,
     tanggal_masuk
   ) values (
-    'BJ-' || brand_code || '-' || month_code || '-' || lpad(next_number::text, 3, '0'),
+    'OPT-' || brand_code || '-' || month_code || '-' || lpad(next_number::text, 3, '0'),
     btrim(p_brand),
     nullif(btrim(p_model), ''),
     nullif(btrim(p_serial_number), ''),

@@ -26,7 +26,7 @@ await db.exec(`
     model text,
     status text not null
   );
-  insert into public.units values ('BJ-HP-2607-001', 'HP', 'EliteBook', 'Listed');
+  insert into public.units values ('OPT-HP-2607-001', 'HP', 'EliteBook', 'Listed');
 `);
 await db.exec(migration);
 await db.exec(`
@@ -39,9 +39,9 @@ await db.exec(`
 const visitor = "11111111-1111-4111-8111-111111111111";
 const staff = "22222222-2222-4222-8222-222222222222";
 await db.query("select public.record_catalog_event('catalog_view', $1, null)", [visitor]);
-await db.query("select public.record_catalog_event('detail_view', $1, $2)", [visitor, "BJ-HP-2607-001"]);
-await db.query("select public.record_catalog_event('whatsapp_click', $1, $2)", [visitor, "BJ-HP-2607-001"]);
-const duplicate = await db.query("select public.record_catalog_event('detail_view', $1, $2) as inserted", [visitor, "BJ-HP-2607-001"]);
+await db.query("select public.record_catalog_event('detail_view', $1, $2)", [visitor, "OPT-HP-2607-001"]);
+await db.query("select public.record_catalog_event('whatsapp_click', $1, $2)", [visitor, "OPT-HP-2607-001"]);
+const duplicate = await db.query("select public.record_catalog_event('detail_view', $1, $2) as inserted", [visitor, "OPT-HP-2607-001"]);
 assert.equal(duplicate.rows[0].inserted, false);
 
 await assert.rejects(
@@ -50,14 +50,14 @@ await assert.rejects(
 );
 
 await db.exec(`select set_config('request.jwt.claims', '{"app_metadata":{"role":"owner"}}', false);`);
-await db.query("select public.record_catalog_event('detail_view', $1, $2)", [staff, "BJ-HP-2607-001"]);
+await db.query("select public.record_catalog_event('detail_view', $1, $2)", [staff, "OPT-HP-2607-001"]);
 const analytics = await db.query("select * from public.get_catalog_analytics(30)");
 assert.deepEqual(analytics.rows[0], {
   unique_visitors: 1,
   detail_views: 1,
   whatsapp_clicks: 1,
   conversion_rate: "100.0",
-  top_units: [{ id_unit: "BJ-HP-2607-001", brand: "HP", model: "EliteBook", detail_views: 1 }],
+  top_units: [{ id_unit: "OPT-HP-2607-001", brand: "HP", model: "EliteBook", detail_views: 1 }],
 });
 
 await db.exec(`select set_config('request.jwt.claims', '{"app_metadata":{"role":"teknisi"}}', false);`);
@@ -87,14 +87,14 @@ await db.exec(reportMigration);
 {
   const r = await db.query(
     "select public.record_catalog_event('share_click', $1, $2) as ok",
-    [visitor, "BJ-HP-2607-001"],
+    [visitor, "OPT-HP-2607-001"],
   );
   assert.equal(r.rows[0].ok, true);
 }
 {
   const r = await db.query(
     "select public.record_catalog_event('share_click', $1, $2) as inserted",
-    [visitor, "BJ-HP-2607-001"],
+    [visitor, "OPT-HP-2607-001"],
   );
   assert.equal(r.rows[0].inserted, false);
 }
@@ -103,9 +103,9 @@ await assert.rejects(
   /Unit katalog tidak tersedia/,
 );
 // Also reject non-Listed target
-await db.exec(`insert into public.units (id_unit, brand, status) values ('BJ-TEST-RM-001', 'Test', 'QC')`);
+await db.exec(`insert into public.units (id_unit, brand, status) values ('OPT-TEST-RM-001', 'Test', 'QC')`);
 await assert.rejects(
-  () => db.query("select public.record_catalog_event('share_click', $1, 'BJ-TEST-RM-001')", [visitor]),
+  () => db.query("select public.record_catalog_event('share_click', $1, 'OPT-TEST-RM-001')", [visitor]),
   /Unit katalog tidak tersedia/,
 );
 
@@ -114,7 +114,7 @@ await db.exec(`select set_config('request.jwt.claims', '{"app_metadata":{"role":
 {
   const r = await db.query(
     "select public.record_catalog_event('share_click', $1, $2) as ok",
-    [staff, "BJ-HP-2607-001"],
+    [staff, "OPT-HP-2607-001"],
   );
   assert.equal(r.rows[0].ok, true);
 }
@@ -151,11 +151,11 @@ await db.query(
 );
 await db.query(
   "select public.record_catalog_event('detail_view', $1, $2, $3)",
-  [visitor2, "BJ-HP-2607-001", "utm:instagram-story"],
+  [visitor2, "OPT-HP-2607-001", "utm:instagram-story"],
 );
 await db.query(
   "select public.record_catalog_event('whatsapp_click', $1, $2, $3)",
-  [visitor2, "BJ-HP-2607-001", "utm:instagram-story"],
+  [visitor2, "OPT-HP-2607-001", "utm:instagram-story"],
 );
 
 // invalid source chars stripped / rejected to null path still records event

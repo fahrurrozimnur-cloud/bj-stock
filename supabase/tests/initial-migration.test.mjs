@@ -175,13 +175,13 @@ await db.exec("rollback");
 
 const { rows } = await db.query(
   "select modal_awal, total_modal, qr_payload from public.units where id_unit = $1",
-  ["BJ-HP-2607-001"],
+  ["OPT-HP-2607-001"],
 );
 
 assert.deepEqual(rows[0], {
   modal_awal: "2500000.00",
   total_modal: "2750000.00",
-  qr_payload: "BJ-HP-2607-001",
+  qr_payload: "OPT-HP-2607-001",
 });
 const seedStock = await db.query(
   "select stock_qty from public.bank_stock where id_part = 'BS-RAM-001'",
@@ -200,9 +200,9 @@ assert.deepEqual(seedService.rows[0], {
   status: "Diambil",
   stock_qty: 1,
 });
-await db.exec("update public.units set total_modal = 1 where id_unit = 'BJ-HP-2607-001';");
+await db.exec("update public.units set total_modal = 1 where id_unit = 'OPT-HP-2607-001';");
 const protectedTotal = await db.query(
-  "select total_modal from public.units where id_unit = 'BJ-HP-2607-001'",
+  "select total_modal from public.units where id_unit = 'OPT-HP-2607-001'",
 );
 assert.equal(protectedTotal.rows[0].total_modal, "2750000.00");
 await assert.rejects(() =>
@@ -220,7 +220,7 @@ await db.exec(`
 await assert.rejects(
   () => db.query(`
     select public.create_sale(
-      'BJ-HP-2607-001', (select id_customer from public.customers limit 1),
+      'OPT-HP-2607-001', (select id_customer from public.customers limit 1),
       null, null, null, null, 4000000, 'Offline', 'Tunai', '2026-07-10', 30,
       public.test_sale_payload()
     )
@@ -239,7 +239,7 @@ await assert.rejects(
 await assert.rejects(
   () => db.query(`
     select public.add_unit_downgrade(
-      'BJ-HP-2607-001', 100000, 'Spek bypass role', '2026-07-11', null
+      'OPT-HP-2607-001', 100000, 'Spek bypass role', '2026-07-11', null
     )
   `),
   /Role tidak diizinkan mencatat downgrade/,
@@ -248,7 +248,7 @@ await db.exec(
   `select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","email":"teknisi@bjstock.test","app_metadata":{"role":"teknisi"}}', false);`,
 );
 const techUpdate = await db.query(
-  "update public.units set status = 'QC' where id_unit = 'BJ-HP-2607-001'",
+  "update public.units set status = 'QC' where id_unit = 'OPT-HP-2607-001'",
 );
 assert.equal(techUpdate.affectedRows, 0);
 const externalService = await db.query(`
@@ -261,7 +261,7 @@ assert.equal(externalService.rows[0].id_servis, "SVC-2607-002");
 await assert.rejects(
   () => db.query(`
     select public.create_service_order(
-      'BJ-HP-2607-001', (select id_customer from public.customers limit 1),
+      'OPT-HP-2607-001', (select id_customer from public.customers limit 1),
       null, null, null, null, 'Repair', null, 'Klaim teknisi',
       '2026-07-11', null, 7, true
     )
@@ -284,12 +284,12 @@ await db.query(`
   )
 `);
 await db.query(
-  "insert into public.upgrade_log (id_unit, jenis, biaya, catatan) values ('BJ-HP-2607-001', 'service', 0, 'Pemeriksaan teknisi')",
+  "insert into public.upgrade_log (id_unit, jenis, biaya, catatan) values ('OPT-HP-2607-001', 'service', 0, 'Pemeriksaan teknisi')",
 );
 await assert.rejects(
   () => db.query(`
     select public.create_sale(
-      'BJ-HP-2607-001', (select id_customer from public.customers limit 1),
+      'OPT-HP-2607-001', (select id_customer from public.customers limit 1),
       null, null, null, null, 4000000, 'Offline', 'Tunai', '2026-07-10', 30,
       public.test_sale_payload()
     )
@@ -300,23 +300,23 @@ await db.exec(
   `select set_config('request.jwt.claims', '{"sub":"22222222-2222-4222-8222-222222222222","email":"admin@bjstock.test","app_metadata":{"role":"admin"}}', false);`,
 );
 const adminUpdate = await db.query(
-  "update public.units set status = 'QC' where id_unit = 'BJ-HP-2607-001'",
+  "update public.units set status = 'QC' where id_unit = 'OPT-HP-2607-001'",
 );
 assert.equal(adminUpdate.affectedRows, 1);
-await db.query("select public.advance_unit_status('BJ-HP-2607-001')");
+await db.query("select public.advance_unit_status('OPT-HP-2607-001')");
 await assert.rejects(
-  () => db.query("select public.advance_unit_status('BJ-HP-2607-001')"),
+  () => db.query("select public.advance_unit_status('OPT-HP-2607-001')"),
   /Harga listing wajib/,
 );
-await db.query("select public.advance_unit_status('BJ-HP-2607-001', 4200000)");
-await db.query("select public.advance_unit_status('BJ-HP-2607-001', 3900000)");
+await db.query("select public.advance_unit_status('OPT-HP-2607-001', 4200000)");
+await db.query("select public.advance_unit_status('OPT-HP-2607-001', 3900000)");
 const listingPrice = await db.query(
-  "select harga_listing from public.units where id_unit = 'BJ-HP-2607-001'",
+  "select harga_listing from public.units where id_unit = 'OPT-HP-2607-001'",
 );
 assert.equal(listingPrice.rows[0].harga_listing, "3900000.00");
-await assert.rejects(() => db.query("select public.advance_unit_status('BJ-HP-2607-001')"));
+await assert.rejects(() => db.query("select public.advance_unit_status('OPT-HP-2607-001')"));
 await assert.rejects(() =>
-  db.query("update public.units set status = 'Terjual' where id_unit = 'BJ-HP-2607-001'"),
+  db.query("update public.units set status = 'Terjual' where id_unit = 'OPT-HP-2607-001'"),
 );
 const julyUnit = await db.query(`
   select (public.create_unit(
@@ -324,14 +324,14 @@ const julyUnit = await db.query(`
     'Perorangan', 3000000, '2026-07-11'
   )).id_unit as id_unit
 `);
-assert.equal(julyUnit.rows[0].id_unit, "BJ-LENOVO-2607-003");
+assert.equal(julyUnit.rows[0].id_unit, "OPT-LENOVO-2607-003");
 const augustUnit = await db.query(`
   select (public.create_unit(
     'Acer', 'Swift 3', 'SEED-ACER-001', 'Core i5', 'A', 'Normal',
     'Perorangan', 3500000, '2026-08-01'
   )).id_unit as id_unit
 `);
-assert.equal(augustUnit.rows[0].id_unit, "BJ-ACER-2608-001");
+assert.equal(augustUnit.rows[0].id_unit, "OPT-ACER-2608-001");
 const createdPart = await db.query(`
   select (public.create_bank_part('RAM', 'New', 2, 300000, 'Distributor')).id_part as id_part
 `);
@@ -340,7 +340,7 @@ await db.query("select public.create_bank_part('SSD', 'New', 0, 400000, 'Distrib
 await assert.rejects(() =>
   db.query(`
     select public.add_unit_upgrade(
-      'BJ-HP-2607-001', 'BS-SSD-001', 0, '2026-07-12', 'Harus ditolak'
+      'OPT-HP-2607-001', 'BS-SSD-001', 0, '2026-07-12', 'Harus ditolak'
     )
   `),
 );
@@ -360,13 +360,13 @@ await assert.rejects(() =>
 );
 const partUpgrade = await db.query(`
   select (public.add_unit_upgrade(
-    'BJ-HP-2607-001', 'BS-RAM-001', 999999, '2026-07-12', 'Upgrade RAM'
+    'OPT-HP-2607-001', 'BS-RAM-001', 999999, '2026-07-12', 'Upgrade RAM'
   )).id_log as id_log
 `);
 let moneyCheck = await db.query(`
   select u.total_modal, b.stock_qty
   from public.units u cross join public.bank_stock b
-  where u.id_unit = 'BJ-HP-2607-001' and b.id_part = 'BS-RAM-001'
+  where u.id_unit = 'OPT-HP-2607-001' and b.id_part = 'BS-RAM-001'
 `);
 assert.deepEqual(moneyCheck.rows[0], { total_modal: "3000000.00", stock_qty: 3 });
 await db.query(`
@@ -385,14 +385,14 @@ await db.query(`
 `);
 const serviceUpgrade = await db.query(`
   select (public.add_unit_upgrade(
-    'BJ-HP-2607-001', null, 100000, '2026-07-12', 'Jasa pemasangan'
+    'OPT-HP-2607-001', null, 100000, '2026-07-12', 'Jasa pemasangan'
   )).id_log as id_log
 `);
 await db.query("update public.upgrade_log set biaya = 150000 where id_log = $1", [
   serviceUpgrade.rows[0].id_log,
 ]);
 moneyCheck = await db.query(
-  "select total_modal from public.units where id_unit = 'BJ-HP-2607-001'",
+  "select total_modal from public.units where id_unit = 'OPT-HP-2607-001'",
 );
 assert.equal(moneyCheck.rows[0].total_modal, "3150000.00");
 await db.query("delete from public.upgrade_log where id_log = $1", [serviceUpgrade.rows[0].id_log]);
@@ -400,7 +400,7 @@ await db.query("delete from public.upgrade_log where id_log = $1", [partUpgrade.
 moneyCheck = await db.query(`
   select u.total_modal, b.stock_qty
   from public.units u cross join public.bank_stock b
-  where u.id_unit = 'BJ-HP-2607-001' and b.id_part = 'BS-RAM-001'
+  where u.id_unit = 'OPT-HP-2607-001' and b.id_part = 'BS-RAM-001'
 `);
 assert.deepEqual(moneyCheck.rows[0], { total_modal: "2750000.00", stock_qty: 4 });
 
@@ -411,7 +411,7 @@ const downgradeFinanceBefore = await db.query(`
 `);
 const manualDowngrade = await db.query(`
   select (public.add_unit_downgrade(
-    'BJ-LENOVO-2607-003', 200000, 'Core i5, RAM 4 GB', '2026-07-12', 'Turunkan RAM 8 GB ke 4 GB'
+    'OPT-LENOVO-2607-003', 200000, 'Core i5, RAM 4 GB', '2026-07-12', 'Turunkan RAM 8 GB ke 4 GB'
   )).id_log as id_log
 `);
 const downgradeCheck = await db.query(`
@@ -419,7 +419,7 @@ const downgradeCheck = await db.query(`
   from public.units u
   join public.upgrade_log l on l.id_log = $1
   cross join public.bank_stock b
-  where u.id_unit = 'BJ-LENOVO-2607-003' and b.id_part = 'BS-RAM-001'
+  where u.id_unit = 'OPT-LENOVO-2607-003' and b.id_part = 'BS-RAM-001'
 `, [manualDowngrade.rows[0].id_log]);
 assert.deepEqual(downgradeCheck.rows[0], {
   total_modal: "2800000.00",
@@ -438,13 +438,13 @@ assert.equal(downgradeFinanceAfter.rows[0].count, downgradeFinanceBefore.rows[0]
 await assert.rejects(
   () => db.query(`
     select public.add_unit_downgrade(
-      'BJ-LENOVO-2607-003', 3000000, 'Spek tidak valid', '2026-07-12', null
+      'OPT-LENOVO-2607-003', 3000000, 'Spek tidak valid', '2026-07-12', null
     )
   `),
   /Total modal harus tetap lebih dari 0/,
 );
 const rejectedDowngrade = await db.query(`
-  select total_modal, spek_saat_ini from public.units where id_unit = 'BJ-LENOVO-2607-003'
+  select total_modal, spek_saat_ini from public.units where id_unit = 'OPT-LENOVO-2607-003'
 `);
 assert.deepEqual(rejectedDowngrade.rows[0], {
   total_modal: "2800000.00",
@@ -460,19 +460,19 @@ await assert.rejects(
     insert into public.upgrade_log (
       id_unit, jenis, biaya, spek_setelah, tanggal, catatan
     ) values (
-      'BJ-LENOVO-2607-003', 'downgrade', 100000, 'Bypass spek', '2026-07-12', 'Bypass RPC'
+      'OPT-LENOVO-2607-003', 'downgrade', 100000, 'Bypass spek', '2026-07-12', 'Bypass RPC'
     )
   `),
   /Downgrade wajib melalui add_unit_downgrade/,
 );
 
 const sellableUnit = await db.query(
-  "select status from public.units where id_unit = 'BJ-HP-2607-001'",
+  "select status from public.units where id_unit = 'OPT-HP-2607-001'",
 );
 assert.equal(sellableUnit.rows[0].status, "Listed");
 const sale = await db.query(`
   select (public.create_sale(
-    'BJ-HP-2607-001', (select id_customer from public.customers where kontak_wa = '6281234567890'),
+    'OPT-HP-2607-001', (select id_customer from public.customers where kontak_wa = '6281234567890'),
     null, null, null, null, 4000000, 'Offline', 'Tunai', '2026-07-10', 45,
     public.test_sale_payload()
   )).id_invoice as id_invoice
@@ -483,14 +483,14 @@ const saleMoney = await db.query(
 );
 assert.equal(saleMoney.rows[0].margin, "1250000.00");
 const soldUnit = await db.query(
-  "select status from public.units where id_unit = 'BJ-HP-2607-001'",
+  "select status from public.units where id_unit = 'OPT-HP-2607-001'",
 );
 assert.equal(soldUnit.rows[0].status, "Terjual");
 const unitWarranty = await db.query(`
   select w.tanggal_mulai, w.tanggal_berakhir, w.status, s.durasi_garansi_hari
   from public.warranty w
   join public.sales s on s.id_unit = w.id_unit
-  where w.id_unit = 'BJ-HP-2607-001'
+  where w.id_unit = 'OPT-HP-2607-001'
 `);
 assert.equal(unitWarranty.rows[0].tanggal_mulai.toISOString().slice(0, 10), "2026-07-10");
 assert.equal(unitWarranty.rows[0].tanggal_berakhir.toISOString().slice(0, 10), "2026-08-24");
@@ -498,23 +498,23 @@ assert.equal(unitWarranty.rows[0].status, "Aktif");
 assert.equal(unitWarranty.rows[0].durasi_garansi_hari, 45);
 await assert.rejects(() => db.query(`
   select public.create_sale(
-    'BJ-HP-2607-001', (select id_customer from public.customers limit 1),
+    'OPT-HP-2607-001', (select id_customer from public.customers limit 1),
     null, null, null, null, 4100000, 'WA', 'Transfer', '2026-07-10', 30,
     public.test_sale_payload()
   )
 `));
 const claim = await db.query(`
   select (public.create_warranty_claim(
-    'BJ-HP-2607-001', '2026-07-10', 'Keyboard bermasalah', 'Ganti keyboard', 0
+    'OPT-HP-2607-001', '2026-07-10', 'Keyboard bermasalah', 'Ganti keyboard', 0
   )).biaya as biaya
 `);
 assert.equal(claim.rows[0].biaya, "0.00");
 
-await db.query("select public.advance_unit_status('BJ-LENOVO-2607-003')");
-await db.query("select public.advance_unit_status('BJ-LENOVO-2607-003')");
+await db.query("select public.advance_unit_status('OPT-LENOVO-2607-003')");
+await db.query("select public.advance_unit_status('OPT-LENOVO-2607-003')");
 await db.query(`
   select public.create_sale(
-    'BJ-LENOVO-2607-003', null,
+    'OPT-LENOVO-2607-003', null,
     'Customer Baru', '6281111111111', 'Pelajar', 'WA',
     3500000, 'Marketplace', 'Transfer', '2026-01-01', 14,
     public.test_sale_payload()
@@ -524,10 +524,10 @@ const createdCustomer = await db.query(
   "select nama from public.customers where kontak_wa = '6281111111111'",
 );
 assert.equal(createdCustomer.rows[0].nama, "Customer Baru");
-await db.query("select public.refresh_unit_warranty('BJ-LENOVO-2607-003')");
+await db.query("select public.refresh_unit_warranty('OPT-LENOVO-2607-003')");
 const expiredWarranty = await db.query(`
   select tanggal_berakhir, status
-  from public.warranty where id_unit = 'BJ-LENOVO-2607-003'
+  from public.warranty where id_unit = 'OPT-LENOVO-2607-003'
 `);
 assert.equal(expiredWarranty.rows[0].tanggal_berakhir.toISOString().slice(0, 10), "2026-01-15");
 assert.equal(expiredWarranty.rows[0].status, "Habis");
@@ -583,7 +583,7 @@ await assert.rejects(() => db.query(`
 
 const warrantyService = await db.query(`
   select (public.create_service_order(
-    'BJ-HP-2607-001',
+    'OPT-HP-2607-001',
     (select id_customer from public.customers where kontak_wa = '6281234567890'),
     null, null, null, null, 'Repair', null, 'Keyboard bermasalah lagi',
     '2026-07-11', '2026-07-12', 7, true
@@ -627,7 +627,7 @@ assert.equal(warrantyServiceResult.rows[0].biaya_part, "200000.00");
 assert.equal(warrantyServiceResult.rows[0].total_biaya, "200000.00");
 assert.equal(warrantyServiceResult.rows[0].biaya_klaim, "0.00");
 assert.equal(warrantyServiceResult.rows[0].tindakan, "Ganti keyboard");
-assert.equal(warrantyServiceResult.rows[0].id_unit, "BJ-HP-2607-001");
+assert.equal(warrantyServiceResult.rows[0].id_unit, "OPT-HP-2607-001");
 assert.equal(warrantyServiceResult.rows[0].stock_qty, 0);
 
 await db.query(`
@@ -711,7 +711,7 @@ assert.equal(unitPurchases.rows[0].cnt, 5);
 // 3. Verify specific unit purchase entry
 const lenovoPurchase = await db.query(`
   select jumlah, arah from public.finance_transactions
-  where source_event_key = 'unit-purchase:BJ-LENOVO-2607-003'
+  where source_event_key = 'unit-purchase:OPT-LENOVO-2607-003'
 `);
 assert.equal(Number(lenovoPurchase.rows[0].jumlah), 3000000);
 assert.equal(lenovoPurchase.rows[0].arah, "Keluar");
@@ -749,14 +749,14 @@ const salesIncome = await db.query(`
 assert.equal(salesIncome.rows[0].cnt, 4);
 assert.equal(Number(salesIncome.rows[0].total), 14300000); // 3.8M + 4M + 3.5M + 3M
 
-// 8. Test Cicilan flow: advance BJ-ACER to Listed, create cicilan sale
-await db.query("select public.advance_unit_status('BJ-ACER-2608-001')"); // Masuk→QC
-await db.query("select public.advance_unit_status('BJ-ACER-2608-001')"); // QC→Ready
-await db.query("select public.advance_unit_status('BJ-ACER-2608-001', 4200000)"); // Ready→Listed
+// 8. Test Cicilan flow: advance OPT-ACER to Listed, create cicilan sale
+await db.query("select public.advance_unit_status('OPT-ACER-2608-001')"); // Masuk→QC
+await db.query("select public.advance_unit_status('OPT-ACER-2608-001')"); // QC→Ready
+await db.query("select public.advance_unit_status('OPT-ACER-2608-001', 4200000)"); // Ready→Listed
 
 const cicilanSale = await db.query(`
   select (public.create_sale(
-    'BJ-ACER-2608-001',
+    'OPT-ACER-2608-001',
     (select id_customer from public.customers where kontak_wa = '6281234567890'),
     null, null, null, null,
     4200000, 'Offline', 'Cicilan', '2026-08-01', 30,
@@ -900,7 +900,7 @@ await assert.rejects(
   /sudah diretur/,
 );
 
-// 18. Test process_return for unit sale (INV-2601-001 = BJ-LENOVO)
+// 18. Test process_return for unit sale (INV-2601-001 = OPT-LENOVO)
 const unitReturn = await db.query(`
   select id_retur from public.process_return(
     'Sales', 'INV-2601-001', 'Cacat produksi', 3500000
@@ -914,14 +914,14 @@ assert.equal(Number(checkUnitReturn.rows[0].jumlah_refund), 3500000);
 
 // 19. Verify returned unit reverted to Ready
 const returnedUnit = await db.query(`
-  select status from public.units where id_unit = 'BJ-LENOVO-2607-003'
+  select status from public.units where id_unit = 'OPT-LENOVO-2607-003'
 `);
 assert.equal(returnedUnit.rows[0].status, "Ready");
 
 // 20. Verify warranty expired after return
 const returnedUnitWarranty = await db.query(`
   select count(*)::integer as cnt from public.warranty
-  where id_unit = 'BJ-LENOVO-2607-003' and status = 'Aktif'
+  where id_unit = 'OPT-LENOVO-2607-003' and status = 'Aktif'
 `);
 assert.equal(returnedUnitWarranty.rows[0].cnt, 0);
 
@@ -1076,10 +1076,10 @@ await assert.rejects(
 );
 
 // 34. Delist unit — rusak (no reversal)
-// BJ-DELL-2607-002 was sold (Terjual) so can't delist — use returned unit BJ-LENOVO-2607-003 (Ready after return)
+// OPT-DELL-2607-002 was sold (Terjual) so can't delist — use returned unit OPT-LENOVO-2607-003 (Ready after return)
 const delistRusak = await db.query(`
   select status, delist_jenis from public.delist_unit(
-    'BJ-LENOVO-2607-003', 'LCD pecah, tidak ekonomis diperbaiki', 'rusak'
+    'OPT-LENOVO-2607-003', 'LCD pecah, tidak ekonomis diperbaiki', 'rusak'
   )
 `);
 assert.equal(delistRusak.rows[0].status, "Delisted");
@@ -1087,7 +1087,7 @@ assert.equal(delistRusak.rows[0].delist_jenis, "rusak");
 // Verify no new reversal finance for 'rusak'
 const rusakReversals = await db.query(`
   select count(*)::integer as cnt from public.finance_transactions
-  where source_id = 'BJ-LENOVO-2607-003' and is_reversal = true
+  where source_id = 'OPT-LENOVO-2607-003' and is_reversal = true
     and catatan like '%Delist unit%'
 `);
 assert.equal(rusakReversals.rows[0].cnt, 0);
@@ -1133,7 +1133,7 @@ assert.ok(reactivateFinance.rows[0].cnt > 0, "reactivate should create new purch
 
 // 37. Delist rejected for Terjual unit
 await assert.rejects(
-  () => db.query("select public.delist_unit('BJ-HP-2607-001', 'Test', 'rusak')"),
+  () => db.query("select public.delist_unit('OPT-HP-2607-001', 'Test', 'rusak')"),
   /Ready atau Listed/,
 );
 

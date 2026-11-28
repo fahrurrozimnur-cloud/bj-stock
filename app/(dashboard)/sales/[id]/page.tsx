@@ -30,16 +30,16 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
     : null;
 
   return (
-    <main className="invoice-print-page mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 print:max-w-none print:bg-white print:p-0">
+    <main className="invoice-print-page mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 print:max-w-none print:bg-[var(--surface)] print:p-0">
       <div className="mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-4 print:hidden">
-        <Link className="text-sm font-bold text-amber-700 hover:text-amber-900" href="/sales">Kembali ke penjualan</Link>
+        <Link className="text-sm font-bold text-[var(--brand-text)] hover:text-[var(--brand-text)]" href="/sales">Kembali ke penjualan</Link>
         <div className="flex w-full items-center justify-end gap-3 sm:w-auto">
           {result.role === "owner" && result.state?.replacement_count === 0 && <CancelSaleButton idInvoice={result.sale.id_invoice} />}
           <PrintButton />
         </div>
       </div>
 
-      {result.state && result.currentUnit ? <section className="mx-auto mb-6 max-w-3xl rounded-2xl border border-[var(--border)] bg-white p-5 print:hidden sm:p-6">
+      {result.state && result.currentUnit ? <section className="mx-auto mb-6 max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 print:hidden sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-primary)]">Unit diterima customer saat ini</p>
@@ -69,57 +69,57 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           </div>
         )}
       </section> : (
-        <p className="mx-auto mb-6 max-w-3xl rounded-xl bg-stone-100 p-4 text-sm text-stone-600 print:hidden">Invoice ini tidak memiliki unit aktif saat ini karena transaksi sudah dibatalkan atau diretur.</p>
+        <p className="mx-auto mb-6 max-w-3xl rounded-xl bg-[var(--surface-2)] p-4 text-sm text-[var(--text-secondary)] print:hidden">Invoice ini tidak memiliki unit aktif saat ini karena transaksi sudah dibatalkan atau diretur.</p>
       )}
 
       <div className="invoice-print-root grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(22rem,2fr)] xl:items-start">
         <div className="invoice-print-left mx-auto w-full max-w-3xl xl:max-w-none">
-          <article className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-10 print:border print:border-stone-950 print:p-0">
-        <header className="flex items-start justify-between gap-6 border-b-4 border-stone-950 pb-7 print:gap-3 print:pb-2">
+          <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10 print:border print:border-[var(--border-strong)] print:p-0">
+        <header className="flex items-start justify-between gap-6 border-b-4 border-[var(--border-strong)] pb-7 print:gap-3 print:pb-2">
           <div>
-            <Image className="h-16 w-auto object-contain print:h-11" src={logoBlack} alt="BJ Laptop" priority />
-            <p className="mt-2 text-sm text-stone-500 print:mt-1 print:text-[8pt]">BJ Laptop · Bangunjiwo</p>
+            <Image className="h-16 w-auto object-contain print:h-11" src={logoBlack} alt="Optimus Computindo" priority />
+            <p className="mt-2 text-sm text-[var(--text-secondary)] print:mt-1 print:text-[8pt]">Optimus Computindo · Yogyakarta</p>
           </div>
           <div className="text-right">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-stone-500 print:text-[7pt]">Invoice asli</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-secondary)] print:text-[7pt]">Invoice asli</p>
             <h2 className="mt-1 break-all font-mono text-xl font-black print:mt-0.5 print:text-[12pt]">{result.sale.id_invoice}</h2>
-            <p className="mt-1 text-sm text-stone-500 print:text-[8pt]">{formatDate(result.sale.tanggal_transaksi)}</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)] print:text-[8pt]">{formatDate(result.sale.tanggal_transaksi)}</p>
           </div>
         </header>
 
-        <section className="grid gap-6 border-b border-stone-200 py-7 sm:grid-cols-2 print:gap-2 print:py-2.5">
+        <section className="grid gap-6 border-b border-[var(--border)] py-7 sm:grid-cols-2 print:gap-2 print:py-2.5">
           <div>
-            <p className="text-xs font-bold uppercase text-stone-400 print:text-[7pt]">Customer</p>
+            <p className="text-xs font-bold uppercase text-[var(--text-muted)] print:text-[7pt]">Customer</p>
             {result.sale.id_customer && result.customer ? (
               <>
                 <Link className="mt-2 block text-lg font-black text-[var(--brand-primary)] underline print:mt-0.5 print:text-[11pt] print:text-black print:no-underline" href={`/customers/${result.sale.id_customer}`}>{result.customer.nama}</Link>
-                <p className="text-stone-600 print:text-[8pt]">{result.customer.kontak_wa ?? "Kontak tidak dicatat"}</p>
+                <p className="text-[var(--text-secondary)] print:text-[8pt]">{result.customer.kontak_wa ?? "Kontak tidak dicatat"}</p>
               </>
             ) : <p className="mt-2 text-lg font-black print:text-[11pt]">Customer tidak tercatat</p>}
           </div>
           <div className="sm:text-right">
-            <p className="text-xs font-bold uppercase text-stone-400 print:text-[7pt]">Pembayaran</p>
+            <p className="text-xs font-bold uppercase text-[var(--text-muted)] print:text-[7pt]">Pembayaran</p>
             <p className="mt-2 font-black print:mt-0.5 print:text-[10pt]">{result.sale.metode_bayar}</p>
-            <p className="text-stone-600 print:text-[8pt]">{result.sale.channel}</p>
+            <p className="text-[var(--text-secondary)] print:text-[8pt]">{result.sale.channel}</p>
           </div>
         </section>
 
         <section className="py-7 print:py-2.5">
           <div className="flex items-start justify-between gap-6 print:gap-3">
             <div className="min-w-0">
-              <p className="font-mono text-xs font-bold text-stone-500 print:text-[7pt]">Unit invoice asli · {result.sale.id_unit}</p>
+              <p className="font-mono text-xs font-bold text-[var(--text-secondary)] print:text-[7pt]">Unit invoice asli · {result.sale.id_unit}</p>
               <h2 className="mt-2 text-2xl font-black print:mt-0.5 print:text-[13pt]">{result.originalUnit.brand} {result.originalUnit.model}</h2>
-              <p className="mt-1 text-sm text-stone-500 print:text-[8pt]">Serial: {result.originalUnit.serial_number ?? "-"}</p>
+              <p className="mt-1 text-sm text-[var(--text-secondary)] print:text-[8pt]">Serial: {result.originalUnit.serial_number ?? "-"}</p>
             </div>
             <p className="shrink-0 text-xl font-black print:text-[12pt]">{formatCurrency(result.sale.harga_jual)}</p>
           </div>
-          <div className="mt-8 flex items-center justify-between border-t-2 border-stone-950 pt-4 print:mt-2.5 print:pt-1.5">
+          <div className="mt-8 flex items-center justify-between border-t-2 border-[var(--border-strong)] pt-4 print:mt-2.5 print:pt-1.5">
             <p className="font-black print:text-[10pt]">TOTAL ASLI</p>
             <p className="text-2xl font-black print:text-[14pt]">{formatCurrency(result.sale.harga_jual)}</p>
           </div>
         </section>
 
-        <footer className="rounded-xl bg-stone-100 p-5 text-sm text-stone-700 print:mt-auto print:rounded-none print:bg-stone-100 print:p-2 print:text-[8pt]">
+        <footer className="rounded-xl bg-[var(--surface-2)] p-5 text-sm text-[var(--text-secondary)] print:mt-auto print:rounded-none print:bg-[var(--surface-2)] print:p-2 print:text-[8pt]">
           <p className="font-bold">Garansi awal unit berlaku sampai {formatDate(result.originalWarranty.tanggal_berakhir)}.</p>
           <p className="mt-1">Invoice ini adalah snapshot transaksi asli. Bukti penggantian dicetak terpisah.</p>
         </footer>
@@ -128,7 +128,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
         <SaleTestSummary test={result.saleTest} />
       </div>
 
-      <section className="mx-auto mt-6 max-w-3xl rounded-2xl border border-[var(--border)] bg-white p-5 print:hidden sm:p-6">
+      <section className="mx-auto mt-6 max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 print:hidden sm:p-6">
         <h2 className="text-xl font-black">Riwayat penggantian</h2>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">Riwayat ini dapat dibaca Owner, Admin, dan Teknisi.</p>
         {result.replacements.length === 0 ? (
@@ -158,5 +158,5 @@ function CurrentMetric({ label, value }: { readonly label: string; readonly valu
 }
 
 function LoadError() {
-  return <main className="mx-auto max-w-3xl px-4 py-12"><p className="rounded-xl bg-red-50 p-4 text-red-700" role="alert">Invoice gagal dimuat.</p></main>;
+  return <main className="mx-auto max-w-3xl px-4 py-12"><p className="rounded-xl bg-red-950/40 p-4 text-red-400" role="alert">Invoice gagal dimuat.</p></main>;
 }

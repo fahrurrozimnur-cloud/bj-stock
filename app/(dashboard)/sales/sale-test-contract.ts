@@ -32,7 +32,7 @@ export const SALE_TEST_STATUS_SHORT = {
 } as const;
 
 export const SALE_TEST_ACKNOWLEDGEMENT =
-  "Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi BJ Laptop maupun hak konsumen berdasarkan hukum yang berlaku.";
+  "Pembeli telah menyaksikan atau menerima ringkasan hasil pengujian di atas sebelum pembayaran dan memahami setiap catatan atau bagian yang tidak diuji. Persetujuan ini tidak menghapus, mengurangi, atau membatasi garansi Optimus Computindo maupun hak konsumen berdasarkan hukum yang berlaku.";
 
 export type SaleTestCategoryKey = (typeof SALE_TEST_CATEGORIES)[number]["key"];
 export type SaleTestBlockerKey = (typeof SALE_TEST_BLOCKERS)[number]["key"];

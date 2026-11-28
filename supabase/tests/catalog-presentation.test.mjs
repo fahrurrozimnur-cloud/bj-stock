@@ -42,20 +42,20 @@ await db.exec(`
     id_unit, brand, model, spek_saat_ini, kondisi_fisik, kondisi_fungsi,
     harga_listing, status, tanggal_masuk, updated_at
   ) values
-    ('BJ-OLD', 'Acer', 'Old', 'RAM 4 GB', 'A', 'Normal', 1999999, 'Listed', '2026-01-01', '2026-01-01T00:00:00Z'),
-    ('BJ-NEW', 'Lenovo', 'New', 'RAM 8 GB', 'B', 'Normal', 5000001, 'Listed', '2026-07-16', '2026-07-16T00:00:00Z');
+    ('OPT-OLD', 'Acer', 'Old', 'RAM 4 GB', 'A', 'Normal', 1999999, 'Listed', '2026-01-01', '2026-01-01T00:00:00Z'),
+    ('OPT-NEW', 'Lenovo', 'New', 'RAM 8 GB', 'B', 'Normal', 5000001, 'Listed', '2026-07-16', '2026-07-16T00:00:00Z');
 `);
 
 const list = await db.query("select * from public.get_catalog_units()");
-assert.deepEqual(list.rows.map((row) => row.id_unit), ["BJ-NEW", "BJ-OLD"]);
+assert.deepEqual(list.rows.map((row) => row.id_unit), ["OPT-NEW", "OPT-OLD"]);
 assert.ok("updated_at" in list.rows[0]);
 assert.ok(!("kondisi_fisik" in list.rows[0]));
 
-const detail = await db.query("select * from public.get_catalog_unit('BJ-NEW')");
+const detail = await db.query("select * from public.get_catalog_unit('OPT-NEW')");
 assert.ok(!("kondisi_fisik" in detail.rows[0]));
 assert.equal(detail.rows[0].kondisi_fungsi, "Normal");
 
-const internalGrade = await db.query("select kondisi_fisik from public.units where id_unit = 'BJ-NEW'");
+const internalGrade = await db.query("select kondisi_fisik from public.units where id_unit = 'OPT-NEW'");
 assert.equal(internalGrade.rows[0].kondisi_fisik, "B");
 
 const mapsSetting = await db.query("select public.get_store_setting('store_google_maps_url') as value");

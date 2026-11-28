@@ -31,12 +31,12 @@ type Filters = z.infer<typeof filterSchema>;
 type Unit = z.infer<typeof unitListSchema>[number];
 
 const statusColor: Record<(typeof statuses)[number], string> = {
-  Masuk: "bg-sky-100 text-sky-800",
-  QC: "bg-violet-100 text-violet-800",
-  Ready: "bg-emerald-100 text-emerald-800",
-  Listed: "bg-amber-100 text-amber-800",
+  Masuk: "bg-sky-900/40 text-sky-300",
+  QC: "bg-violet-900/40 text-violet-300",
+  Ready: "bg-emerald-900/40 text-emerald-300",
+  Listed: "bg-[var(--brand-primary)]/15 text-[var(--brand-text)]",
   Terjual: "bg-stone-800 text-white",
-  Selesai: "bg-stone-200 text-stone-600",
+  Selesai: "bg-[var(--surface-3)] text-[var(--text-secondary)]",
 };
 
 function viewHref(filters: Filters, view: (typeof views)[number]) {
@@ -55,8 +55,8 @@ function UnitPhoto({ unit, compact = false }: { readonly unit: Unit; readonly co
     <div
       className={
         compact
-          ? "relative h-[54px] w-[72px] shrink-0 overflow-hidden rounded-lg bg-stone-100 sm:h-[72px] sm:w-24"
-          : "relative aspect-[4/3] w-full overflow-hidden bg-stone-100"
+          ? "relative h-[54px] w-[72px] shrink-0 overflow-hidden rounded-lg bg-[var(--surface-2)] sm:h-[72px] sm:w-24"
+          : "relative aspect-[4/3] w-full overflow-hidden bg-[var(--surface-2)]"
       }
     >
       {photo ? (
@@ -68,7 +68,7 @@ function UnitPhoto({ unit, compact = false }: { readonly unit: Unit; readonly co
           src={photo}
         />
       ) : (
-        <div className="flex h-full flex-col items-center justify-center gap-1 px-1 text-center text-xs text-stone-500">
+        <div className="flex h-full flex-col items-center justify-center gap-1 px-1 text-center text-xs text-[var(--text-secondary)]">
           <svg aria-hidden="true" className={compact ? "h-5 w-7" : "h-12 w-16"} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
             <rect height="12" rx="1.5" width="18" x="3" y="4" />
             <path d="M2 18h20l-1.5 2h-17z" />
@@ -84,14 +84,14 @@ function UnitMoney({ unit }: { readonly unit: Unit }) {
   return (
     <>
       <div>
-        <p className="text-xs font-bold uppercase text-stone-600">Harga Listing</p>
-        <p className="mt-1 font-mono font-black text-emerald-800">
+        <p className="text-xs font-bold uppercase text-[var(--text-secondary)]">Harga Listing</p>
+        <p className="mt-1 font-mono font-black text-emerald-300">
           {unit.harga_listing === null ? "Belum diatur" : formatCurrency(unit.harga_listing)}
         </p>
       </div>
       <div>
-        <p className="text-xs font-bold uppercase text-stone-600">Total Modal</p>
-        <p className="mt-1 font-mono text-sm font-bold text-stone-700">{formatCurrency(unit.total_modal)}</p>
+        <p className="text-xs font-bold uppercase text-[var(--text-secondary)]">Total Modal</p>
+        <p className="mt-1 font-mono text-sm font-bold text-[var(--text-secondary)]">{formatCurrency(unit.total_modal)}</p>
       </div>
     </>
   );
@@ -140,58 +140,58 @@ export default async function UnitsPage({ searchParams }: { readonly searchParam
   const units = unitListSchema.safeParse(data);
   const brandRows = brandListSchema.safeParse(brandResult.data);
   const brands = brandRows.success ? [...new Set(brandRows.data.map((row) => row.brand))] : [];
-  const viewClass = "flex min-h-11 items-center justify-center rounded-lg px-3 py-2 text-sm font-bold active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700";
+  const viewClass = "flex min-h-11 items-center justify-center rounded-lg px-3 py-2 text-sm font-bold active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]";
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Inventory</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-text)]">Inventory</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Daftar unit</h1>
-          <p className="mt-2 text-stone-600">Pantau posisi setiap laptop dari masuk sampai selesai.</p>
+          <p className="mt-2 text-[var(--text-secondary)]">Pantau posisi setiap laptop dari masuk sampai selesai.</p>
         </div>
         {['admin', 'owner'].includes(authData.user?.app_metadata.role ?? '') && (
-          <Link className="flex min-h-11 items-center rounded-xl bg-stone-950 px-5 py-3 font-bold text-white hover:bg-amber-700 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" href="/units/new">Tambah unit</Link>
+          <Link className="flex min-h-11 items-center rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.35)] hover:bg-[var(--brand-strong)] active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" href="/units/new">Tambah unit</Link>
         )}
       </div>
 
-      <form className="mt-8 grid gap-3 rounded-2xl border border-stone-200 bg-white p-4 sm:grid-cols-[1fr_1fr_auto_auto]" method="get">
+      <form className="mt-8 grid gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-[1fr_1fr_auto_auto]" method="get">
         <input name="sort" type="hidden" value={filters.sort} />
         <input name="view" type="hidden" value={filters.view} />
-        <label className="text-xs font-bold uppercase tracking-wide text-stone-500">Brand
-          <select className="mt-1 block min-h-11 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm font-normal text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" name="brand" defaultValue={filters.brand ?? ""}>
+        <label className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">Brand
+          <select className="mt-1 block min-h-11 w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-normal text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]" name="brand" defaultValue={filters.brand ?? ""}>
             <option value="">Semua brand</option>
             {brands.map((brand) => <option key={brand}>{brand}</option>)}
           </select>
         </label>
-        <label className="text-xs font-bold uppercase tracking-wide text-stone-500">Status
-          <select className="mt-1 block min-h-11 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm font-normal text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" name="status" defaultValue={filters.status ?? ""}>
+        <label className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">Status
+          <select className="mt-1 block min-h-11 w-full rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-normal text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]" name="status" defaultValue={filters.status ?? ""}>
             <option value="">Semua status</option>
             {statuses.map((status) => <option key={status}>{status}</option>)}
           </select>
         </label>
-        <button className="min-h-11 self-end rounded-lg bg-amber-700 px-4 py-2 font-bold text-white hover:bg-amber-800 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" type="submit">Terapkan</button>
-        <Link className="flex min-h-11 items-center justify-center self-end rounded-lg px-4 py-2 font-bold text-stone-600 hover:bg-stone-100 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" href="/units">Reset</Link>
+        <button className="min-h-11 self-end rounded-lg bg-[var(--brand-primary)] px-4 py-2 font-bold text-white hover:bg-[var(--brand-strong)] active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" type="submit">Terapkan</button>
+        <Link className="flex min-h-11 items-center justify-center self-end rounded-lg px-4 py-2 font-bold text-[var(--text-secondary)] hover:bg-[var(--surface-2)] active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" href="/units">Reset</Link>
       </form>
 
       {units.success && (
-        <section aria-label="Pengaturan tampilan unit" className="mt-6 flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-3 sm:flex-row sm:items-end sm:justify-between">
-          <p className="pb-2 text-sm font-bold text-stone-600">{units.data.length} unit</p>
+        <section aria-label="Pengaturan tampilan unit" className="mt-6 flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 sm:flex-row sm:items-end sm:justify-between">
+          <p className="pb-2 text-sm font-bold text-[var(--text-secondary)]">{units.data.length} unit</p>
           <div className="flex flex-col gap-3 min-[390px]:flex-row min-[390px]:items-end">
             <form className="flex items-end gap-2" method="get">
               {filters.brand && <input name="brand" type="hidden" value={filters.brand} />}
               {filters.status && <input name="status" type="hidden" value={filters.status} />}
               <input name="view" type="hidden" value={filters.view} />
-              <label className="text-xs font-bold uppercase tracking-wide text-stone-500">Urutkan
-                <select className="mt-1 block min-h-11 rounded-lg border border-stone-300 px-3 py-2 text-sm font-normal text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" name="sort" defaultValue={filters.sort}>
+              <label className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">Urutkan
+                <select className="mt-1 block min-h-11 rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-normal text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]" name="sort" defaultValue={filters.sort}>
                   <option value="newest">Terbaru</option><option value="oldest">Terlama</option><option value="price_asc">Termurah</option><option value="price_desc">Termahal</option><option value="az">A-Z</option>
                 </select>
               </label>
-              <button className="min-h-11 rounded-lg border border-stone-300 px-3 py-2 text-sm font-bold text-stone-700 hover:border-amber-600 hover:text-amber-800 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" type="submit">Urutkan</button>
+              <button className="min-h-11 rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-bold text-[var(--text-secondary)] hover:border-[var(--brand-primary)] hover:text-[var(--brand-text)] active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" type="submit">Urutkan</button>
             </form>
-            <nav aria-label="Tampilan daftar unit" className="grid grid-cols-2 rounded-xl bg-stone-100 p-1">
+            <nav aria-label="Tampilan daftar unit" className="grid grid-cols-2 rounded-xl bg-[var(--surface-2)] p-1">
               {views.map((view) => (
-                <Link aria-current={filters.view === view ? "page" : undefined} className={`${viewClass} ${filters.view === view ? "bg-white text-stone-950 shadow-sm" : "text-stone-500 hover:text-stone-900"}`} href={viewHref(filters, view)} key={view}>
+                <Link aria-current={filters.view === view ? "page" : undefined} className={`${viewClass} ${filters.view === view ? "bg-[var(--surface)] text-[var(--text-primary)] shadow-sm" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`} href={viewHref(filters, view)} key={view}>
                   {view === "card" ? "Kartu" : "Daftar"}
                 </Link>
               ))}
@@ -200,30 +200,30 @@ export default async function UnitsPage({ searchParams }: { readonly searchParam
         </section>
       )}
 
-      {(error || !units.success) && <p className="mt-6 rounded-xl bg-red-50 p-4 text-red-700" role="alert">Data unit gagal dimuat.</p>}
-      {units.success && units.data.length === 0 && <div className="mt-6 rounded-2xl border border-dashed border-stone-300 p-12 text-center text-stone-500">Belum ada unit yang cocok dengan filter.</div>}
+      {(error || !units.success) && <p className="mt-6 rounded-xl bg-red-950/40 p-4 text-red-400" role="alert">Data unit gagal dimuat.</p>}
+      {units.success && units.data.length === 0 && <div className="mt-6 rounded-2xl border border-dashed border-[var(--border)] p-12 text-center text-[var(--text-secondary)]">Belum ada unit yang cocok dengan filter.</div>}
       {units.success && units.data.length > 0 && filters.view === "card" && (
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {units.data.map((unit) => (
-            <Link className="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-amber-500 hover:shadow-md active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" href={`/units/${unit.id_unit}`} key={unit.id_unit}>
+            <Link className="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:shadow-md active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]" href={`/units/${unit.id_unit}`} key={unit.id_unit}>
               <UnitPhoto unit={unit} />
               <div className="p-5">
-                <div className="flex items-start justify-between gap-4"><div className="min-w-0"><p className="font-mono text-xs font-bold text-stone-500">{unit.id_unit}</p><h2 className="mt-2 break-words text-xl font-black leading-7 group-hover:text-amber-800">{unit.brand} {unit.model}</h2></div><span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${statusColor[unit.status]}`}>{unit.status}</span></div>
-                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-stone-100 pt-4"><UnitMoney unit={unit} /></div>
-                <p className="mt-4 text-right text-sm text-stone-500">Masuk {formatDate(unit.tanggal_masuk)}</p>
+                <div className="flex items-start justify-between gap-4"><div className="min-w-0"><p className="font-mono text-xs font-bold text-[var(--text-secondary)]">{unit.id_unit}</p><h2 className="mt-2 break-words text-xl font-black leading-7 group-hover:text-[var(--brand-text)]">{unit.brand} {unit.model}</h2></div><span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${statusColor[unit.status]}`}>{unit.status}</span></div>
+                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[var(--border)] pt-4"><UnitMoney unit={unit} /></div>
+                <p className="mt-4 text-right text-sm text-[var(--text-secondary)]">Masuk {formatDate(unit.tanggal_masuk)}</p>
               </div>
             </Link>
           ))}
         </div>
       )}
       {units.success && units.data.length > 0 && filters.view === "list" && (
-        <ul className="mt-6 divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        <ul className="mt-6 divide-y divide-stone-200 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
           {units.data.map((unit) => (
             <li key={unit.id_unit}>
-              <Link className="group grid grid-cols-[72px_minmax(0,1fr)] gap-3 p-3 hover:bg-amber-50/50 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-700 sm:grid-cols-[96px_minmax(0,1fr)_minmax(240px,auto)] sm:items-center sm:p-4" href={`/units/${unit.id_unit}`}>
+              <Link className="group grid grid-cols-[72px_minmax(0,1fr)] gap-3 p-3 hover:bg-[var(--brand-primary)]/10/50 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--brand-primary)] sm:grid-cols-[96px_minmax(0,1fr)_minmax(240px,auto)] sm:items-center sm:p-4" href={`/units/${unit.id_unit}`}>
                 <UnitPhoto compact unit={unit} />
-                <div className="min-w-0"><div className="flex flex-wrap items-start justify-between gap-2"><div className="min-w-0"><p className="font-mono text-xs font-bold text-stone-500">{unit.id_unit}</p><h2 className="break-words font-black group-hover:text-amber-800">{unit.brand} {unit.model}</h2></div><span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${statusColor[unit.status]}`}>{unit.status}</span></div><p className="mt-2 text-sm text-stone-500">Masuk {formatDate(unit.tanggal_masuk)}</p></div>
-                <div className="col-span-2 grid grid-cols-2 gap-3 border-t border-stone-100 pt-3 sm:col-span-1 sm:border-0 sm:pt-0"><UnitMoney unit={unit} /></div>
+                <div className="min-w-0"><div className="flex flex-wrap items-start justify-between gap-2"><div className="min-w-0"><p className="font-mono text-xs font-bold text-[var(--text-secondary)]">{unit.id_unit}</p><h2 className="break-words font-black group-hover:text-[var(--brand-text)]">{unit.brand} {unit.model}</h2></div><span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${statusColor[unit.status]}`}>{unit.status}</span></div><p className="mt-2 text-sm text-[var(--text-secondary)]">Masuk {formatDate(unit.tanggal_masuk)}</p></div>
+                <div className="col-span-2 grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-3 sm:col-span-1 sm:border-0 sm:pt-0"><UnitMoney unit={unit} /></div>
               </Link>
             </li>
           ))}

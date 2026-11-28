@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BJ Stock",
-  description: "Sistem operasional BJ Laptop",
+  title: "Optimus Stock",
+  description: "Sistem operasional Optimus Computindo",
 };
 
 export default function RootLayout({

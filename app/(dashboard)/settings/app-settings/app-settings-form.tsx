@@ -6,8 +6,8 @@ import type { AppSetting } from "./page";
 import { settingLabels, numericKeys } from "@/lib/app-settings";
 import { normalizeWhatsapp } from "@/lib/validation/whatsapp";
 
-const fieldClass = "w-full rounded-xl border border-[#dde5de] bg-white px-4 py-3 text-base text-[#172019] outline-none focus:border-[#198929] focus:ring-2 focus:ring-[#198929]/20";
-const readOnlyClass = "w-full rounded-xl border border-[#dde5de] bg-[#f7faf7] px-4 py-3 text-sm text-[#5e6b61]";
+const fieldClass = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
+const readOnlyClass = "w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm text-[var(--text-secondary)]";
 
 export function AppSettingsForm({ settings, isOwner }: { settings: AppSetting[]; isOwner: boolean }) {
   const router = useRouter();
@@ -45,11 +45,11 @@ export function AppSettingsForm({ settings, isOwner }: { settings: AppSetting[];
 
   return (
     <>
-      {error && <p className="mt-4 rounded-xl bg-red-50 p-4 text-sm text-red-700" role="alert">{error}</p>}
-      {message && <p className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-700" role="status">{message}</p>}
+      {error && <p className="mt-4 rounded-xl bg-red-950/40 p-4 text-sm text-red-400" role="alert">{error}</p>}
+      {message && <p className="mt-4 rounded-xl bg-emerald-900/40 p-4 text-sm text-emerald-300" role="status">{message}</p>}
 
-      <section className="mt-6 rounded-3xl bg-[#172019] p-4 text-white sm:p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffdc50]">
+      <section className="mt-6 rounded-3xl bg-[var(--ink)] p-4 text-white sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-accent)]">
           {isOwner ? "Edit Pengaturan" : "Lihat Pengaturan"}
         </p>
         <h2 className="mt-2 text-xl font-black">Nilai Default</h2>
@@ -86,7 +86,7 @@ export function AppSettingsForm({ settings, isOwner }: { settings: AppSetting[];
           ))}
           {isOwner && (
             <button
-              className="w-full rounded-xl bg-[#198929] px-5 py-3 font-black text-white hover:bg-[#147522] disabled:cursor-wait disabled:opacity-60"
+              className="w-full rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-black text-white hover:bg-[var(--brand-strong)] disabled:cursor-wait disabled:opacity-60"
               disabled={pending}
               type="submit"
             >

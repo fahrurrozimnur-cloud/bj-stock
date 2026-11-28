@@ -77,7 +77,7 @@ export function CatalogWhatsAppLink({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => recordCatalogEvent({ eventType: "whatsapp_click", idUnit })}
-      className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#198929] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#147522]"
+      className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[var(--brand-strong)]"
     >
       {children}
     </a>

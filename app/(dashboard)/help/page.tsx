@@ -94,21 +94,21 @@ export default function HelpPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff751f]">Panduan</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Cara pakai BJ Stock</h1>
-        <p className="mt-2 text-[#5e6b61]">Panduan singkat operasional untuk admin dan teknisi.</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-secondary-text)]">Panduan</p>
+        <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Cara pakai Optimus Stock</h1>
+        <p className="mt-2 text-[var(--text-secondary)]">Panduan singkat operasional untuk admin dan teknisi.</p>
       </header>
 
       <section className="mt-10">
         <h2 className="flex items-center gap-3 text-xl font-black">
-          <span className="rounded-xl bg-[#198929] px-3 py-1 text-sm text-white">ADMIN</span>
+          <span className="rounded-xl bg-[var(--brand-primary)] px-3 py-1 text-sm text-white">ADMIN</span>
           Panduan operasional admin
         </h2>
         <div className="mt-5 space-y-6">
           {ADMIN_GUIDES.map((guide) => (
-            <article key={guide.title} className="rounded-2xl border border-[#dde5de] bg-white p-5">
-              <h3 className="font-black text-[#172019]">{guide.title}</h3>
-              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-[#5e6b61]">
+            <article key={guide.title} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <h3 className="font-black text-[var(--text-primary)]">{guide.title}</h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-[var(--text-secondary)]">
                 {guide.steps.map((step, i) => (
                   <li key={i}>{step}</li>
                 ))}
@@ -120,14 +120,14 @@ export default function HelpPage() {
 
       <section className="mt-12">
         <h2 className="flex items-center gap-3 text-xl font-black">
-          <span className="rounded-xl bg-[#ff751f] px-3 py-1 text-sm text-white">TEKNISI</span>
+          <span className="rounded-xl bg-[var(--brand-secondary)] px-3 py-1 text-sm text-white">TEKNISI</span>
           Panduan operasional teknisi
         </h2>
         <div className="mt-5 space-y-6">
           {TEKNISI_GUIDES.map((guide) => (
-            <article key={guide.title} className="rounded-2xl border border-[#dde5de] bg-white p-5">
-              <h3 className="font-black text-[#172019]">{guide.title}</h3>
-              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-[#5e6b61]">
+            <article key={guide.title} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <h3 className="font-black text-[var(--text-primary)]">{guide.title}</h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-[var(--text-secondary)]">
                 {guide.steps.map((step, i) => (
                   <li key={i}>{step}</li>
                 ))}
@@ -137,7 +137,7 @@ export default function HelpPage() {
         </div>
       </section>
 
-      <section className="mt-12 rounded-2xl bg-[#172019] p-6 text-white">
+      <section className="mt-12 rounded-2xl bg-[var(--ink)] p-6 text-white">
         <h2 className="text-lg font-black">Aturan penting</h2>
         <ul className="mt-4 space-y-2 text-sm text-white/80">
           <li>• Semua perhitungan uang (modal, margin, biaya) dilakukan sistem, bukan input manual.</li>
@@ -149,9 +149,9 @@ export default function HelpPage() {
         </ul>
       </section>
 
-      <p className="mt-10 text-center text-sm text-[#5e6b61]">
+      <p className="mt-10 text-center text-sm text-[var(--text-secondary)]">
         Butuh bantuan lebih? Hubungi developer. Kembali ke{" "}
-        <Link className="font-bold text-[#198929] hover:underline" href="/dashboard">Dashboard</Link>
+        <Link className="font-bold text-[var(--brand-text)] hover:underline" href="/dashboard">Dashboard</Link>
       </p>
     </main>
   );

@@ -37,11 +37,11 @@ export function KatalogDetailClient({
       <div className="mx-auto md:grid md:max-w-5xl md:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] md:items-start md:gap-6 md:px-6 md:py-6">
         {/* Gallery */}
         {photos.length > 0 && (
-          <div className="overflow-hidden md:rounded-2xl md:border md:border-[#dde5de] md:bg-white md:shadow-sm">
+          <div className="overflow-hidden md:rounded-2xl md:border md:border-[var(--border)] md:bg-[var(--surface)] md:shadow-sm">
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="relative aspect-[4/3] w-full bg-[#eaf0ec]"
+              className="relative aspect-[4/3] w-full bg-[var(--surface-2)]"
             >
               <Image
                 src={photos[activeIdx]}
@@ -52,14 +52,14 @@ export function KatalogDetailClient({
               />
             </button>
             {photos.length > 1 && (
-              <div className="flex gap-1.5 overflow-x-auto bg-white px-5 py-2">
+              <div className="flex gap-1.5 overflow-x-auto bg-[var(--surface)] px-5 py-2">
                 {photos.map((url, i) => (
                   <button
                     key={url}
                     type="button"
                     onClick={() => setActiveIdx(i)}
                     className={`h-13 w-13 shrink-0 overflow-hidden rounded-md border-2 ${
-                      i === activeIdx ? "border-[#198929]" : "border-transparent"
+                      i === activeIdx ? "border-[var(--brand-primary)]" : "border-transparent"
                     }`}
                   >
                     <Image
@@ -77,7 +77,7 @@ export function KatalogDetailClient({
           </div>
         )}
 
-        <div className="min-w-0 md:overflow-hidden md:rounded-2xl md:border md:border-[#dde5de] md:bg-white md:shadow-sm">
+        <div className="min-w-0 md:overflow-hidden md:rounded-2xl md:border md:border-[var(--border)] md:bg-[var(--surface)] md:shadow-sm">
           {children}
         </div>
       </div>

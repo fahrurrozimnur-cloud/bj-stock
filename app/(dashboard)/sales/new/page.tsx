@@ -124,10 +124,10 @@ export default async function NewSalePage({
 function Shell({ backHref, code, title, subtitle, children }: { readonly backHref: string; readonly code: string; readonly title: string; readonly subtitle: string; readonly children: React.ReactNode }) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <Link className="text-sm font-bold text-amber-700 hover:text-amber-900" href={backHref}>Kembali</Link>
-      <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-amber-700">{code}</p>
+      <Link className="text-sm font-bold text-[var(--brand-text)] hover:text-[var(--brand-text)]" href={backHref}>Kembali</Link>
+      <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-text)]">{code}</p>
       <h1 className="mt-2 text-4xl font-black tracking-tight">{title}</h1>
-      <p className="mb-8 mt-2 text-stone-600">{subtitle}</p>
+      <p className="mb-8 mt-2 text-[var(--text-secondary)]">{subtitle}</p>
       {children}
     </main>
   );
@@ -136,8 +136,8 @@ function Shell({ backHref, code, title, subtitle, children }: { readonly backHre
 function Message({ text, scan = false }: { text: string; scan?: boolean }) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <p className="rounded-xl bg-amber-50 p-5 font-medium text-amber-900" role="alert">{text}</p>
-      {scan && <Link className="mt-5 inline-block rounded-xl bg-stone-950 px-5 py-3 font-bold text-white" href="/scan?purpose=sale">Scan unit</Link>}
+      <p className="rounded-xl bg-[var(--brand-primary)]/10 p-5 font-medium text-[var(--brand-text)]" role="alert">{text}</p>
+      {scan && <Link className="mt-5 inline-block rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white hover:bg-[var(--brand-strong)]" href="/scan?purpose=sale">Scan unit</Link>}
     </main>
   );
 }

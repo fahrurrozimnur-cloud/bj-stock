@@ -79,16 +79,16 @@ export default async function ReplacementProofPage({
   if (!originalUnit || !oldUnit || !newUnit) return <LoadError />;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12 print:max-w-none print:bg-white print:p-0">
+    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12 print:max-w-none print:bg-[var(--surface)] print:p-0">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 print:hidden">
         <Link className="text-sm font-bold text-[var(--brand-primary)] hover:brightness-75" href={`/sales/${id}`}>Kembali ke invoice</Link>
         <PrintButton label="Cetak bukti" />
       </div>
-      <article className="rounded-2xl border border-[var(--border)] bg-white p-5 sm:p-10 print:border-0 print:p-0">
+      <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-10 print:border-0 print:p-0">
         <header className="flex items-start justify-between gap-5 border-b-4 border-[var(--text-primary)] pb-6">
           <div>
-            <Image className="h-14 w-auto object-contain" src={logoBlack} alt="BJ Laptop" priority />
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">BJ Laptop · Bangunjiwo</p>
+            <Image className="h-14 w-auto object-contain" src={logoBlack} alt="Optimus Computindo" priority />
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">Optimus Computindo · Yogyakarta</p>
           </div>
           <div className="min-w-0 text-right">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-secondary)]">Bukti penggantian</p>
@@ -147,5 +147,5 @@ function ProofField({ label, value, mono = false, alignRight = false }: { readon
 }
 
 function LoadError() {
-  return <main className="mx-auto max-w-3xl px-4 py-12"><p className="rounded-xl bg-red-50 p-4 text-red-700" role="alert">Bukti penggantian gagal dimuat.</p></main>;
+  return <main className="mx-auto max-w-3xl px-4 py-12"><p className="rounded-xl bg-red-950/40 p-4 text-red-400" role="alert">Bukti penggantian gagal dimuat.</p></main>;
 }

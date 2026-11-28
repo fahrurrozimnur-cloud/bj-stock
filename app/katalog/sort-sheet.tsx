@@ -30,13 +30,13 @@ export function CatalogSortSheet({
   }
 
   return (
-    <dialog id="sortSheet" className="mx-auto mt-auto w-full max-w-[480px] rounded-t-2xl border-none p-0 backdrop:bg-[#172019]/40">
+    <dialog id="sortSheet" className="mx-auto mt-auto w-full max-w-[480px] rounded-t-2xl border-none p-0 backdrop:bg-[var(--ink)]/40">
       <div className="px-5 py-2">
-        <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-[#dde5de]" />
+        <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-[var(--border)]" />
         <h3 className="text-base font-bold">Urutkan katalog</h3>
 
         <div className="mt-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5e6b61]">Urutkan</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--text-secondary)]">Urutkan</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {sorts.map((s) => (
               <button
@@ -45,8 +45,8 @@ export function CatalogSortSheet({
                 onClick={() => setSelSort(s.value)}
                 className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium ${
                   selSort === s.value
-                    ? "border-[#198929] bg-[#198929] text-white"
-                    : "border-[#dde5de] bg-white text-[#5e6b61]"
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
+                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]"
                 }`}
               >
                 {s.label}
@@ -58,14 +58,14 @@ export function CatalogSortSheet({
         <button
           type="button"
           onClick={apply}
-          className="mt-5 w-full rounded-xl bg-[#198929] py-3 text-sm font-bold text-white"
+          className="mt-5 w-full rounded-xl bg-[var(--brand-primary)] py-3 text-sm font-bold text-white"
         >
           Terapkan
         </button>
         <button
           type="button"
           onClick={() => (document.getElementById("sortSheet") as HTMLDialogElement)?.close()}
-          className="mt-1 w-full py-2 text-xs font-medium text-[#5e6b61]"
+          className="mt-1 w-full py-2 text-xs font-medium text-[var(--text-secondary)]"
         >
           Batal
         </button>

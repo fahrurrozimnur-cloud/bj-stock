@@ -20,7 +20,7 @@ export function EditSpecButton({ unit }: { unit: SpecData }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-xl border border-amber-600 px-4 py-2 text-sm font-bold text-amber-700 hover:bg-amber-50"
+        className="rounded-xl border border-[var(--brand-primary)] px-4 py-2 text-sm font-bold text-[var(--brand-text)] hover:bg-[var(--brand-primary)]/10"
       >
         Edit unit
       </button>

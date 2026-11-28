@@ -1,10 +1,10 @@
 
-# BJ Laptop — Brand & Color Guide
+# Optimus Computindo — Brand & Color Guide
 v1.0 · Juli 2026
 
 ## 1. Identitas Merek
 
-BJ Laptop menggunakan logo kubus isometrik dengan tulisan **LAPTOP** pada sisi atas dan monogram **BJ** pada dua sisi depan. Bentuk kubus menegaskan sistem, inventori, dan keteraturan; konstruksi geometris memberi kesan teknis, modern, dan tepercaya.
+Optimus Computindo menggunakan logo kubus isometrik dengan tulisan **LAPTOP** pada sisi atas dan monogram **BJ** pada dua sisi depan. Bentuk kubus menegaskan sistem, inventori, dan keteraturan; konstruksi geometris memberi kesan teknis, modern, dan tepercaya.
 
 ## 2. Aset Logo Resmi
 
@@ -33,7 +33,7 @@ Gunakan ruang kosong minimum sebesar **1/4 lebar logo** di seluruh sisi. Jangan 
 
 | Peran | Nama | Hex | RGB | Penggunaan utama |
 |---|---|---:|---:|---|
-| Primary | BJ Green | `#198929` | 25, 137, 41 | Navigasi, tombol utama, status positif, elemen identitas |
+| Primary | Optimus Purple | `#198929` | 25, 137, 41 | Navigasi, tombol utama, status positif, elemen identitas |
 | Secondary | BJ Orange | `#FF751F` | 255, 117, 31 | CTA sekunder, peringatan, penekanan transaksi |
 | Accent | BJ Yellow | `#FFDC50` | 255, 220, 80 | Highlight, badge perhatian, informasi penting |
 
@@ -63,11 +63,11 @@ Rasio visual yang disarankan: **60% netral/putih, 25% hijau, 10% oranye, 5% kuni
 
 | Komponen | Warna |
 |---|---|
-| Sidebar/header aktif | BJ Green |
-| Tombol aksi utama, Simpan, Konfirmasi | BJ Green |
+| Sidebar/header aktif | Optimus Purple |
+| Tombol aksi utama, Simpan, Konfirmasi | Optimus Purple |
 | Tombol aksi sekunder, Tambah biaya, Proses | BJ Orange |
 | Badge perlu perhatian / jatuh tempo | BJ Yellow + teks gelap |
-| Status berhasil / Ready / Aktif | BJ Green |
+| Status berhasil / Ready / Aktif | Optimus Purple |
 | Status proses / Diagnosa / Dikerjakan | BJ Orange |
 | Status peringatan / hampir habis | BJ Yellow |
 | Status gagal / stok kosong / lewat tempo | Danger |

@@ -19,7 +19,7 @@ type Props = {
 };
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-900 outline-none focus:border-amber-500";
+  "mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)]";
 
 function lockBackgroundScroll() {
   const body = document.body;
@@ -135,30 +135,30 @@ export function EditUnitForm({ unit, open, onClose }: Props) {
       <div className="absolute inset-0 bg-black/60" aria-hidden />
 
       <form
-        className="relative z-10 flex max-h-[min(92dvh,40rem)] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:mx-4 sm:rounded-2xl"
+        className="relative z-10 flex max-h-[min(92dvh,40rem)] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-[var(--surface)] shadow-2xl sm:mx-4 sm:rounded-2xl"
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="shrink-0 border-b border-stone-100 px-5 pb-3 pt-5 sm:px-6">
+        <div className="shrink-0 border-b border-[var(--border)] px-5 pb-3 pt-5 sm:px-6">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-black text-stone-900">Edit unit</h2>
+            <h2 className="text-xl font-black text-[var(--text-primary)]">Edit unit</h2>
             <button
               type="button"
               onClick={handleClose}
-              className="flex size-9 shrink-0 items-center justify-center rounded-full text-stone-500 hover:bg-stone-100"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--surface-2)]"
               aria-label="Tutup"
             >
               ✕
             </button>
           </div>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Brand & model bisa dikoreksi (typo). ID unit ({unit.id_unit}) tidak berubah. Spek awal tetap snapshot create.
           </p>
         </div>
 
         <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-sm font-bold text-stone-700">
+            <label className="block text-sm font-bold text-[var(--text-secondary)]">
               Brand
               <input
                 className={fieldClass}
@@ -169,7 +169,7 @@ export function EditUnitForm({ unit, open, onClose }: Props) {
                 autoFocus
               />
             </label>
-            <label className="block text-sm font-bold text-stone-700">
+            <label className="block text-sm font-bold text-[var(--text-secondary)]">
               Model
               <input
                 className={fieldClass}
@@ -179,7 +179,7 @@ export function EditUnitForm({ unit, open, onClose }: Props) {
               />
             </label>
           </div>
-          <label className="block text-sm font-bold text-stone-700">
+          <label className="block text-sm font-bold text-[var(--text-secondary)]">
             Spesifikasi saat ini
             <textarea
               className={fieldClass}
@@ -189,7 +189,7 @@ export function EditUnitForm({ unit, open, onClose }: Props) {
               maxLength={2000}
             />
           </label>
-          <label className="block text-sm font-bold text-stone-700">
+          <label className="block text-sm font-bold text-[var(--text-secondary)]">
             Kondisi fisik
             <select
               className={fieldClass}
@@ -202,7 +202,7 @@ export function EditUnitForm({ unit, open, onClose }: Props) {
               <option value="C">Grade C</option>
             </select>
           </label>
-          <label className="block text-sm font-bold text-stone-700">
+          <label className="block text-sm font-bold text-[var(--text-secondary)]">
             Kondisi fungsi
             <textarea
               className={fieldClass}
@@ -213,22 +213,22 @@ export function EditUnitForm({ unit, open, onClose }: Props) {
             />
           </label>
 
-          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+          {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
         </div>
 
-        <div className="shrink-0 border-t border-stone-100 px-5 py-4 sm:px-6">
+        <div className="shrink-0 border-t border-[var(--border)] px-5 py-4 sm:px-6">
           <div className="flex gap-3">
             <button
               type="button"
               onClick={handleClose}
-              className="flex-1 rounded-xl border border-stone-300 px-4 py-3 font-bold text-stone-700 hover:bg-stone-100"
+              className="flex-1 rounded-xl border border-[var(--border)] px-4 py-3 font-bold text-[var(--text-secondary)] hover:bg-[var(--surface-2)]"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={pending}
-              className="flex-1 rounded-xl bg-amber-600 px-4 py-3 font-black text-stone-950 hover:bg-amber-500 disabled:cursor-wait disabled:opacity-60"
+              className="flex-1 rounded-xl bg-[var(--brand-primary)] px-4 py-3 font-black text-[var(--text-primary)] hover:bg-[var(--brand-primary)] disabled:cursor-wait disabled:opacity-60"
             >
               {pending ? "Menyimpan..." : "Simpan"}
             </button>
