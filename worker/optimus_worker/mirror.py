@@ -113,6 +113,23 @@ def normalize_snapshot(snapshot: dict) -> tuple[list[dict], list[dict]]:
     return rpc_items, media_items
 
 
+class SupabaseError(RuntimeError):
+    """HTTP error dari Supabase beserta pesan penolakan (tanpa kunci/URL bertanda tangan)."""
+
+
+def _open(request: urllib.request.Request, timeout: float, what: str):
+    try:
+        return urllib.request.urlopen(request, timeout=timeout)
+    except urllib.error.HTTPError as error:
+        detail = ""
+        try:
+            body = json.loads(error.read() or b"{}")
+            detail = body.get("message") or body.get("error") or body.get("msg") or ""
+        except Exception:  # noqa: BLE001
+            pass
+        raise SupabaseError(f"{what} ditolak Supabase (HTTP {error.code}){': ' + detail if detail else ''}") from error
+
+
 class Supabase:
     """Klien REST minimal (urllib) dengan secret key Supabase."""
 
@@ -128,7 +145,7 @@ class Supabase:
 
     def get(self, path: str, timeout: float = 30):
         request = urllib.request.Request(self.base + path, headers=self._headers())
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with _open(request, timeout, "GET " + path.split("?")[0]) as response:
             return json.loads(response.read())
 
     def rpc(self, name: str, payload: dict) -> dict:
@@ -138,7 +155,7 @@ class Supabase:
             method="POST",
             headers=self._headers({"Content-Type": "application/json", "Prefer": "return=representation"}),
         )
-        with urllib.request.urlopen(request, timeout=60) as response:
+        with _open(request, 60, f"RPC {name}") as response:
             return json.loads(response.read())
 
     def patch(self, path: str, payload: dict) -> None:
@@ -148,7 +165,7 @@ class Supabase:
             method="PATCH",
             headers=self._headers({"Content-Type": "application/json", "Prefer": "return=minimal"}),
         )
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with _open(request, 30, "PATCH " + path.split("?")[0]) as response:
             response.read()
 
     def upload(self, path: str, body: bytes, content_type: str) -> str:
@@ -157,7 +174,7 @@ class Supabase:
             url, data=body, method="POST",
             headers=self._headers({"Content-Type": content_type, "x-upsert": "true"}),
         )
-        with urllib.request.urlopen(request, timeout=120) as response:
+        with _open(request, 120, "Upload foto") as response:
             response.read()
         return f"{self.base}/storage/v1/object/public/{BUCKET}/{path}"
 
@@ -251,14 +268,14 @@ def fetch_existing_mirror_state(db: Supabase, unit_id: str) -> dict | None:
     try:
         sets = db.get(f"/rest/v1/unit_photo_sets?select=id_set,is_selected&id_unit=eq.{urllib.parse.quote(unit_id)}",
                       timeout=20)
-    except urllib.error.HTTPError:
+    except SupabaseError:
         return None
     if not sets:
         return None
     selected_set = next((s for s in sets if s.get("is_selected")), sets[0])
     try:
         photos = db.get(f"/rest/v1/unit_photos?select=position&id_set=eq.{selected_set['id_set']}", timeout=20)
-    except urllib.error.HTTPError:
+    except SupabaseError:
         photos = []
     return {"has_selected_set": bool(selected_set.get("is_selected")), "photo_count": len(photos)}
 

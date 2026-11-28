@@ -96,6 +96,7 @@ Data worker (profil browser, snapshot, log) disimpan di
 | `WhatsApp Web belum login` | Jalankan `2-LOGIN-WHATSAPP.bat` lalu scan QR. Ini juga bisa terjadi kalau perangkat tertaut dihapus di HP. |
 | `Katalog WhatsApp belum bisa dibaca` | WhatsApp Web masih memuat. Tunggu 1–2 menit, lalu sync berikutnya biasanya berhasil. |
 | `Chrome/Edge tidak ditemukan` | Pasang Google Chrome, atau isi `BROWSER_PATH` di `.env`. |
+| `RPC commit_reseller_photo ditolak ...: Public URL base is not configured` | Di database belum ada pengaturan `unit_photo_public_base`. Isi tabel `app_settings` dengan key `unit_photo_public_base` dan value alamat project Supabase (contoh `https://xxxx.supabase.co`). Untuk Optimus sudah diisi. |
 
 ## Keamanan
 

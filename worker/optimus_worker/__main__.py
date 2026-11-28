@@ -13,7 +13,6 @@ import json
 import logging
 import sys
 import time
-import urllib.error
 from logging.handlers import RotatingFileHandler
 
 from . import browser
@@ -50,12 +49,10 @@ def cmd_check(cfg) -> int:
         db = Supabase(cfg)
         rows = db.get("/rest/v1/units?select=id_unit&jenis_unit=eq.Reseller&limit=1")
         print(f"Supabase         : OK ({cfg.supabase_url}), unit katalog terbaca: {len(rows)} contoh")
-    except urllib.error.HTTPError as error:
-        ok = False
-        print(f"Supabase         : GAGAL HTTP {error.code} (cek SUPABASE_SECRET_KEY)")
     except Exception as error:  # noqa: BLE001
         ok = False
-        print(f"Supabase         : GAGAL ({error})")
+        hint = " (cek SUPABASE_SECRET_KEY)" if "401" in str(error) or "403" in str(error) else ""
+        print(f"Supabase         : GAGAL {error}{hint}")
     try:
         print(f"Browser          : {browser.find_browser(cfg)}")
     except Exception as error:  # noqa: BLE001
