@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { allowedKeys, numericKeys } from "@/lib/app-settings";
+import { allowedKeys, numericKeys, settingLabels, urlKeys } from "@/lib/app-settings";
 
 export async function GET() {
   try {
@@ -60,13 +60,13 @@ export async function PATCH(request: Request) {
           return NextResponse.json({ error: `Nilai "${key}" harus angka positif.` }, { status: 400 });
         }
       }
-      if (key === "store_google_maps_url" && updates[key].trim()) {
+      if (urlKeys.includes(key) && typeof updates[key] === "string" && updates[key].trim()) {
         try {
-          const url = new URL(updates[key]);
+          const url = new URL(updates[key].trim());
           if (url.protocol !== "https:") throw new Error("HTTPS required");
           updates[key] = url.toString();
         } catch {
-          return NextResponse.json({ error: "URL Google Maps harus berupa URL HTTPS yang valid." }, { status: 400 });
+          return NextResponse.json({ error: `${settingLabels[key]} harus berupa URL HTTPS yang valid.` }, { status: 400 });
         }
       }
     }

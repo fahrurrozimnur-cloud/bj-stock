@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { CatalogFilterBar } from "./filter-bar";
 import { CatalogSortSheet } from "./sort-sheet";
 import { CatalogViewTracker } from "./event-tracker";
+import { CatalogHeader, type CatalogContactLinks } from "./catalog-header";
 import { formatCurrency } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -28,8 +29,20 @@ export default async function KatalogPage({
 }) {
   const sp = await searchParams;
   const supabase = await createClient();
-  const { data } = await supabase.rpc("get_catalog_units");
-  const units = (data ?? []) as CatalogUnit[];
+  const [unitsRes, waRes, instagramRes, tiktokRes, mapsRes] = await Promise.all([
+    supabase.rpc("get_catalog_units"),
+    supabase.rpc("get_store_whatsapp_number"),
+    supabase.rpc("get_store_setting", { p_key: "store_instagram_url" }),
+    supabase.rpc("get_store_setting", { p_key: "store_tiktok_url" }),
+    supabase.rpc("get_store_setting", { p_key: "store_google_maps_url" }),
+  ]);
+  const units = (unitsRes.data ?? []) as CatalogUnit[];
+  const contactLinks: CatalogContactLinks = {
+    whatsappNumber: (waRes.data as string | null) ?? "",
+    instagramUrl: (instagramRes.data as string | null) ?? "",
+    tiktokUrl: (tiktokRes.data as string | null) ?? "",
+    mapsUrl: (mapsRes.data as string | null) ?? "",
+  };
 
   // Apply filters
   let filtered = [...units];
@@ -50,15 +63,7 @@ export default async function KatalogPage({
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
       <CatalogViewTracker />
-      <header className="sticky top-0 z-10 bg-[var(--brand-primary)]">
-        <div className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-4 md:px-6 md:py-3">
-          <img src="/logo.png" alt="Optimus Computindo" width={56} height={56} className="h-14 w-14 shrink-0 md:h-11 md:w-11" />
-          <div>
-            <h1 className="text-lg font-bold text-white">Optimus Computindo</h1>
-            <p className="mt-0.5 text-[12px] text-white/75">Katalog lengkap dan update.</p>
-          </div>
-        </div>
-      </header>
+      <CatalogHeader links={contactLinks} />
 
       <div className="mx-auto w-full max-w-6xl">
         <CatalogFilterBar activePrice={activePrice} activeSort={activeSort} />

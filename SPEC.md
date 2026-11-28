@@ -152,7 +152,11 @@ insert into app_settings (key, value) values
   ('replacement_grace_days', '7'),
   ('stock_aging_alert_days', '30'),
   ('store_whatsapp_number', ''),  -- format 62xxxxxxxxxx; kosong = tombol WA katalog disabled
-  ('store_google_maps_url', '');  -- URL HTTPS yang diisi Owner; kosong = tombol Lokasi disabled
+  ('store_google_maps_url', ''),  -- URL HTTPS yang diisi Owner; kosong = tombol Lokasi disabled / tombol Maps header katalog disembunyikan
+  ('store_instagram_url', ''),    -- URL HTTPS profil Instagram; kosong = tombol Instagram header katalog disembunyikan
+  ('store_tiktok_url', '');       -- URL HTTPS profil TikTok; kosong = tombol TikTok header katalog disembunyikan
+-- store_instagram_url/store_tiktok_url tidak di-seed migration: baris dibuat oleh upsert
+-- PATCH /api/settings/app-settings saat Owner menyimpan (form menampilkan semua kunci kontrak).
 -- Catatan: F-WRT-01 WAJIB baca sales.durasi_garansi_hari untuk hitung tanggal_berakhir,
 -- BUKAN literal angka di badan trigger. app_settings dipakai untuk prefill form saat
 -- transaksi dibuat, bukan dibaca ulang oleh trigger garansi itu sendiri (supaya garansi

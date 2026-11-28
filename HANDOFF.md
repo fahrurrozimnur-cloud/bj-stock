@@ -7,6 +7,25 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 ---
 
+## Katalog Optimus: Header Banner Merah + Link Kontak — 28 November 2026
+
+**Dibangun**
+- Header `/katalog` (`app/katalog/catalog-header.tsx`): latar ungu diganti banner merah `public/katalog-header.webp` (crop bagian atas banner Owner, 1919×380, `bg-cover bg-top`, fallback `#b5222b`).
+- Di sebelah logo + nama: tombol **WhatsApp** (`wa.me/<store_whatsapp_number>`), **Instagram**, **TikTok**, **Maps**; buka di tab baru. Tombol dengan link kosong disembunyikan.
+- Mobile (360–390px): tombol jadi baris 4 kolom di bawah logo (ikon + label, tinggi 55px); header tidak sticky di mobile supaya tidak memakan layar. `md+`: satu baris, tombol rata kanan, header tetap sticky.
+- `app_settings` baru: `store_instagram_url`, `store_tiktok_url` (kind `url`, bersama `store_google_maps_url`). PATCH memvalidasi semua kunci `url` harus HTTPS.
+- Fix: halaman Pengaturan Aplikasi kini hanya menampilkan kunci kontrak `lib/app-settings.ts`. Sebelumnya `unit_id_prefix` & `unit_photo_public_base` ikut terkirim sehingga Owner tidak bisa menyimpan ("Key ... tidak dikenali").
+
+**Keputusan**: tanpa migration. Tidak ada perubahan schema; baris `app_settings` dibuat oleh upsert PATCH saat Owner menyimpan, dan form menampilkan kunci kontrak meski barisnya belum ada.
+
+**Cara uji**: buka `/katalog` di 360/390/1280px. Isi link di Pengaturan → Pengaturan Aplikasi (Owner) → katalog langsung menampilkan tombolnya. Tes kontrak: `node supabase/tests/app-settings-contract.test.mjs`.
+
+**Status interface**: siap direview; tsc + `next build` lulus. ESLint lokal crash (inkompatibilitas `eslint@10` × `eslint-plugin-react`, sudah ada sebelumnya).
+
+**Belum selesai**: link Instagram, TikTok, dan Google Maps Optimus belum diisi di Supabase, jadi baru tombol WhatsApp yang tampil.
+
+---
+
 ## Fork Optimus Computindo — 28 November 2026
 
 Bagian dari **PROJEK KATALOG WEBSITE OTOMATIS**: playbook lengkap & checklist toko baru di `docs/PROJEK-KATALOG-WEBSITE-OTOMATIS.md`, skrip database `scripts/apply-migrations.py`, snapshot di branch `projek-katalog-website-otomatis-v1`.

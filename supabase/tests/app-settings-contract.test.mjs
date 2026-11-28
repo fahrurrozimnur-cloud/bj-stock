@@ -13,6 +13,8 @@ const EXPECTED_KEYS = [
   "stock_aging_alert_days",
   "store_whatsapp_number",
   "store_google_maps_url",
+  "store_instagram_url",
+  "store_tiktok_url",
 ];
 
 const EXPECTED_NUMERIC = [
@@ -60,9 +62,9 @@ console.log("\n--- lib/app-settings.ts shared contract ---");
     );
 
     check(
-      "allowedKeys length is 6",
-      mod.allowedKeys.length === 6,
-      `expected 6 keys, got ${mod.allowedKeys.length}`,
+      "allowedKeys length is 8",
+      mod.allowedKeys.length === 8,
+      `expected 8 keys, got ${mod.allowedKeys.length}`,
     );
     check(
       "allowedKeys includes replacement_grace_days",
@@ -92,9 +94,9 @@ console.log("\n--- lib/app-settings.ts shared contract ---");
     );
 
     check(
-      "settingLabels has 6 entries",
-      Object.keys(mod.settingLabels).length === 6,
-      `expected 6 labels, got ${Object.keys(mod.settingLabels).length}`,
+      "settingLabels has 8 entries",
+      Object.keys(mod.settingLabels).length === 8,
+      `expected 8 labels, got ${Object.keys(mod.settingLabels).length}`,
     );
     check(
       "settingLabels includes replacement_grace_days",

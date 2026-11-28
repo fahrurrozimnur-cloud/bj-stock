@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { AppSetting } from "./page";
-import { settingLabels, numericKeys } from "@/lib/app-settings";
+import { settingLabels, numericKeys, urlKeys, urlPlaceholders } from "@/lib/app-settings";
 import { normalizeWhatsapp } from "@/lib/validation/whatsapp";
 
 const fieldClass = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base text-[var(--text-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20";
@@ -60,8 +60,8 @@ export function AppSettingsForm({ settings, isOwner }: { settings: AppSetting[];
               {isOwner ? (
                 numericKeys.includes(s.key) ? (
                   <input className={fieldClass} name={s.key} type="number" min={1} defaultValue={s.value} required />
-                ) : s.key === "store_google_maps_url" ? (
-                  <input className={fieldClass} name={s.key} type="url" defaultValue={s.value} placeholder="https://maps.app.goo.gl/..." />
+                ) : urlKeys.includes(s.key) ? (
+                  <input className={fieldClass} name={s.key} type="url" defaultValue={s.value} placeholder={urlPlaceholders[s.key] ?? "https://..."} />
                 ) : (
                   <input
                     className={fieldClass}

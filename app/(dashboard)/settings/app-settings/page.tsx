@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AppSettingsForm } from "./app-settings-form";
+import { allowedKeys } from "@/lib/app-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,10 @@ export default async function AppSettingsPage() {
     .select("key, value")
     .order("key");
 
-  const settings: AppSetting[] = data ?? [];
+  // Only keys the PATCH route accepts are editable; internal keys (unit_id_prefix,
+  // unit_photo_public_base) stay out of the form, and new keys show even before a row exists.
+  const stored = new Map((data ?? []).map((s) => [s.key, s.value]));
+  const settings: AppSetting[] = allowedKeys.map((key) => ({ key, value: stored.get(key) ?? "" }));
   const isOwner = role === "owner";
 
   if (error) {
