@@ -7,6 +7,37 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 ---
 
+## Fork Optimus Computindo — 28 November 2026
+
+Repo `fahrurrozimnur-cloud/bj-stock` branch **`optimus`** = BJ Stock (upstream `mobimku/bj-stock` @ `ae1d5f8`) yang dipakai untuk **Optimus Computindo**. Branch `master` tetap salinan kode BJ asli; jangan deploy production dari `master`.
+
+**Infrastruktur**
+- Website: https://optimus-computindo.vercel.app (Vercel team `optimus-9c25`, project `optimus-computindo`, production branch `optimus`, region function `syd1`).
+- Supabase project `hpxvwtzittvrudflwjel` (ap-southeast-2). Semua 54 migration upstream + 2 migration Optimus sudah diterapkan berurutan (ledger `supabase_migrations.schema_migrations` terisi). Data stok/transaksi mulai kosong.
+- Env Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (publishable key), `SUPABASE_SERVICE_ROLE_KEY` (secret key `sb_secret_…`, diisi Owner langsung di Vercel).
+- Auth: signup publik dimatikan; akun baru dibuat Owner lewat Pengaturan → Akun. `site_url` = domain website.
+
+**Perubahan kode di branch `optimus`**
+- Rebrand ke Optimus Computindo (nama, alamat Yogyakarta, invoice/tanda terima, logo sementara `public/logo.svg` & `assets/logo-*.svg`).
+- Tema gelap hitam/ungu/cyan lewat variabel CSS di `app/globals.css`; palet terang otomatis saat print.
+- `202611280001_configurable_unit_id_prefix.sql`: prefix ID unit dari `app_settings.unit_id_prefix` (default `BJ`; Optimus = `OPT`). Regex scan/garansi menerima prefix 2–5 karakter.
+- `202611280002_restrict_photo_remediation_view.sql`: view diagnostik `unit_photo_set_remediation` tidak lagi bisa dibaca role `anon`.
+- Katalog publik: unit `Reseller` hasil mirror katalog WA Optimus ditampilkan sebagai stok Optimus (bukan "Stok mitra").
+- `worker/`: port worker sync katalog WhatsApp → Supabase (dari `0xrumha/bj-stock-worker`) untuk Windows & Linux. Lihat `worker/README.md`.
+
+**Data/pengaturan di Supabase (bukan migration — wajib ada di environment baru)**
+- `app_settings`: `unit_id_prefix=OPT`, `store_whatsapp_number=6289618165758`, `unit_photo_public_base=https://hpxvwtzittvrudflwjel.supabase.co`. Tanpa `unit_photo_public_base`, `commit_reseller_photo` dan upload foto menolak dengan "Public URL base is not configured".
+
+**Cara uji**
+- DB: `TZ=Asia/Jakarta npm run test:db` (dua test sensitif tanggal/zona waktu gagal bila TZ bukan Asia/Jakarta atau di luar Juli–Agustus untuk `get_cash_flow`).
+- Worker: `cd worker && python -m unittest discover -s tests`.
+
+**Status interface**: website & katalog live; worker berjalan di laptop Owner (Windows) dan berhasil mengisi katalog. Modul penjualan/servis/keuangan tersedia tapi belum di-QA untuk Optimus.
+
+**Belum selesai**: logo resmi Optimus; pindah worker ke laptop toko; QA browser modul non-katalog; rotasi kunci legacy Supabase yang sempat terkirim di chat.
+
+---
+
 ## Status Saat Ini
 
 - **Fase aktif**: Todo 7, rekonsiliasi Unit Photo Sets dan Katalog. Dokumentasi sudah diperbarui; implementasi follow-up dan gate Todo 8 belum selesai.
