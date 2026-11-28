@@ -22,7 +22,7 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 **Status interface**: siap direview; tsc + `next build` lulus. ESLint lokal crash (inkompatibilitas `eslint@10` × `eslint-plugin-react`, sudah ada sebelumnya).
 
-**Belum selesai**: link Instagram, TikTok, dan Google Maps Optimus belum diisi di Supabase, jadi baru tombol WhatsApp yang tampil.
+**Data Supabase (diisi 28 Nov 2026, langsung via SQL atas permintaan Owner, tanpa audit log PATCH)**: `store_instagram_url=https://www.instagram.com/optimuscomputindo/`, `store_tiktok_url=https://www.tiktok.com/@optimus.computindo`, `store_google_maps_url=https://maps.app.goo.gl/8ZfU6DmZAVwju5Qg8` (parameter pelacak dibuang). Maps juga mengaktifkan tombol "Buka lokasi" di detail unit.
 
 ---
 
@@ -47,7 +47,7 @@ Repo `fahrurrozimnur-cloud/bj-stock` branch **`optimus`** = BJ Stock (upstream `
 - `worker/`: port worker sync katalog WhatsApp → Supabase (dari `0xrumha/bj-stock-worker`) untuk Windows & Linux. Lihat `worker/README.md`.
 
 **Data/pengaturan di Supabase (bukan migration — wajib ada di environment baru)**
-- `app_settings`: `unit_id_prefix=OPT`, `store_whatsapp_number=6289618165758`, `unit_photo_public_base=https://hpxvwtzittvrudflwjel.supabase.co`. Tanpa `unit_photo_public_base`, `commit_reseller_photo` dan upload foto menolak dengan "Public URL base is not configured".
+- `app_settings`: `unit_id_prefix=OPT`, `store_whatsapp_number=6289618165758`, `store_instagram_url`, `store_tiktok_url`, `store_google_maps_url` (lihat entri header katalog di atas), `unit_photo_public_base=https://hpxvwtzittvrudflwjel.supabase.co`. Tanpa `unit_photo_public_base`, `commit_reseller_photo` dan upload foto menolak dengan "Public URL base is not configured".
 
 **Cara uji**
 - DB: `TZ=Asia/Jakarta npm run test:db` (dua test sensitif tanggal/zona waktu gagal bila TZ bukan Asia/Jakarta atau di luar Juli–Agustus untuk `get_cash_flow`).
