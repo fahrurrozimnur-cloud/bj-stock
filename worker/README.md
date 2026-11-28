@@ -42,6 +42,10 @@ Penting:
   Settings → System → Power → *When plugged in, put my device to sleep after* → **Never**.
 - WA yang di-scan boleh nomor Optimus sendiri atau nomor lain. Worker membaca katalog
   nomor `WA_CATALOG_NUMBER` (default `6289618165758`).
+- **Saran keamanan: pakai nomor WA cadangan** (bukan nomor utama toko). Siapa pun yang
+  memegang komputer/server worker bisa membuka seluruh chat akun WA yang di-scan di sana.
+  Katalog Optimus bersifat publik, jadi nomor cadangan sudah cukup untuk membacanya.
+  Ini **wajib** bila worker dijalankan di server pihak lain (VPS/cloud).
 
 ### Pindah ke laptop toko
 
