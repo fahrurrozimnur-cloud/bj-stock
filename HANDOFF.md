@@ -18,7 +18,7 @@ Repo `fahrurrozimnur-cloud/bj-stock` branch **`optimus`** = BJ Stock (upstream `
 - Auth: signup publik dimatikan; akun baru dibuat Owner lewat Pengaturan → Akun. `site_url` = domain website.
 
 **Perubahan kode di branch `optimus`**
-- Rebrand ke Optimus Computindo (nama, alamat Yogyakarta, invoice/tanda terima, logo sementara `public/logo.svg` & `assets/logo-*.svg`).
+- Rebrand ke Optimus Computindo (nama, alamat Yogyakarta, invoice/tanda terima). Logo resmi: `assets/logo.png` (import next/image), `public/logo.png` (header katalog), `app/icon.png` & `app/apple-icon.png` (favicon).
 - Tema gelap hitam/ungu/cyan lewat variabel CSS di `app/globals.css`; palet terang otomatis saat print.
 - `202611280001_configurable_unit_id_prefix.sql`: prefix ID unit dari `app_settings.unit_id_prefix` (default `BJ`; Optimus = `OPT`). Regex scan/garansi menerima prefix 2–5 karakter.
 - `202611280002_restrict_photo_remediation_view.sql`: view diagnostik `unit_photo_set_remediation` tidak lagi bisa dibaca role `anon`.
@@ -34,7 +34,7 @@ Repo `fahrurrozimnur-cloud/bj-stock` branch **`optimus`** = BJ Stock (upstream `
 
 **Status interface**: website & katalog live; worker berjalan di laptop Owner (Windows) dan berhasil mengisi katalog. Modul penjualan/servis/keuangan tersedia tapi belum di-QA untuk Optimus.
 
-**Belum selesai**: logo resmi Optimus; pindah worker ke laptop toko; QA browser modul non-katalog; rotasi kunci legacy Supabase yang sempat terkirim di chat.
+**Belum selesai**: pindah worker ke laptop toko; QA browser modul non-katalog; rotasi kunci legacy Supabase yang sempat terkirim di chat.
 
 ---
 
