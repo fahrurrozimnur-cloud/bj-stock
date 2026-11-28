@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import logoBlack from "@/assets/logo-transparent.svg";
+import logoBlack from "@/assets/logo.png";
 import { CancelSaleButton } from "@/components/sales/cancel-sale-button";
 import { formatCurrency, formatDate, todayInJakarta } from "@/lib/format";
 import { PrintButton } from "./print-button";

@@ -52,7 +52,7 @@ export default async function KatalogPage({
       <CatalogViewTracker />
       <header className="sticky top-0 z-10 bg-[var(--brand-primary)]">
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-4 md:px-6 md:py-3">
-          <img src="/logo.svg" alt="Optimus Computindo" className="h-14 w-auto shrink-0 md:h-10" />
+          <img src="/logo.png" alt="Optimus Computindo" width={56} height={56} className="h-14 w-14 shrink-0 md:h-11 md:w-11" />
           <div>
             <h1 className="text-lg font-bold text-white">Optimus Computindo</h1>
             <p className="mt-0.5 text-[12px] text-white/75">Katalog lengkap dan update.</p>

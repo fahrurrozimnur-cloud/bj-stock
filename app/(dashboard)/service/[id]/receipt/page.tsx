@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import logoBlack from "@/assets/logo-transparent.svg";
+import logoBlack from "@/assets/logo.png";
 import { PrintButton } from "@/app/(dashboard)/sales/[id]/print-button";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";

@@ -1,18 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logout } from "@/app/(dashboard)/actions";
 import { itemsForRole, type AppRole } from "./items";
 import { NavIcon } from "./nav-icon";
+import logo from "@/assets/logo.png";
 
 export function AppSidebar({ role, email }: { role: AppRole; email: string }) {
   const pathname = usePathname();
 
   return (
     <aside className="hidden h-screen w-64 shrink-0 flex-col overflow-hidden bg-[var(--brand-primary)] text-white md:flex md:h-screen">
-      <Link className="shrink-0 border-b border-white/15 px-6 py-6 text-xl font-black tracking-tight" href="/units">
-        OPTIMUS <span className="text-[#22d3ee]">STOCK</span>
+      <Link className="flex shrink-0 items-center gap-3 border-b border-white/15 px-6 py-5 text-xl font-black tracking-tight" href="/units">
+        <Image className="size-10 shrink-0" src={logo} alt="" priority />
+        <span>OPTIMUS <span className="text-[#22d3ee]">STOCK</span></span>
       </Link>
       <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain p-4" aria-label="Navigasi utama">
         {itemsForRole(role).map((item) => {

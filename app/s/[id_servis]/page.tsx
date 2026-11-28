@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import logoBlack from "@/assets/logo-transparent.svg";
+import logoBlack from "@/assets/logo.png";
 import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { serviceReadStatuses, serviceWorkflowStatuses } from "@/lib/validation/service";
