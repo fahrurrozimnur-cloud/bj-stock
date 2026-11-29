@@ -5,6 +5,7 @@ import { CatalogFilterBar } from "./filter-bar";
 import { CatalogSortSheet } from "./sort-sheet";
 import { CatalogViewTracker } from "./event-tracker";
 import { CatalogHeader, type CatalogContactLinks } from "./catalog-header";
+import { CatalogHeroSlider } from "./hero-slider";
 import { formatCurrency } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -66,6 +67,7 @@ export default async function KatalogPage({
       <CatalogHeader links={contactLinks} />
 
       <div className="mx-auto w-full max-w-6xl">
+        <CatalogHeroSlider />
         <CatalogFilterBar activePrice={activePrice} activeSort={activeSort} />
         <CatalogSortSheet
           activeSort={activeSort}
