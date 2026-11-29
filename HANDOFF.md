@@ -46,7 +46,7 @@ Bagian dari **PROJEK KATALOG WEBSITE OTOMATIS** (playbook: `docs/PROJEK-KATALOG-
 **Belum selesai / perlu Owner**
 1. `SUPABASE_SERVICE_ROLE_KEY` project Vercel `vision-notebook` (Owner sedang mengisi; centang Production + Preview + Development).
 2. Opsional: Vercel → `vision-notebook` → Settings → Environments → Production → Branch Tracking = `vision-notebook` (otomatis deploy production tiap push).
-3. ✅ Slider Vision: 5 foto dari Owner di `public/brand/vision/slider/slide-0[1-5].webp` (+ `-blur`), caption di `VISION.slides` (`lib/brand.ts`). Foto tambahan: konversi sama (maks 960×1280 webp q78 + blur 36×48) lalu tambah entri.
+3. ✅ Slider Vision: 10 foto dari Owner di `public/brand/vision/slider/slide-01..10.webp` (+ `-blur`), caption di `VISION.slides` (`lib/brand.ts`). Foto tambahan: konversi sama (maks 960×1280 webp q78 + blur 36×48) lalu tambah entri.
 4. ✅ Digabung (29 Nov 2026, atas persetujuan Owner): `optimus` di-fast-forward ke `vision-notebook` (2c55f78). **Mulai sekarang satu branch `optimus` untuk dua website**; `vision-notebook` tidak dipakai lagi. Ignore build step project Vision diubah ke `optimus` saja. Owner diminta set Branch Tracking project `vision-notebook` = `optimus`; setelah itu satu push ke `optimus` otomatis deploy production kedua website.
 
 **Catatan karena database bersama**: invoice/tanda terima/servis yang dibuka dari dashboard Vision memakai kop Vision, dari dashboard Optimus memakai kop Optimus — datanya satu. Teks persetujuan uji unit yang disimpan DB tetap "BJ Laptop" (constraint lama `sale_unit_tests_acknowledgement_text_check`, sudah begitu sejak fork Optimus).
