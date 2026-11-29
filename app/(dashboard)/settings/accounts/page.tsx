@@ -21,6 +21,20 @@ export default async function AccountsPage() {
   const { data: authData } = await supabase.auth.getUser();
   if (authData.user?.app_metadata.role !== "owner") redirect("/scan");
 
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    // Each store website is its own Vercel project; the secret key is filled in by the Owner.
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
+        <h1 className="text-2xl font-black text-[var(--text-primary)]">Manajemen Akun</h1>
+        <p className="mt-2 rounded-xl bg-amber-950/40 p-4 text-sm text-amber-300" role="alert">
+          Secret key Supabase (<code>SUPABASE_SERVICE_ROLE_KEY</code>) belum diisi di project Vercel website ini. Akun
+          dipakai bersama oleh semua toko di database yang sama, jadi akun tetap bisa dikelola dari dashboard toko lain
+          sampai key diisi.
+        </p>
+      </main>
+    );
+  }
+
   const supabaseAdmin = await createAdminClient();
   const { data, error } = await supabaseAdmin.auth.admin.listUsers({ perPage: 100 });
 
