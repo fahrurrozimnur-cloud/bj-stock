@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BRAND } from "@/lib/brand";
 import { z } from "zod";
 import { generateCsv } from "@/lib/csv";
 import {
@@ -159,7 +160,7 @@ export async function GET(request: Request) {
         );
       }
       case "catalog-summary": {
-        const result = await supabase.rpc("get_catalog_analytics", { p_days: query.days });
+        const result = await supabase.rpc("get_catalog_analytics", { p_days: query.days, p_store: BRAND.id });
         const parsed = catalogAnalyticsSchema.safeParse(result.data);
         const analytics = parsed.success ? parsed.data[0] : undefined;
         if (result.error || !analytics) return serverError();
@@ -177,7 +178,7 @@ export async function GET(request: Request) {
         );
       }
       case "catalog-top-units": {
-        const result = await supabase.rpc("get_catalog_analytics", { p_days: query.days });
+        const result = await supabase.rpc("get_catalog_analytics", { p_days: query.days, p_store: BRAND.id });
         const parsed = catalogAnalyticsSchema.safeParse(result.data);
         const analytics = parsed.success ? parsed.data[0] : undefined;
         if (result.error || !analytics) return serverError();
@@ -193,7 +194,7 @@ export async function GET(request: Request) {
         );
       }
       case "catalog-top-sources": {
-        const result = await supabase.rpc("get_catalog_analytics", { p_days: query.days });
+        const result = await supabase.rpc("get_catalog_analytics", { p_days: query.days, p_store: BRAND.id });
         const parsed = catalogAnalyticsSchema.safeParse(result.data);
         const analytics = parsed.success ? parsed.data[0] : undefined;
         if (result.error || !analytics) return serverError();

@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { BRAND } from "@/lib/brand";
 import { z } from "zod";
 import { todayInJakarta } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
@@ -37,8 +38,8 @@ export default async function ReportsPage({
     supabase.rpc("get_margin_report", { p_start_date: start, p_end_date: end }),
     supabase.rpc("get_stock_turnover", { p_start_date: start, p_end_date: end }),
     supabase.rpc("get_lead_conversion", { p_start_date: start, p_end_date: end }),
-    supabase.rpc("get_catalog_analytics", { p_days: 7 }),
-    supabase.rpc("get_catalog_analytics", { p_days: 30 }),
+    supabase.rpc("get_catalog_analytics", { p_days: 7, p_store: BRAND.id }),
+    supabase.rpc("get_catalog_analytics", { p_days: 30, p_store: BRAND.id }),
   ]);
   const margin = marginSchema.safeParse(marginResult.data);
   const turnover = turnoverSchema.safeParse(turnoverResult.data);
@@ -62,14 +63,14 @@ export default async function ReportsPage({
         <form className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4" method="get">
           <DateFilter label="Dari" name="start" value={start} />
           <DateFilter label="Sampai" name="end" value={end} />
-          <button className="col-span-2 rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)]" type="submit">Terapkan periode</button>
+          <button className="col-span-2 rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_var(--brand-glow)] hover:bg-[var(--brand-strong)]" type="submit">Terapkan periode</button>
         </form>
       </header>
 
       <section className="mt-8">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-secondary-text)]">Katalog publik</p>
-          <h2 className="mt-1 text-2xl font-black">Performa katalog</h2>
+          <h2 className="mt-1 text-2xl font-black">Performa katalog {BRAND.name}</h2>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">Kunjungan staf yang sedang login tidak dihitung.</p>
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">

@@ -157,6 +157,11 @@ insert into app_settings (key, value) values
   ('store_tiktok_url', '');       -- URL HTTPS profil TikTok; kosong = tombol TikTok header katalog disembunyikan
 -- store_instagram_url/store_tiktok_url tidak di-seed migration: baris dibuat oleh upsert
 -- PATCH /api/settings/app-settings saat Owner menyimpan (form menampilkan semua kunci kontrak).
+-- Multi-toko (Optimus Computindo + Vision Notebook berbagi database ini, lihat lib/brand.ts):
+-- kunci kontak/link (store_whatsapp_number, store_google_maps_url, store_instagram_url,
+-- store_tiktok_url) disimpan per toko dengan prefix toko: Optimus tanpa prefix (baris lama),
+-- Vision = vision_store_whatsapp_number, dst. Kunci bisnis (garansi, alert stok) tetap satu
+-- nilai bersama karena dibaca fungsi database. Pemetaan: toStorageKey() di lib/app-settings.ts.
 -- Catatan: F-WRT-01 WAJIB baca sales.durasi_garansi_hari untuk hitung tanggal_berakhir,
 -- BUKAN literal angka di badan trigger. app_settings dipakai untuk prefill form saat
 -- transaksi dibuat, bukan dibaca ulang oleh trigger garansi itu sendiri (supaya garansi
@@ -171,6 +176,8 @@ create table catalog_events (
   is_internal boolean not null,
   occurred_at timestamptz not null default now(),
   event_date date not null default (now() at time zone 'Asia/Jakarta')::date,
+  traffic_source text,                    -- label sumber trafik (F-CAT-03), bukan URL mentah
+  store text not null default 'optimus' check (store in ('optimus','vision')),  -- website asal (migration 202611290001)
   check (
     (event_type = 'catalog_view' and id_unit is null)
     or (event_type in ('detail_view','whatsapp_click','share_click') and id_unit is not null)
@@ -181,6 +188,9 @@ create table catalog_events (
 -- bukti link terkirim karena browser tidak menyediakan callback yang dapat diverifikasi server.
 -- RLS aktif tanpa policy direct table. Write hanya lewat record_catalog_event(),
 -- yang menentukan is_internal dari JWT server-side. Laporan agregat hanya Admin/Owner.
+-- record_catalog_event(..., p_store default 'optimus') & get_catalog_analytics(p_days, p_store
+-- default 'optimus'): tiap website mencatat & membaca analytics tokonya sendiri. Pemanggil lama
+-- tanpa p_store tetap = Optimus (semua event sebelum migration 202611290001 adalah Optimus).
 
 -- WARRANTY (Garansi)
 create table warranty (

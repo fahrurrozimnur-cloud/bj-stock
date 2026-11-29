@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { BRAND } from "@/lib/brand";
 
 const trafficSourceSchema = z
   .string()
@@ -59,6 +60,8 @@ export async function POST(request: Request) {
       p_session_id: input.data.sessionId,
       p_id_unit: input.data.eventType === "catalog_view" ? null : input.data.idUnit,
       p_traffic_source: input.data.trafficSource ?? null,
+      // Shared database: tag the event with the website it came from.
+      p_store: BRAND.id,
     });
 
     if (error) {

@@ -175,5 +175,72 @@ await db.exec(`select set_config('request.jwt.claims', '{"app_metadata":{"role":
   assert.equal(ig.whatsapp_clicks, 1);
 }
 
+// --- Per-store analytics (202611290001): Optimus & Vision share one database ---
+const storeMigrationUrl = new URL("../migrations/202611290001_catalog_events_store.sql", import.meta.url);
+assert.ok(existsSync(fileURLToPath(storeMigrationUrl)), "store analytics migration must exist");
+await db.exec(`select set_config('request.jwt.claims', '{"app_metadata":{"role":"owner"}}', false);`);
+const optimusBefore = (await db.query("select * from public.get_catalog_analytics(30)")).rows[0];
+await db.exec(await readFile(storeMigrationUrl, "utf8"));
+
+// Existing rows become Optimus; legacy callers (p_days only) see exactly the same numbers.
+{
+  const legacy = (await db.query("select * from public.get_catalog_analytics(30)")).rows[0];
+  assert.deepEqual(legacy, optimusBefore);
+  const stores = await db.query("select distinct store from public.catalog_events");
+  assert.deepEqual(stores.rows, [{ store: "optimus" }]);
+}
+
+await db.exec(`select set_config('request.jwt.claims', '{}', false);`);
+const visionVisitor = "66666666-6666-4666-8666-666666666666";
+// 4 named-equivalent args (old Optimus deployment) still record, as Optimus.
+await db.query(
+  "select public.record_catalog_event('catalog_view', $1, null, $2)",
+  ["77777777-7777-4777-8777-777777777777", "google"],
+);
+// Legacy 3-arg overload still works too.
+await db.query("select public.record_catalog_event('catalog_view', $1, null)", ["88888888-8888-4888-8888-888888888888"]);
+// Vision website tags its events.
+await db.query("select public.record_catalog_event('catalog_view', $1, null, $2, 'vision')", [visionVisitor, "instagram"]);
+await db.query("select public.record_catalog_event('detail_view', $1, $2, $3, 'vision')", [visionVisitor, "BJ-HP-2607-001", "instagram"]);
+await db.query("select public.record_catalog_event('whatsapp_click', $1, $2, $3, 'vision')", [visionVisitor, "BJ-HP-2607-001", "instagram"]);
+await assert.rejects(
+  () => db.query("select public.record_catalog_event('catalog_view', $1, null, null, 'lainnya')", [visionVisitor]),
+  /Toko katalog tidak valid/,
+);
+await assert.rejects(
+  () => db.query("insert into public.catalog_events (event_type, session_id, is_internal, store) values ('catalog_view', $1, false, 'x')", [visionVisitor]),
+  /catalog_events_store_check/,
+);
+
+await db.exec(`select set_config('request.jwt.claims', '{"app_metadata":{"role":"owner"}}', false);`);
+{
+  const vision = (await db.query("select * from public.get_catalog_analytics(30, 'vision')")).rows[0];
+  assert.equal(vision.unique_visitors, 1);
+  assert.equal(vision.detail_views, 1);
+  assert.equal(vision.whatsapp_clicks, 1);
+  assert.equal(vision.conversion_rate, "100.0");
+  assert.deepEqual(vision.top_sources.map((s) => s.source), ["instagram"]);
+
+  const optimus = (await db.query("select * from public.get_catalog_analytics(30, 'optimus')")).rows[0];
+  // Optimus gains only the two new Optimus visitors; Vision traffic is not mixed in.
+  assert.equal(optimus.unique_visitors, optimusBefore.unique_visitors + 2);
+  assert.equal(optimus.detail_views, optimusBefore.detail_views);
+  assert.equal(optimus.whatsapp_clicks, optimusBefore.whatsapp_clicks);
+  assert.ok(!optimus.top_sources.some((s) => s.source === "instagram"));
+
+  const defaulted = (await db.query("select * from public.get_catalog_analytics(30)")).rows[0];
+  assert.deepEqual(defaulted, optimus);
+
+  await assert.rejects(
+    () => db.query("select * from public.get_catalog_analytics(30, 'lainnya')"),
+    /Toko analytics tidak valid/,
+  );
+}
+await db.exec(`select set_config('request.jwt.claims', '{"app_metadata":{"role":"teknisi"}}', false);`);
+await assert.rejects(
+  () => db.query("select * from public.get_catalog_analytics(7, 'vision')"),
+  /Hanya admin dan owner/,
+);
+
 await db.close();
 console.log("catalog analytics migration tests passed");
