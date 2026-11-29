@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import logoBlack from "@/assets/logo.png";
+import { BRAND } from "@/lib/brand";
 import { PrintButton } from "@/app/(dashboard)/sales/[id]/print-button";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
@@ -55,8 +55,8 @@ export default async function ServiceReceiptPage({ params }: { params: Promise<{
       <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10 print:border-0 print:p-0">
         <header className="flex items-start justify-between gap-6 border-b-4 border-[var(--brand-primary)] pb-7">
           <div className="flex items-center gap-4">
-            <Image className="h-20 w-auto object-contain" src={logoBlack} alt="Optimus Computindo" priority />
-            <div><p className="text-2xl font-black">Optimus Computindo</p><p className="text-sm text-[var(--text-secondary)]">Yogyakarta</p></div>
+            <Image className="h-20 w-auto object-contain" src={BRAND.logo} alt={BRAND.name} priority />
+            <div><p className="text-2xl font-black">{BRAND.name}</p><p className="text-sm text-[var(--text-secondary)]">{BRAND.city}</p></div>
           </div>
           <div className="text-right">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-secondary)]">Nota servis</p>

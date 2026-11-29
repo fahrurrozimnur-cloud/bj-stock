@@ -149,7 +149,7 @@ export default async function UnitsPage({ searchParams }: { readonly searchParam
           <p className="mt-2 text-[var(--text-secondary)]">Pantau posisi setiap laptop dari masuk sampai selesai.</p>
         </div>
         {['admin', 'owner'].includes(authData.user?.app_metadata.role ?? '') && (
-          <Link className="flex min-h-11 items-center rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)] active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" href="/units/new">Tambah unit</Link>
+          <Link className="flex min-h-11 items-center rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_var(--brand-glow)] hover:bg-[var(--brand-strong)] active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2" href="/units/new">Tambah unit</Link>
         )}
       </div>
 

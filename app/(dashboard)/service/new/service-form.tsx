@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { BRAND } from "@/lib/brand";
 import { useRouter } from "next/navigation";
 import { normalizeWhatsapp } from "@/lib/validation/whatsapp";
 
@@ -74,7 +75,7 @@ export function ServiceForm({
         <section className="rounded-2xl bg-[var(--brand-primary)] p-6 text-white">
           <p className="font-mono text-sm font-bold text-[var(--brand-accent)]">{unit.id}</p>
           <h2 className="mt-2 text-2xl font-black">{unit.label}</h2>
-          <p className="mt-2 text-sm text-white/75">Data perangkat berasal dari QR unit Optimus Computindo.</p>
+          <p className="mt-2 text-sm text-white/75">Data perangkat berasal dari QR unit {BRAND.name}.</p>
         </section>
       ) : (
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">

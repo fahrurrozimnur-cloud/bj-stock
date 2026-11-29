@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BRAND } from "@/lib/brand";
 
 export type CatalogContactLinks = {
   readonly whatsappNumber: string;
@@ -33,7 +34,7 @@ function buildLinks({ whatsappNumber, instagramUrl, tiktokUrl, mapsUrl }: Catalo
     links.push({
       key: "whatsapp",
       label: "WhatsApp",
-      ariaLabel: "Chat WhatsApp Optimus Computindo",
+      ariaLabel: `Chat WhatsApp ${BRAND.name}`,
       href: `https://wa.me/${waDigits}`,
       icon: (
         <svg {...iconProps}>
@@ -47,7 +48,7 @@ function buildLinks({ whatsappNumber, instagramUrl, tiktokUrl, mapsUrl }: Catalo
     links.push({
       key: "instagram",
       label: "Instagram",
-      ariaLabel: "Instagram Optimus Computindo",
+      ariaLabel: `Instagram ${BRAND.name}`,
       href: instagramUrl,
       icon: (
         <svg {...iconProps}>
@@ -62,7 +63,7 @@ function buildLinks({ whatsappNumber, instagramUrl, tiktokUrl, mapsUrl }: Catalo
     links.push({
       key: "tiktok",
       label: "TikTok",
-      ariaLabel: "TikTok Optimus Computindo",
+      ariaLabel: `TikTok ${BRAND.name}`,
       href: tiktokUrl,
       icon: (
         <svg {...iconProps}>
@@ -75,7 +76,7 @@ function buildLinks({ whatsappNumber, instagramUrl, tiktokUrl, mapsUrl }: Catalo
     links.push({
       key: "maps",
       label: "Maps",
-      ariaLabel: "Lokasi Optimus Computindo di Google Maps",
+      ariaLabel: `Lokasi ${BRAND.name} di Google Maps`,
       href: mapsUrl,
       icon: (
         <svg {...iconProps}>
@@ -92,18 +93,18 @@ export function CatalogHeader({ links: contacts }: { readonly links: CatalogCont
   const links = buildLinks(contacts);
 
   return (
-    <header className="z-10 bg-[#9f1a21] bg-[url('/katalog-header.webp')] bg-cover bg-left-top md:sticky md:bg-top md:top-0">
+    <header className={`z-10 md:sticky md:top-0 ${BRAND.catalogHeaderClassName}`}>
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-4 md:flex-row md:items-center md:gap-6 md:px-6 md:py-3">
         <div className="flex min-w-0 items-center gap-4">
-          <img src="/logo.png" alt="Optimus Computindo" width={56} height={56} className="h-14 w-14 shrink-0 md:h-11 md:w-11" />
+          <img src={BRAND.publicLogo} alt={BRAND.name} width={56} height={56} className="h-14 w-14 shrink-0 md:h-11 md:w-11" />
           <div className="min-w-0 [text-shadow:0_1px_2px_rgb(0_0_0/0.35)]">
-            <h1 className="text-lg font-bold text-white">Optimus Computindo</h1>
-            <p className="mt-0.5 text-[12px] text-white/85">Katalog lengkap dan update.</p>
+            <h1 className="text-lg font-bold text-white">{BRAND.name}</h1>
+            <p className="mt-0.5 text-[12px] text-white/85">{BRAND.catalogTagline}</p>
           </div>
         </div>
 
         {links.length > 0 && (
-          <nav aria-label="Kontak dan media sosial Optimus Computindo" className="flex gap-2 md:ml-auto">
+          <nav aria-label={`Kontak dan media sosial ${BRAND.name}`} className="flex gap-2 md:ml-auto">
             {links.map((link) => (
               <a
                 key={link.key}

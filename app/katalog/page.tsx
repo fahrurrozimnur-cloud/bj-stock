@@ -7,6 +7,7 @@ import { CatalogViewTracker } from "./event-tracker";
 import { CatalogHeader, type CatalogContactLinks } from "./catalog-header";
 import { CatalogHeroSlider } from "./hero-slider";
 import { formatCurrency } from "@/lib/format";
+import { storeSettingKey } from "@/lib/brand";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 60;
@@ -32,10 +33,11 @@ export default async function KatalogPage({
   const supabase = await createClient();
   const [unitsRes, waRes, instagramRes, tiktokRes, mapsRes] = await Promise.all([
     supabase.rpc("get_catalog_units"),
-    supabase.rpc("get_store_whatsapp_number"),
-    supabase.rpc("get_store_setting", { p_key: "store_instagram_url" }),
-    supabase.rpc("get_store_setting", { p_key: "store_tiktok_url" }),
-    supabase.rpc("get_store_setting", { p_key: "store_google_maps_url" }),
+    // Contacts are per store (shared database): Optimus reads store_*, Vision reads vision_store_*.
+    supabase.rpc("get_store_setting", { p_key: storeSettingKey("store_whatsapp_number") }),
+    supabase.rpc("get_store_setting", { p_key: storeSettingKey("store_instagram_url") }),
+    supabase.rpc("get_store_setting", { p_key: storeSettingKey("store_tiktok_url") }),
+    supabase.rpc("get_store_setting", { p_key: storeSettingKey("store_google_maps_url") }),
   ]);
   const units = (unitsRes.data ?? []) as CatalogUnit[];
   const contactLinks: CatalogContactLinks = {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { todayInJakarta } from "@/lib/format";
@@ -43,7 +44,7 @@ export default async function NewServicePage({
 
   if (!["admin", "teknisi", "owner"].includes(role ?? "")) return <Message text="Role tidak diizinkan menerima servis." />;
   if (customerResult.error || !customers.success) return <Message text="Daftar customer gagal dimuat." />;
-  if (unitId && (unitResult.error || !unit.success)) return <Message text="Unit Optimus Computindo tidak ditemukan." scan />;
+  if (unitId && (unitResult.error || !unit.success)) return <Message text={`Unit ${BRAND.name} tidak ditemukan.`} scan />;
   if (unitId && (saleResult.error || !sale.success)) return <Message text="Data customer unit gagal dimuat." />;
 
   return (
@@ -53,7 +54,7 @@ export default async function NewServicePage({
       <h1 className="mt-2 text-4xl font-black tracking-tight">Terima order servis</h1>
       <p className="mt-2 text-[var(--text-secondary)]">Order mendapat ID dan QR publik segera setelah disimpan.</p>
       <div className="my-7 grid gap-3 sm:grid-cols-2">
-        <Link className={`rounded-xl border p-4 font-bold ${unitId ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 text-[var(--brand-text)]" : "border-[var(--border)] bg-[var(--surface)]"}`} href="/scan?purpose=service">Scan unit Optimus Computindo</Link>
+        <Link className={`rounded-xl border p-4 font-bold ${unitId ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 text-[var(--brand-text)]" : "border-[var(--border)] bg-[var(--surface)]"}`} href="/scan?purpose=service">Scan unit {BRAND.name}</Link>
         <Link className={`rounded-xl border p-4 font-bold ${!unitId ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 text-[var(--brand-text)]" : "border-[var(--border)] bg-[var(--surface)]"}`} href="/service/new">Servis customer luar</Link>
       </div>
       <ServiceForm

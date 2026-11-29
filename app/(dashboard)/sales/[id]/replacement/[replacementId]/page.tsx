@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import logoBlack from "@/assets/logo.png";
+import { BRAND } from "@/lib/brand";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { PrintButton } from "../../print-button";
@@ -87,8 +87,8 @@ export default async function ReplacementProofPage({
       <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-10 print:border-0 print:p-0">
         <header className="flex items-start justify-between gap-5 border-b-4 border-[var(--text-primary)] pb-6">
           <div>
-            <Image className="h-14 w-auto object-contain" src={logoBlack} alt="Optimus Computindo" priority />
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">Optimus Computindo · Yogyakarta</p>
+            <Image className="h-14 w-auto object-contain" src={BRAND.logo} alt={BRAND.name} priority />
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">{BRAND.name} · {BRAND.city}</p>
           </div>
           <div className="min-w-0 text-right">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--brand-secondary)]">Bukti penggantian</p>

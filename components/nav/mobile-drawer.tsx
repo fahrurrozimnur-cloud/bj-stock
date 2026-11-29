@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 import { usePathname } from "next/navigation";
 import { logout } from "@/app/(dashboard)/actions";
 import { itemsForRole, type AppRole } from "./items";
@@ -25,7 +26,7 @@ export function MobileDrawer({
       <button className="absolute inset-0 bg-black/45" type="button" aria-label="Tutup menu" onClick={onClose} />
       <aside className="absolute inset-y-0 right-0 flex w-[min(86vw,320px)] flex-col bg-[var(--surface)] shadow-2xl">
         <div className="flex items-center justify-between border-b border-[var(--border)] p-5">
-          <div><p className="font-black text-[var(--brand-text)]">Menu Optimus Stock</p><p className="mt-1 max-w-52 truncate text-xs text-[var(--text-secondary)]">{email}</p></div>
+          <div><p className="font-black text-[var(--brand-text)]">Menu {BRAND.systemName}</p><p className="mt-1 max-w-52 truncate text-xs text-[var(--text-secondary)]">{email}</p></div>
           <button className="flex size-11 items-center justify-center rounded-xl bg-[var(--background)] text-2xl" type="button" aria-label="Tutup menu" onClick={onClose}>x</button>
         </div>
         <nav className="flex-1 space-y-1 overflow-y-auto p-4" aria-label="Menu mobile lengkap">

@@ -109,7 +109,7 @@ export function PartForm({ part }: { part?: BankPart }) {
             Hapus
           </button>
         )}
-        <button className="rounded-lg bg-[var(--brand-primary)] px-4 py-2 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)] disabled:opacity-60" type="submit" disabled={pending}>
+        <button className="rounded-lg bg-[var(--brand-primary)] px-4 py-2 font-bold text-white shadow-[0_0_18px_var(--brand-glow)] hover:bg-[var(--brand-strong)] disabled:opacity-60" type="submit" disabled={pending}>
           {pending ? "Menyimpan..." : editing ? "Simpan / restock" : "Tambah part"}
         </button>
       </div>

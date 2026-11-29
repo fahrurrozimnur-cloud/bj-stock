@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { formatCurrency, formatDate, todayInJakarta } from "@/lib/format";
@@ -101,7 +102,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <Detail label="Customer" value={`${customer.data.nama}${customer.data.kontak_wa ? ` · ${customer.data.kontak_wa}` : ""}`} href={`/customers/${order.data.id_customer}`} />
             <Detail label="Tanggal masuk" value={formatDate(order.data.tanggal_masuk)} />
             <Detail label="Estimasi selesai" value={order.data.estimasi_selesai ? formatDate(order.data.estimasi_selesai) : null} />
-            <Detail label="Unit Optimus Computindo" value={order.data.id_unit} href={order.data.id_unit ? `/units/${order.data.id_unit}` : undefined} />
+            <Detail label={`Unit ${BRAND.name}`} value={order.data.id_unit} href={order.data.id_unit ? `/units/${order.data.id_unit}` : undefined} />
             <Detail label="Keluhan" value={order.data.keluhan} />
             <Detail label="Diagnosa" value={order.data.diagnosa} />
             <Detail label="Tindakan" value={order.data.tindakan} />

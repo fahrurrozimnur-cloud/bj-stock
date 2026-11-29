@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import logoBlack from "@/assets/logo.png";
+import { BRAND } from "@/lib/brand";
 import { CancelSaleButton } from "@/components/sales/cancel-sale-button";
 import { formatCurrency, formatDate, todayInJakarta } from "@/lib/format";
 import { PrintButton } from "./print-button";
@@ -77,8 +77,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10 print:border print:border-[var(--border-strong)] print:p-0">
         <header className="flex items-start justify-between gap-6 border-b-4 border-[var(--border-strong)] pb-7 print:gap-3 print:pb-2">
           <div>
-            <Image className="h-16 w-auto object-contain print:h-11" src={logoBlack} alt="Optimus Computindo" priority />
-            <p className="mt-2 text-sm text-[var(--text-secondary)] print:mt-1 print:text-[8pt]">Optimus Computindo · Yogyakarta</p>
+            <Image className="h-16 w-auto object-contain print:h-11" src={BRAND.logo} alt={BRAND.name} priority />
+            <p className="mt-2 text-sm text-[var(--text-secondary)] print:mt-1 print:text-[8pt]">{BRAND.name} · {BRAND.city}</p>
           </div>
           <div className="text-right">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-secondary)] print:text-[7pt]">Invoice asli</p>

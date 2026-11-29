@@ -1,5 +1,6 @@
 
 import { Scanner, type ScanPurpose } from "./scanner";
+import { BRAND } from "@/lib/brand";
 
 export default async function ScanPage({
   searchParams,
@@ -14,7 +15,7 @@ export default async function ScanPage({
     unit: "Hasil scan langsung membuka riwayat unit.",
     sale: "Hasil scan membuka form penjualan bila unit berstatus Ready atau Listed.",
     warranty: "Hasil scan membuka status garansi dan riwayat klaim.",
-    service: "Hasil scan membuka form penerimaan servis untuk unit Optimus Computindo.",
+    service: `Hasil scan membuka form penerimaan servis untuk unit ${BRAND.name}.`,
   };
 
   return (

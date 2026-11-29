@@ -64,7 +64,7 @@ export function ClaimForm({ unitId, defaultDate }: { unitId: string; defaultDate
       </label>
       {error && <p className="rounded-xl bg-red-950/40 p-4 text-sm text-red-400 sm:col-span-2" role="alert">{error}</p>}
       <div className="sm:col-span-2 sm:text-right">
-        <button className="rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)] disabled:opacity-60" type="submit" disabled={pending}>
+        <button className="rounded-xl bg-[var(--brand-primary)] px-5 py-3 font-bold text-white shadow-[0_0_18px_var(--brand-glow)] hover:bg-[var(--brand-strong)] disabled:opacity-60" type="submit" disabled={pending}>
           {pending ? "Menyimpan..." : "Catat klaim"}
         </button>
       </div>

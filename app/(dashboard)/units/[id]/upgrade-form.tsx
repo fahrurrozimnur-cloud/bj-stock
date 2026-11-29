@@ -118,7 +118,7 @@ export function UpgradeForm({
       </label>
       {error && <p className="rounded-lg bg-red-950/40 p-3 text-sm text-red-400 sm:col-span-2" role="alert">{error}</p>}
       <div className="flex justify-end sm:col-span-2">
-        <button className="rounded-lg bg-[var(--brand-primary)] px-4 py-2 font-bold text-white shadow-[0_0_18px_rgba(163,22,29,0.35)] hover:bg-[var(--brand-strong)] disabled:opacity-60" type="submit" disabled={pending}>
+        <button className="rounded-lg bg-[var(--brand-primary)] px-4 py-2 font-bold text-white shadow-[0_0_18px_var(--brand-glow)] hover:bg-[var(--brand-strong)] disabled:opacity-60" type="submit" disabled={pending}>
           {pending ? "Menyimpan..." : type === "downgrade" ? "Simpan downgrade" : "Tambah upgrade"}
         </button>
       </div>

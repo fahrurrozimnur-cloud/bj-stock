@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { formatCurrency, formatDate } from "@/lib/format";
+import { BRAND, storeSettingKey } from "@/lib/brand";
 import { CatalogDetailTracker, CatalogWhatsAppLink } from "../event-tracker";
 import { KatalogDetailClient } from "./client";
 import { CatalogFloatingActions } from "./floating-actions";
@@ -26,9 +27,9 @@ async function getData(id_unit: string) {
   const supabase = await createClient();
   const [unitRes, waRes, warrantyRes, mapsRes] = await Promise.all([
     supabase.rpc("get_catalog_unit", { p_id_unit: id_unit }),
-    supabase.rpc("get_store_whatsapp_number"),
+    supabase.rpc("get_store_setting", { p_key: storeSettingKey("store_whatsapp_number") }),
     supabase.rpc("get_store_setting", { p_key: "default_warranty_unit_days" }),
-    supabase.rpc("get_store_setting", { p_key: "store_google_maps_url" }),
+    supabase.rpc("get_store_setting", { p_key: storeSettingKey("store_google_maps_url") }),
   ]);
   return {
     unit: (unitRes.data as CatalogUnit[] | null)?.[0] ?? null,
@@ -48,10 +49,10 @@ export async function generateMetadata({
   const { unit } = await getData(id_unit);
 
   if (!unit || unit.status !== "Listed") {
-    return { title: "Unit Tidak Tersedia — Optimus Computindo" };
+    return { title: `Unit Tidak Tersedia — ${BRAND.name}` };
   }
 
-  const title = `${unit.brand} ${unit.model ?? ""} — Optimus Computindo`;
+  const title = `${unit.brand} ${unit.model ?? ""} — ${BRAND.name}`;
   const description = unit.spek_saat_ini
     ? `${unit.brand} ${unit.model} — ${unit.spek_saat_ini}. Rp${Number(unit.harga_listing).toLocaleString("id-ID")}`
     : `${unit.brand} ${unit.model} — Rp${Number(unit.harga_listing).toLocaleString("id-ID")}`;
@@ -65,7 +66,7 @@ export async function generateMetadata({
       description,
       type: "website",
       locale: "id_ID",
-      siteName: "Optimus Computindo",
+      siteName: BRAND.name,
       ...(imageUrl && {
         images: [{ url: imageUrl, width: 1200, height: 900, alt: `${unit.brand} ${unit.model}` }],
       }),
@@ -106,8 +107,8 @@ export default async function KatalogDetailPage({
   const isReseller = unit.jenis_unit === "Reseller";
   const brandModel = unit.model ? `${unit.brand} ${unit.model}` : unit.brand;
   const whatsappMessage = isReseller
-    ? `Halo Optimus Computindo, saya tertarik dengan ${brandModel} - Rp${Number(unit.harga_listing).toLocaleString("id-ID")}. Mohon cek stok dan harga terbarunya.`
-    : `Halo Optimus Computindo, saya tertarik dengan unit ${unit.id_unit} - ${brandModel}.`;
+    ? `Halo ${BRAND.name}, saya tertarik dengan ${brandModel} - Rp${Number(unit.harga_listing).toLocaleString("id-ID")}. Mohon cek stok dan harga terbarunya.`
+    : `Halo ${BRAND.name}, saya tertarik dengan unit ${unit.id_unit} - ${brandModel}.`;
   const whatsappHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
@@ -130,7 +131,7 @@ export default async function KatalogDetailPage({
           <p className="mt-2 font-mono text-[26px] font-bold text-[var(--brand-text)]">{formatCurrency(unit.harga_listing)}</p>
 
           {isReseller ? (
-            // Optimus: unit "Reseller" adalah mirror katalog WhatsApp Optimus sendiri, bukan stok mitra.
+            // Unit "Reseller" adalah mirror katalog WhatsApp toko sendiri, bukan stok mitra.
             <div className="mt-4 flex flex-wrap gap-2">
               <span className="flex items-center gap-1.5 rounded-full bg-[var(--surface-2)] px-3 py-1 text-[11.5px] font-semibold text-[var(--brand-text)]">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3 w-3"><path d="M20 6L9 17l-5-5" /></svg>
@@ -176,7 +177,7 @@ export default async function KatalogDetailPage({
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><path d="M14 14h3v3h-3zM19 14h2M14 19h2M19 19h2" /></svg>
             </div>
             <span className="font-mono text-[11px] text-[var(--text-secondary)]">
-              {isReseller ? "Katalog Optimus Computindo" : `${unit.id_unit} · masuk stock ${formatDate(unit.tanggal_masuk)}`}
+              {isReseller ? `Katalog ${BRAND.name}` : `${unit.id_unit} · masuk stock ${formatDate(unit.tanggal_masuk)}`}
             </span>
           </div>
         </div>
@@ -185,7 +186,7 @@ export default async function KatalogDetailPage({
           idUnit={unit.id_unit}
           mapsUrl={mapsUrl}
           shareText={`${brandModel} — ${formatCurrency(unit.harga_listing)}`}
-          shareTitle={`${brandModel} — Optimus Computindo`}
+          shareTitle={`${brandModel} — ${BRAND.name}`}
         />
 
         <div className="sticky bottom-0 bg-gradient-to-t from-[var(--background)] via-[var(--background)]/95 to-transparent px-5 pb-5 pt-4 md:static md:bg-none md:pt-3">

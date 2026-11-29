@@ -1,33 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BRAND, type HeroSlide } from "@/lib/brand";
 
-type Slide = {
-  readonly file: string;
-  readonly caption: string;
-  /** object-position for the cropped (mobile) view; ignored when fit is "contain". */
-  readonly focus?: string;
-  /** "contain" keeps the whole image visible (e.g. a poster with text). */
-  readonly fit?: "cover" | "contain";
-};
-
-const SLIDES: readonly Slide[] = [
-  { file: "slide-01", caption: "Stok laptop second lengkap & siap pakai", focus: "50% 45%" },
-  { file: "slide-02", caption: "Kunjungi toko kami di Rembug Building", focus: "50% 40%" },
-  { file: "slide-03", caption: "Jl. Veteran No. 148, Yogyakarta", focus: "50% 52%" },
-  { file: "slide-04", caption: "Cek & coba langsung unitnya di toko", focus: "50% 45%" },
-  { file: "slide-05", caption: "Pilihan harga mulai 1 jutaan", focus: "50% 40%" },
-  { file: "slide-06", caption: "Pelanggan puas bawa pulang ThinkPad", focus: "50% 45%" },
-  { file: "slide-07", caption: "Transaksi cepat, pelanggan senang", focus: "50% 35%" },
-  { file: "slide-08", caption: "Belum diupload, langsung laku", fit: "contain" },
-  { file: "slide-09", caption: "Servis beres, pelanggan tersenyum", focus: "50% 45%" },
-  { file: "slide-10", caption: "Laptop baru, semangat baru", focus: "50% 45%" },
-];
+const SLIDES: readonly HeroSlide[] = BRAND.slides;
 
 const INTERVAL_MS = 5000;
 const RESUME_AFTER_MS = 8000;
 
 export function CatalogHeroSlider() {
+  if (SLIDES.length === 0) return null;
+  return <HeroSlider />;
+}
+
+function HeroSlider() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const pausedUntil = useRef(0);
@@ -69,7 +55,7 @@ export function CatalogHeroSlider() {
   }, [goTo]);
 
   return (
-    <section aria-roledescription="carousel" aria-label="Galeri Optimus Computindo" className="px-5 pt-4 md:px-6 md:pt-5">
+    <section aria-roledescription="carousel" aria-label={`Galeri ${BRAND.name}`} className="px-5 pt-4 md:px-6 md:pt-5">
       <div className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]">
         <div
           ref={trackRef}
@@ -79,7 +65,7 @@ export function CatalogHeroSlider() {
           onWheel={pause}
         >
           {SLIDES.map((slide, index) => {
-            const src = `/slider/${slide.file}.webp`;
+            const src = `${slide.file}.webp`;
             const contain = slide.fit === "contain";
             return (
               <figure
@@ -90,7 +76,7 @@ export function CatalogHeroSlider() {
               >
                 {/* Blurred fill behind "contain" images (all slides on desktop). */}
                 <img
-                  src={`/slider/${slide.file}-blur.webp`}
+                  src={`${slide.file}-blur.webp`}
                   alt=""
                   aria-hidden="true"
                   className={`absolute inset-0 h-full w-full scale-110 object-cover blur-xl ${contain ? "" : "hidden md:block"}`}

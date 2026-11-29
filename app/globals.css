@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
-/* Optimus Computindo — tema gelap hitam/merah tua, selaras banner header katalog.
-   Semua warna komponen merujuk variabel ini; versi cetak (invoice/tanda terima)
+/* Tema per toko. Default (:root) = Optimus Computindo — gelap hitam/merah tua, selaras banner
+   header katalog. Vision Notebook (html[data-brand="vision"], lihat lib/brand.ts) = gelap
+   navy/biru. Semua warna komponen merujuk variabel ini; versi cetak (invoice/tanda terima)
    memakai palet terang di blok @media print di bawah. */
 :root {
   color-scheme: dark;
+  --brand-glow: rgba(163, 22, 29, 0.35);
   --brand-primary: #a3161d;
   --brand-strong: #7f1015;
   --brand-text: #fca5a5;
@@ -30,8 +32,27 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Vision Notebook — palet sementara navy/biru sampai logo resmi tersedia. */
+:root[data-brand="vision"] {
+  --brand-glow: rgba(29, 78, 216, 0.4);
+  --brand-primary: #1d4ed8;
+  --brand-strong: #1e3a8a;
+  --brand-text: #93c5fd;
+  --brand-accent: #22d3ee;
+  --ink: #03060c;
+  --background: #060b14;
+  --surface: #0b1322;
+  --surface-2: #111b2e;
+  --surface-3: #18243b;
+  --text-primary: #eef3fb;
+  --text-secondary: #a9b6cc;
+  --text-muted: #7d8aa3;
+  --border: #1f2d47;
+  --border-strong: #33456a;
+}
+
 ::selection {
-  background: #a3161d;
+  background: var(--brand-primary);
   color: #ffffff;
 }
 
@@ -87,6 +108,23 @@ textarea {
     --border: #fecaca;
     --border-strong: #f87171;
     --danger: #b91c1c;
+  }
+
+  :root[data-brand="vision"] {
+    --brand-primary: #1d4ed8;
+    --brand-strong: #1e3a8a;
+    --brand-text: #1e3a8a;
+    --brand-accent: #0e7490;
+    --ink: #0a1020;
+    --background: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #eff6ff;
+    --surface-3: #dbeafe;
+    --text-primary: #0a1020;
+    --text-secondary: #3b4a63;
+    --text-muted: #5b6b85;
+    --border: #bfdbfe;
+    --border-strong: #60a5fa;
   }
 
   html,

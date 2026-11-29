@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BRAND } from "@/lib/brand";
 import {
   SALE_TEST_ACKNOWLEDGEMENT,
   SALE_TEST_BLOCKERS,
@@ -69,7 +70,7 @@ export function SaleTestSection({ onBlockedChange }: { readonly onBlockedChange:
       <div className="mt-8 grid gap-5 border-t border-[var(--border)] pt-6">
         <label className="text-sm font-bold text-[var(--text-secondary)]">
           Lokasi pengujian <span className="text-red-400">*</span>
-          <input className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20" name="testLocation" defaultValue="Toko Optimus Computindo, Yogyakarta" maxLength={120} required />
+          <input className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 outline-none focus:border-[var(--brand-primary)] focus:ring-2 focus:ring-[var(--brand-primary)]/20" name="testLocation" defaultValue={BRAND.saleTestLocation} maxLength={120} required />
         </label>
         <label className="flex items-start gap-3 rounded-xl bg-[var(--brand-primary)]/10 p-4 text-sm text-[var(--text-primary)]">
           <input className="mt-1 size-5 shrink-0 accent-[var(--brand-primary)]" name="buyerAcknowledged" type="checkbox" required />

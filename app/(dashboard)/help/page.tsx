@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 
 const ADMIN_GUIDES: { title: string; steps: string[] }[] = [
   {
@@ -95,7 +96,7 @@ export default function HelpPage() {
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
       <header>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-secondary-text)]">Panduan</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Cara pakai Optimus Stock</h1>
+        <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Cara pakai {BRAND.systemName}</h1>
         <p className="mt-2 text-[var(--text-secondary)]">Panduan singkat operasional untuk admin dan teknisi.</p>
       </header>
 
