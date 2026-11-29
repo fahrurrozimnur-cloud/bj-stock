@@ -7,6 +7,49 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 ---
 
+## Vision Notebook: Website Katalog Kedua di Database Bersama — 29 November 2026
+
+Bagian dari **PROJEK KATALOG WEBSITE OTOMATIS** (playbook: `docs/PROJEK-KATALOG-WEBSITE-OTOMATIS.md`). Permintaan Owner: website Vision Notebook "sama persis" dengan Optimus, **database disamakan** (konten & stok sama), bagian yang wajib terpisah dibuatkan.
+
+**Infrastruktur**
+- Website: https://vision-notebook.vercel.app (Vercel team `optimus-9c25`, project `vision-notebook`, region `syd1`, Node 22.x, Vercel Authentication hanya Preview).
+- Branch **`vision-notebook`** (= `optimus` + refactor multi-toko). Env: `NEXT_PUBLIC_SUPABASE_URL`/`NEXT_PUBLIC_SUPABASE_ANON_KEY` sama dengan Optimus + `NEXT_PUBLIC_STORE_BRAND=vision`.
+- Ignore build step: `if [ "$VERCEL_GIT_COMMIT_REF" = "vision-notebook" ]; then exit 1; else exit 0; fi` → hanya branch `vision-notebook` yang dibangun (Production Branch default project = `master`/BJ; tanpa guard ini push ke `master` akan menimpa situs Vision).
+- Supabase: **project Optimus `hpxvwtzittvrudflwjel` dipakai bersama**. `https://vision-notebook.vercel.app/**` ditambahkan ke Auth Redirect URLs (site URL tetap Optimus). Worker tidak perlu instance kedua: satu sync WA mengisi stok yang tampil di dua website.
+
+**Digabung vs dipisah**
+| Bersama (satu sumber) | Terpisah per toko |
+|---|---|
+| Unit/stok, foto, sync worker WA, prefix ID `OPT` | Nama, logo, favicon, tema, header katalog, slider (`lib/brand.ts`) |
+| Akun & role, Sales/Servis/Finance/CRM | Kontak katalog: `store_*` (Optimus) vs `vision_store_*` (Vision) di `app_settings` |
+| Pengaturan bisnis (garansi, alert stok) | Analytics katalog: kolom `catalog_events.store` |
+
+**Dibangun**
+- `lib/brand.ts`: konfigurasi toko dipilih saat build oleh `NEXT_PUBLIC_STORE_BRAND` (default `optimus`). Semua teks "Optimus" di katalog, login, nav, invoice, tanda terima, servis, help → `BRAND.*`. Tema Vision lewat `html[data-brand="vision"]` di `app/globals.css` (+ palet print). Glow tombol → `--brand-glow`. Favicon → `public/brand/<toko>/` via `metadata.icons`.
+- Pengaturan per toko: `lib/app-settings.ts` (`scope`, `storeScopedKeys`, `toStorageKey`); PATCH/halaman Pengaturan Aplikasi memetakan kunci kontak ke prefix toko aktif; form dibagi "Pengaturan bersama" dan "Kontak & link katalog <toko>".
+- Migration `202611290001_catalog_events_store.sql` (**sudah diterapkan ke Supabase**): `catalog_events.store` (`optimus|vision`, default `optimus`), `record_catalog_event(..., p_store default 'optimus')`, `get_catalog_analytics(p_days, p_store default 'optimus')`. Kompatibel mundur untuk deployment Optimus yang belum memakai kode ini.
+- Halaman Manajemen Akun menampilkan pesan jelas bila `SUPABASE_SERVICE_ROLE_KEY` belum diisi (sebelumnya crash).
+
+**Verifikasi**
+- `tsc --noEmit` lulus; `next build` lulus untuk Optimus (default) dan Vision.
+- Pixel-diff build Optimus baru vs build branch `optimus` asli (360/390/1280, katalog/detail/login): identik kecuali kerning sub-piksel kata "Optimus" di login (<0,07%).
+- Vision lokal terhadap DB produksi: 51 unit tampil, tanpa scroll horizontal di 360/390/1280.
+- `catalog-analytics.test.mjs` (baru: angka Optimus sebelum/sesudah migration identik, trafik Vision terpisah), `app-settings-contract.test.mjs` (pemetaan prefix), dan suite `test:db` lain lulus dengan `TZ=Asia/Jakarta`.
+- Produksi: RPC lama 4 argumen → tercatat `optimus`, `p_store=vision` → `vision` (baris uji dihapus). 32 event lama otomatis `optimus`.
+- **Gagal juga di base `optimus` (bukan regresi)**: `initial-migration` (tanggal arus kas tetap Juli–Agustus), `catalog-presentation`, `sales-reservation-layout`, `unit-listing-presentation` (regex lama vs tema Optimus).
+
+**Belum selesai / perlu Owner**
+1. Logo resmi Vision → ganti `assets/brand/vision-logo.png` (≥512 px), `public/brand/vision/{logo.png 256, icon.png 512, apple-icon.png 180}`; sesuaikan palet `:root[data-brand="vision"]` dengan logo. Logo sekarang placeholder buatan agent.
+2. Kontak Vision kosong → tombol WhatsApp detail unit tampil "Nomor WA toko belum diatur", tombol header disembunyikan. Owner isi di vision-notebook.vercel.app → Pengaturan → Pengaturan Aplikasi (WA, Maps, Instagram, TikTok).
+3. `SUPABASE_SERVICE_ROLE_KEY` project Vercel `vision-notebook` belum diisi (Owner isi sendiri, jangan lewat chat). Sampai itu, kelola akun dari dashboard Optimus.
+4. Opsional: Vercel → Settings → Environments → Production → Branch Tracking = `vision-notebook` agar push otomatis jadi deploy **Production** (sekarang push ke `vision-notebook` hanya membuat Preview; deploy production pertama dipicu manual).
+5. Foto slider Vision belum ada (slider disembunyikan). Tambah file `public/brand/vision/slider/*.webp` + `*-blur.webp` dan isi `VISION.slides`.
+6. Merge `vision-notebook` → `optimus` aman (default brand = Optimus, tampilan identik) dan disarankan supaya satu perbaikan berlaku untuk dua website; setelah itu Vision bisa men-track `optimus` atau tetap di `vision-notebook` dengan merge rutin.
+
+**Catatan karena database bersama**: invoice/tanda terima/servis yang dibuka dari dashboard Vision memakai kop Vision, dari dashboard Optimus memakai kop Optimus — datanya satu. Teks persetujuan uji unit yang disimpan DB tetap "BJ Laptop" (constraint lama `sale_unit_tests_acknowledgement_text_check`, sudah begitu sejak fork Optimus).
+
+---
+
 ## Worker: Gabung Katalog 2 Nomor WA — 29 November 2026
 
 **Dibangun**

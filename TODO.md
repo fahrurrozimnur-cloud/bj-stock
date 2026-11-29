@@ -714,8 +714,21 @@ Tanpa migration ini, cancel service tetap berjalan (biaya di-0-kan, parts dikemb
 
 🤖 **Self-verify**: seluruh backend (migration, RPC, trigger, test, API) diverifikasi otomatis; QA production authenticated dilakukan dengan fixture aman (unpaid, tanpa part) dan sengaja tidak menyentuh servis production lain. `SVC-2608-001` dibiarkan utuh untuk konfirmasi Owner.
 
+## PROJEK KATALOG WEBSITE OTOMATIS — Vision Notebook (database bersama Optimus)
+
+- [x] `lib/brand.ts` + tema `data-brand`: satu kode untuk Optimus & Vision lewat `NEXT_PUBLIC_STORE_BRAND`; Optimus tetap identik (pixel-diff vs branch `optimus`).
+- [x] Kontak katalog per toko (`vision_store_*`), pengaturan bisnis tetap bersama; test kontrak diperluas.
+- [x] Migration `202611290001_catalog_events_store.sql` (analytics per toko, kompatibel mundur) — diterapkan ke Supabase `hpxvwtzittvrudflwjel`, diverifikasi via REST.
+- [x] Vercel project `vision-notebook` (branch `vision-notebook`, `syd1`, Node 22.x, protection Preview saja) + domain `vision-notebook.vercel.app`; redirect URL Supabase Auth ditambah.
+- [ ] 👤 Owner: kirim logo resmi Vision (ganti placeholder) → sesuaikan palet tema.
+- [ ] 👤 Owner: isi WA/Maps/Instagram/TikTok Vision di Pengaturan Aplikasi website Vision.
+- [ ] 👤 Owner: isi `SUPABASE_SERVICE_ROLE_KEY` di project Vercel `vision-notebook`; set Production Branch Tracking = `vision-notebook`.
+- [ ] Opsional: foto slider Vision; merge `vision-notebook` → `optimus` agar satu perbaikan berlaku dua website.
+
 ## Catatan Keputusan Teknis
 _(diisi berjalan, tambahkan entri baru di bawah dengan tanggal)_
+
+- 2026-11-29 — **Vision Notebook berbagi database Optimus (keputusan Owner), dipisah hanya di identitas, kontak, dan analytics**: stok/foto/worker/akun/transaksi/pengaturan bisnis satu sumber; brand dipilih saat build (`NEXT_PUBLIC_STORE_BRAND`) bukan runtime per-host supaya satu deployment = satu toko dan tidak ada risiko kop/kontak tertukar. Kontak per toko memakai prefix kunci `app_settings` (tanpa migration; tabel key-value), sedangkan analytics butuh kolom `catalog_events.store` (migration) karena laporan dihitung di fungsi database. Parameter baru ber-default `optimus` agar deployment Optimus lama tetap benar tanpa redeploy.
 
 - 2026-08-26 — **Guard role wajib null-safe, bukan `not in` polos**: `require_photo_manager()` (202608220001) memakai `public.current_user_role() not in ('admin','owner')`. Untuk sesi authenticated tanpa `app_metadata.role`, `current_user_role()` mengembalikan NULL sehingga predikat bernilai NULL, `if` tidak pernah true, dan guard fail-open — padahal seluruh RPC foto adalah `security definer` yang melewati RLS. Migration `202608220005` menyelaraskannya dengan pola `coalesce(public.current_user_role(), '') not in (...)` yang sudah dipakai `require_admin_or_owner()` (202607260001) dan `require_owner()` (202607120010). Pelajaran umum: setiap guard role baru wajib punya test kasus role NULL, bukan hanya role salah.
 

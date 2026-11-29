@@ -31,16 +31,18 @@ Worker tidak bergantung pada Vercel atau GitHub. Website dan worker hanya bertem
 
 ## 2. Instance yang sudah jalan
 
-| | Optimus Computindo |
-|---|---|
-| Website | https://optimus-computindo.vercel.app (katalog: `/katalog`, dashboard: `/login`) |
-| Branch | `optimus` |
-| Vercel | team `optimus-9c25`, project `optimus-computindo`, region function `syd1` |
-| Supabase | project `hpxvwtzittvrudflwjel` (ap-southeast-2) |
-| Katalog WA | `6289618165758` |
-| Prefix ID unit | `OPT` |
-| Tema | gelap hitam/ungu/cyan (`app/globals.css`) |
-| Worker | laptop Windows Owner (`worker/`, autostart via Task Scheduler) |
+| | Optimus Computindo | Vision Notebook |
+|---|---|---|
+| Website | https://optimus-computindo.vercel.app | https://vision-notebook.vercel.app |
+| Branch | `optimus` | `vision-notebook` |
+| Vercel | team `optimus-9c25`, project `optimus-computindo`, `syd1` | team `optimus-9c25`, project `vision-notebook`, `syd1` |
+| `NEXT_PUBLIC_STORE_BRAND` | (kosong = `optimus`) | `vision` |
+| Supabase | `hpxvwtzittvrudflwjel` (ap-southeast-2) | **sama** (database bersama) |
+| Katalog WA | `6289618165758`, `6285601055758` | sama (stok bersama) |
+| Kontak katalog | `app_settings.store_*` | `app_settings.vision_store_*` |
+| Prefix ID unit | `OPT` | sama |
+| Tema | gelap hitam/merah tua | gelap navy/biru (sementara, ikuti logo) |
+| Worker | laptop Windows Owner | tidak perlu (worker Optimus mengisi keduanya) |
 
 ## 3. Membuat katalog untuk toko baru — checklist
 
@@ -51,6 +53,19 @@ Perkiraan waktu 1–2 jam, sebagian besar menunggu build dan sync foto pertama.
 - [ ] Logo PNG persegi (latar transparen, ≥ 512 px)
 - [ ] Warna aksen (atau pakai tema yang ada)
 - [ ] Prefix ID unit 2–5 huruf (mis. `TKB`)
+
+### Toko yang berbagi database dengan toko lain (contoh: Vision Notebook)
+Pakai ini bila stok & konten sama dengan toko yang sudah ada. Tidak perlu project Supabase,
+migration ulang, atau worker baru.
+1. Tambah entri toko di `lib/brand.ts` (nama, logo `assets/brand/` + `public/brand/<toko>/`,
+   header katalog, slider, `settingsPrefix` mis. `tokobaru_`) dan palet
+   `:root[data-brand="<toko>"]` + versi `@media print` di `app/globals.css`.
+2. Tambahkan id toko ke check `catalog_events.store` dan validasi `p_store` lewat migration baru
+   (lihat `202611290001_catalog_events_store.sql`).
+3. Vercel: project baru dari repo yang sama, env Supabase **sama** dengan toko induk +
+   `NEXT_PUBLIC_STORE_BRAND=<toko>`, ignore build step hanya untuk branch toko, Production Branch = branch toko.
+4. Supabase Auth → Redirect URLs: tambah `https://<domain>/**` (site URL tetap toko induk).
+5. Owner mengisi kontak toko di Pengaturan → Pengaturan Aplikasi website toko tersebut.
 
 ### B. Kode (GitHub)
 1. Buat branch baru dari `optimus` dengan nama **huruf kecil** (mis. `tokobaru`). Vercel
