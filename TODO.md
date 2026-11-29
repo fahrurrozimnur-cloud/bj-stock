@@ -723,7 +723,9 @@ Tanpa migration ini, cancel service tetap berjalan (biaya di-0-kan, parts dikemb
 - [x] Logo resmi Vision terpasang + palet teal/merah dari logo (Optimus tetap identik, pixel-diff).
 - [x] Kontak Vision (WA 6285601055758, Maps, Instagram, TikTok) diisi di `app_settings` `vision_store_*`.
 - [ ] 👤 Owner: isi `SUPABASE_SERVICE_ROLE_KEY` di project Vercel `vision-notebook`; opsional set Production Branch Tracking = `vision-notebook` (tidak tersedia di API agent; sementara deploy production manual).
-- [ ] Opsional: foto slider Vision; merge `vision-notebook` → `optimus` agar satu perbaikan berlaku dua website.
+- [x] Branch digabung: `optimus` dipakai Optimus & Vision (brand dari `NEXT_PUBLIC_STORE_BRAND`).
+- [ ] 👤 Owner: Branch Tracking project `vision-notebook` = `optimus`.
+- [ ] Opsional: foto slider Vision.
 
 ## Catatan Keputusan Teknis
 _(diisi berjalan, tambahkan entri baru di bawah dengan tanggal)_

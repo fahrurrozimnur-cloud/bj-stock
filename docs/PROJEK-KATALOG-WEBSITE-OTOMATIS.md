@@ -34,7 +34,7 @@ Worker tidak bergantung pada Vercel atau GitHub. Website dan worker hanya bertem
 | | Optimus Computindo | Vision Notebook |
 |---|---|---|
 | Website | https://optimus-computindo.vercel.app | https://vision-notebook.vercel.app |
-| Branch | `optimus` | `vision-notebook` |
+| Branch | `optimus` | `optimus` (sama; brand dari env) |
 | Vercel | team `optimus-9c25`, project `optimus-computindo`, `syd1` | team `optimus-9c25`, project `vision-notebook`, `syd1` |
 | `NEXT_PUBLIC_STORE_BRAND` | (kosong = `optimus`) | `vision` |
 | Supabase | `hpxvwtzittvrudflwjel` (ap-southeast-2) | **sama** (database bersama) |
