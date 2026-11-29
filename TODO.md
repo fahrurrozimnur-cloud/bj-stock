@@ -725,7 +725,7 @@ Tanpa migration ini, cancel service tetap berjalan (biaya di-0-kan, parts dikemb
 - [ ] 👤 Owner: isi `SUPABASE_SERVICE_ROLE_KEY` di project Vercel `vision-notebook`; opsional set Production Branch Tracking = `vision-notebook` (tidak tersedia di API agent; sementara deploy production manual).
 - [x] Branch digabung: `optimus` dipakai Optimus & Vision (brand dari `NEXT_PUBLIC_STORE_BRAND`).
 - [ ] 👤 Owner: Branch Tracking project `vision-notebook` = `optimus`.
-- [ ] Opsional: foto slider Vision.
+- [x] Slider Vision 5 foto.
 
 ## Catatan Keputusan Teknis
 _(diisi berjalan, tambahkan entri baru di bawah dengan tanggal)_

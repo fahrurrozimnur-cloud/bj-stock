@@ -93,8 +93,13 @@ const VISION: Brand = {
   appleIcon: "/brand/vision/apple-icon.png",
   // Gradasi teal logo + garis merah logo di bawah header.
   catalogHeaderClassName: "border-b-4 border-[#f81818] bg-[#005f74] bg-[linear-gradient(120deg,#00414f_0%,#007d99_55%,#00a0bf_100%)]",
-  // Belum ada foto toko Vision; slider disembunyikan sampai foto dikirim.
-  slides: [],
+  slides: [
+    { file: "/brand/vision/slider/slide-01", caption: "Jual, beli & servis laptop", fit: "contain" },
+    { file: "/brand/vision/slider/slide-02", caption: "Kunjungi toko kami di Jogja", focus: "50% 55%" },
+    { file: "/brand/vision/slider/slide-03", caption: "Pelanggan puas bawa pulang laptop HP", focus: "50% 45%" },
+    { file: "/brand/vision/slider/slide-04", caption: "Pilih laptop bareng teman, pulang senang", focus: "50% 50%" },
+    { file: "/brand/vision/slider/slide-05", caption: "Cek & coba langsung unitnya di toko", focus: "50% 40%" },
+  ],
   settingsPrefix: "vision_",
   saleTestLocation: "Toko Vision Notebook, Yogyakarta",
 };
