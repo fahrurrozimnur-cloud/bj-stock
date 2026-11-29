@@ -102,24 +102,65 @@ EXPRESSION = r"""(async () => {
 })()"""
 
 
+def merge_catalogs(catalogs: list[tuple[str, dict]]) -> dict:
+    """Gabungkan katalog beberapa nomor menjadi satu snapshot.
+
+    Lengkap hanya bila SEMUA katalog lengkap: snapshot tidak lengkap tidak pernah
+    di-mirror, sehingga gangguan pada satu nomor tidak menyembunyikan produk nomor lain.
+    ID produk WA unik global; bila produk yang sama muncul dua kali, yang pertama dipakai.
+    """
+    products: list[dict] = []
+    seen: set[str] = set()
+    sources = []
+    complete = True
+    for number, value in catalogs:
+        if not isinstance(value, dict):
+            raise RuntimeError(f"catalog bridge returned no structured value for {number}")
+        rows = value.get("products")
+        if not isinstance(rows, list):
+            raise RuntimeError(f"catalog products are not a list for {number}")
+        number_complete = value.get("pagination_complete") is True
+        complete = complete and number_complete
+        added = 0
+        for product in rows:
+            source_id = str(product.get("source_product_id") or "")
+            if source_id in seen:
+                continue
+            seen.add(source_id)
+            products.append({**product, "catalog_number": number})
+            added += 1
+        sources.append({"catalog_number": number, "pagination_complete": number_complete,
+                        "stop_reason": value.get("stop_reason"), "pages": value.get("pages"),
+                        "product_count": len(rows), "merged_count": added})
+    return {
+        "source": "whatsapp_web_internal_catalog_bridge",
+        "target": "optimus-admin",
+        "pagination_complete": complete,
+        "catalogs": sources,
+        "products": products,
+    }
+
+
 def fetch_catalog(cfg: Config) -> dict:
-    """Baca katalog, simpan snapshot ke DATA_DIR, kembalikan ringkasan (tanpa URL)."""
+    """Baca katalog semua nomor, simpan snapshot gabungan ke DATA_DIR, kembalikan ringkasan (tanpa URL)."""
     from websockets.sync.client import connect
 
     pages = whatsapp_targets(cfg)
     if not pages:
         raise RuntimeError(f"tidak ada tab WhatsApp di CDP port {cfg.cdp_port}")
     target = next((p for p in pages if "/catalog/" in (p.get("url") or "")), pages[0])
-    expression = EXPRESSION.replace("__TARGET__", cfg.catalog_wid)
+    catalogs: list[tuple[str, dict]] = []
     with connect(target["webSocketDebuggerUrl"], max_size=None, open_timeout=10, close_timeout=5) as ws:
-        result = cdp_call(ws, 1, "Runtime.evaluate",
-                          {"expression": expression, "awaitPromise": True, "returnByValue": True})
-    value = result.get("result", {}).get("value")
-    if not isinstance(value, dict):
-        raise RuntimeError("catalog bridge returned no structured value")
-    products = value.get("products")
-    if not isinstance(products, list):
-        raise RuntimeError("catalog products are not a list")
+        for index, number in enumerate(cfg.catalog_numbers, start=1):
+            expression = EXPRESSION.replace("__TARGET__", f"{number}@c.us")
+            try:
+                result = cdp_call(ws, index, "Runtime.evaluate",
+                                  {"expression": expression, "awaitPromise": True, "returnByValue": True})
+            except Exception as error:
+                raise RuntimeError(f"katalog {number} gagal dibaca: {str(error)[:200]}") from error
+            catalogs.append((number, result.get("result", {}).get("value")))
+    value = merge_catalogs(catalogs)
+    products = value["products"]
 
     # URL media WhatsApp bertanda tangan bisa berganti walau produk & foto sama;
     # keluarkan dari hash bisnis. image_hashes tetap menangkap perubahan foto.
@@ -143,6 +184,8 @@ def fetch_catalog(cfg: Config) -> dict:
     available = [p for p in products if p["availability"] == "in stock" and not p["is_hidden"]]
     return {
         "pagination_complete": snapshot["pagination_complete"],
+        "catalogs": [{k: c[k] for k in ("catalog_number", "pagination_complete", "product_count")}
+                     for c in value["catalogs"]],
         "product_count": len(products),
         "publicly_available_count": len(available),
         "snapshot_sha256": snapshot["snapshot_sha256"],

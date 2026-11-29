@@ -41,7 +41,7 @@ def cmd_check(cfg) -> int:
     ok = True
     print(f"File konfigurasi : {ENV_FILE} {'(ada)' if ENV_FILE.exists() else '(BELUM ADA)'}")
     print(f"Folder data      : {cfg.data_dir}")
-    print(f"Katalog WA       : {cfg.catalog_number}")
+    print(f"Katalog WA       : {', '.join(cfg.catalog_numbers)}")
     try:
         cfg.require_supabase()
         from .mirror import Supabase

@@ -1,10 +1,11 @@
 # Optimus Catalog Worker
 
-Worker ini menyalin **katalog WhatsApp Business Optimus** ke website
+Worker ini menyalin **katalog WhatsApp Business Optimus** (dua nomor: `6289618165758` dan
+`6285601055758`, digabung jadi satu katalog) ke website
 (https://optimus-computindo.vercel.app/katalog) setiap 15 menit:
 
 1. membuka WhatsApp Web di jendela browser khusus worker,
-2. membaca katalog WA (nama, spek, harga, harga promo, status stok, foto),
+2. membaca katalog WA semua nomor (nama, spek, harga, harga promo, status stok, foto),
 3. menyimpan produk ke Supabase dan meng-upload fotonya,
 4. produk yang stoknya habis atau disembunyikan di WA ikut hilang dari website.
 
@@ -40,8 +41,19 @@ Penting:
   worker akan membukanya lagi pada sync berikutnya.
 - Atur laptop agar **tidak sleep** saat dicolok listrik:
   Settings → System → Power → *When plugged in, put my device to sleep after* → **Never**.
-- WA yang di-scan boleh nomor Optimus sendiri atau nomor lain. Worker membaca katalog
-  nomor `WA_CATALOG_NUMBER` (default `6289618165758`).
+- WA yang di-scan boleh nomor Optimus sendiri atau nomor lain. Cukup **satu** login WA:
+  worker membaca katalog publik semua nomor di `WA_CATALOG_NUMBERS`
+  (default `6289618165758,6285601055758`). `.env` lama yang hanya berisi
+  `WA_CATALOG_NUMBER=6289618165758` otomatis ikut membaca nomor kedua.
+- Katalog digabung dalam **satu** sync. Bila salah satu nomor gagal terbaca, sync itu dibatalkan
+  seluruhnya (website tidak berubah) supaya produk nomor lain tidak ikut hilang.
+- Laptop yang sama dipasang di dua nomor akan tampil dua kali di website (ID produk WA berbeda).
+
+### Update worker yang sudah terpasang
+
+1. Jalankan `5-MATIKAN-OTOMATIS.bat`.
+2. Ganti isi folder `worker` dengan versi terbaru dari GitHub (branch `optimus`). **Jangan hapus file `.env`.**
+3. Jalankan `3-TES-SYNC.bat`, pastikan log menyebut kedua nomor, lalu `4-AKTIFKAN-OTOMATIS.bat`.
 - **Saran keamanan: pakai nomor WA cadangan** (bukan nomor utama toko). Siapa pun yang
   memegang komputer/server worker bisa membuka seluruh chat akun WA yang di-scan di sana.
   Katalog Optimus bersifat publik, jadi nomor cadangan sudah cukup untuk membacanya.

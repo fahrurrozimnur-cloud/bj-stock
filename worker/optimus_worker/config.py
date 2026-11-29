@@ -29,6 +29,33 @@ def _load_env_file(path: Path) -> dict[str, str]:
     return values
 
 
+# Nomor WhatsApp Business Optimus yang katalognya digabung ke website.
+DEFAULT_CATALOG_NUMBERS = ("6289618165758", "6285601055758")
+
+
+def _digits(value: str) -> str:
+    return "".join(ch for ch in value if ch.isdigit())
+
+
+def parse_catalog_numbers(numbers: str, legacy_number: str) -> tuple[str, ...]:
+    """Daftar nomor katalog, urutan dipertahankan, tanpa duplikat.
+
+    WA_CATALOG_NUMBERS (dipisah koma) bila diisi = daftar lengkap. Bila kosong:
+    nomor default Optimus + WA_CATALOG_NUMBER lama, supaya .env lama yang hanya
+    berisi satu nomor otomatis ikut membaca nomor kedua tanpa perlu diedit.
+    """
+    if numbers.strip():
+        candidates = numbers.split(",")
+    else:
+        candidates = [*DEFAULT_CATALOG_NUMBERS, legacy_number]
+    result: list[str] = []
+    for raw in candidates:
+        number = _digits(raw)
+        if number and number not in result:
+            result.append(number)
+    return tuple(result)
+
+
 def _default_data_dir() -> Path:
     if sys.platform == "win32":
         base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
@@ -40,13 +67,18 @@ def _default_data_dir() -> Path:
 class Config:
     supabase_url: str
     supabase_key: str
-    catalog_number: str
+    catalog_numbers: tuple[str, ...]
     source_code: str
     cdp_port: int
     sync_interval_minutes: int
     browser_recycle_hours: float
     browser_path: str
     data_dir: Path
+
+    @property
+    def catalog_number(self) -> str:
+        """Nomor utama: dipakai untuk membuka tab WA Web dan cek kesiapan bridge."""
+        return self.catalog_numbers[0]
 
     @property
     def catalog_url(self) -> str:
@@ -105,16 +137,16 @@ def load_config() -> Config:
             value = file_values.get(name, default)
         return value.strip()
 
-    number = "".join(ch for ch in get("WA_CATALOG_NUMBER", "6289618165758") if ch.isdigit())
-    if not number:
-        raise RuntimeError("WA_CATALOG_NUMBER harus berisi nomor WhatsApp Business, contoh 6289618165758")
+    numbers = parse_catalog_numbers(get("WA_CATALOG_NUMBERS"), get("WA_CATALOG_NUMBER"))
+    if not numbers:
+        raise RuntimeError("WA_CATALOG_NUMBERS harus berisi nomor WhatsApp Business, contoh 6289618165758")
 
     data_dir = Path(get("DATA_DIR") or _default_data_dir()).expanduser()
     return Config(
         supabase_url=get("SUPABASE_URL").rstrip("/"),
         # SUPABASE_SERVICE_ROLE_KEY diterima juga agar .env lama tetap jalan.
         supabase_key=get("SUPABASE_SECRET_KEY") or get("SUPABASE_SERVICE_ROLE_KEY"),
-        catalog_number=number,
+        catalog_numbers=numbers,
         source_code=get("SOURCE_CODE", "optimus-admin"),
         cdp_port=int(get("CDP_PORT", "9333")),
         sync_interval_minutes=max(5, int(get("SYNC_INTERVAL_MINUTES", "15"))),

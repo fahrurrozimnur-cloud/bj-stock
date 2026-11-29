@@ -7,6 +7,20 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 ---
 
+## Worker: Gabung Katalog 2 Nomor WA — 29 November 2026
+
+**Dibangun**
+- `worker/optimus_worker/config.py`: `WA_CATALOG_NUMBERS` (koma). Default `6289618165758,6285601055758`; `.env` lama dengan `WA_CATALOG_NUMBER` saja otomatis membaca kedua nomor (union). Nomor pertama tetap dipakai untuk tab WA Web & probe bridge.
+- `worker/optimus_worker/catalog.py`: satu sync membaca katalog setiap nomor lewat bridge WA Web yang sama, lalu `merge_catalogs()` jadi satu snapshot (`catalog_number` ditandai per produk, dedupe ID). Snapshot lengkap hanya bila semua nomor lengkap → nomor yang gagal tidak memicu delist produk nomor lain.
+
+**Keputusan**: tanpa perubahan DB. RPC `ingest/finalize/set_reseller_visibility` hard-code source `optimus-admin` dan delist berdasarkan ID yang hilang dari snapshot; sync per nomor terpisah akan saling men-delist, jadi digabung di worker. ID unit tetap `RS-OPT-<id produk WA>` (unik global).
+
+**Cara uji**: `cd worker && python -m unittest discover -s tests` (13 lulus). Sync nyata belum diuji: worker jalan di laptop Owner (WA Web + secret key tidak ada di sandbox).
+
+**Belum selesai**: Owner perlu update folder worker di laptop (README § Update worker) lalu tes sync. Belum diverifikasi bahwa `6285601055758` punya katalog WA Business publik. Produk yang sama di dua nomor akan tampil ganda.
+
+---
+
 ## Tema Merah Tua + Katalog Jadi Home Page — 28 November 2026
 
 **Dibangun**

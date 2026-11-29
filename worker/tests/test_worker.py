@@ -111,7 +111,42 @@ class ConfigTest(unittest.TestCase):
             self.assertEqual(cfg.supabase_url, "https://x.supabase.co")
             self.assertEqual(cfg.supabase_key, "sb_secret_x")
             self.assertEqual(cfg.catalog_wid, "6289618165758@c.us")
+            self.assertEqual(cfg.catalog_numbers, ("6289618165758", "6285601055758"),
+                             ".env lama satu nomor tetap membaca kedua katalog Optimus")
             self.assertEqual(cfg.sync_interval_minutes, 5, "interval minimal 5 menit")
+
+
+class CatalogNumbersTest(unittest.TestCase):
+    def test_explicit_list_overrides_defaults(self):
+        numbers = config_module.parse_catalog_numbers("+62 811-1, 62822 2,628111", "6289618165758")
+        self.assertEqual(numbers, ("628111", "628222"))
+
+    def test_defaults_merge_legacy_number(self):
+        self.assertEqual(config_module.parse_catalog_numbers("", "628777"),
+                         ("6289618165758", "6285601055758", "628777"))
+
+
+class MergeCatalogsTest(unittest.TestCase):
+    def _page(self, ids, complete=True):
+        return {"pagination_complete": complete, "stop_reason": "end_of_catalog", "pages": [],
+                "products": [{"source_product_id": i, "name": f"Acer X{i}"} for i in ids]}
+
+    def test_merges_and_tags_number(self):
+        from optimus_worker.catalog import merge_catalogs
+
+        merged = merge_catalogs([("628a", self._page(["1", "2"])), ("628b", self._page(["3", "2"]))])
+        self.assertTrue(merged["pagination_complete"])
+        self.assertEqual([p["source_product_id"] for p in merged["products"]], ["1", "2", "3"])
+        self.assertEqual([p["catalog_number"] for p in merged["products"]], ["628a", "628a", "628b"])
+        self.assertEqual([c["merged_count"] for c in merged["catalogs"]], [2, 1])
+
+    def test_one_incomplete_catalog_makes_snapshot_incomplete(self):
+        from optimus_worker.catalog import merge_catalogs
+
+        merged = merge_catalogs([("628a", self._page(["1"])), ("628b", self._page(["3"], complete=False))])
+        self.assertFalse(merged["pagination_complete"])
+        with self.assertRaises(ValueError):
+            normalize_snapshot({**merged, "product_count": len(merged["products"])})
 
 
 class ReportTest(unittest.TestCase):
