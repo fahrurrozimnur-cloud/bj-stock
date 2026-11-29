@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { allowedKeys, numericKeys, settingLabels, urlKeys } from "@/lib/app-settings";
+import { allowedKeys, numericKeys, settingLabels, toStorageKey, urlKeys } from "@/lib/app-settings";
+import { BRAND } from "@/lib/brand";
 
 export async function GET() {
   try {
@@ -71,11 +72,17 @@ export async function PATCH(request: Request) {
       }
     }
 
+    // Store-scoped keys (contacts/links) are saved under the active store's prefix so stores
+    // sharing this database keep their own values; shared business keys stay unprefixed.
+    const stored: Record<string, string> = Object.fromEntries(
+      Object.entries(updates).map(([key, value]) => [toStorageKey(key, BRAND.settingsPrefix), String(value).trim()]),
+    );
+
     // Get old values for audit
     const { data: oldSettings } = await supabase
       .from("app_settings")
       .select("key, value")
-      .in("key", Object.keys(updates));
+      .in("key", Object.keys(stored));
 
     const before: Record<string, string> = {};
     (oldSettings ?? []).forEach((s) => {
@@ -83,10 +90,10 @@ export async function PATCH(request: Request) {
     });
 
     // Upsert each setting
-    for (const [key, value] of Object.entries(updates)) {
+    for (const [key, value] of Object.entries(stored)) {
       const { error } = await supabase
         .from("app_settings")
-        .upsert({ key, value: String(value).trim(), updated_at: new Date().toISOString() });
+        .upsert({ key, value, updated_at: new Date().toISOString() });
 
       if (error) {
         return NextResponse.json({ error: `Gagal menyimpan "${key}": ${error.message}` }, { status: 500 });
@@ -97,7 +104,7 @@ export async function PATCH(request: Request) {
     await supabase.rpc("log_admin_action", {
       p_aksi: "update_app_setting",
       p_target: null,
-      p_detail: { before, after: updates, performed_by: authData.user.id },
+      p_detail: { before, after: stored, store: BRAND.id, performed_by: authData.user.id },
     });
 
     return NextResponse.json({ ok: true });

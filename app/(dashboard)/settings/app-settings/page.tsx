@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AppSettingsForm } from "./app-settings-form";
-import { allowedKeys } from "@/lib/app-settings";
+import { allowedKeys, toStorageKey } from "@/lib/app-settings";
+import { BRAND } from "@/lib/brand";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +25,9 @@ export default async function AppSettingsPage() {
 
   // Only keys the PATCH route accepts are editable; internal keys (unit_id_prefix,
   // unit_photo_public_base) stay out of the form, and new keys show even before a row exists.
+  // Store-scoped keys read the active store's prefixed row (e.g. vision_store_whatsapp_number).
   const stored = new Map((data ?? []).map((s) => [s.key, s.value]));
-  const settings: AppSetting[] = allowedKeys.map((key) => ({ key, value: stored.get(key) ?? "" }));
+  const settings: AppSetting[] = allowedKeys.map((key) => ({ key, value: stored.get(toStorageKey(key, BRAND.settingsPrefix)) ?? "" }));
   const isOwner = role === "owner";
 
   if (error) {

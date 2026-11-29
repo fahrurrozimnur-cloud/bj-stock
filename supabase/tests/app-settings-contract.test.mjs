@@ -108,6 +108,27 @@ console.log("\n--- lib/app-settings.ts shared contract ---");
       Object.values(mod.settingLabels).every((l) => typeof l === "string" && l.length > 0),
       "every label must be a non-empty string",
     );
+
+    // Multi-store (Optimus + Vision share one database): contacts are per store, business
+    // settings (warranty, aging alert) are shared because database functions read them.
+    const EXPECTED_STORE_SCOPED = ["store_whatsapp_number", "store_google_maps_url", "store_instagram_url", "store_tiktok_url"];
+    check(
+      "storeScopedKeys are exactly the contact/link keys",
+      Array.isArray(mod.storeScopedKeys) && arraysMatch(mod.storeScopedKeys, EXPECTED_STORE_SCOPED),
+      `storeScopedKeys must contain exactly: ${EXPECTED_STORE_SCOPED.join(", ")}`,
+    );
+    check(
+      "Optimus (empty prefix) keeps legacy row keys",
+      EXPECTED_KEYS.every((key) => mod.toStorageKey(key, "") === key),
+      "toStorageKey(key, \"\") must return the key unchanged",
+    );
+    check(
+      "Vision prefixes only store-scoped keys",
+      mod.toStorageKey("store_whatsapp_number", "vision_") === "vision_store_whatsapp_number"
+        && mod.toStorageKey("store_tiktok_url", "vision_") === "vision_store_tiktok_url"
+        && EXPECTED_NUMERIC.every((key) => mod.toStorageKey(key, "vision_") === key),
+      "store keys must be prefixed, shared numeric keys must not",
+    );
   }
 }
 
