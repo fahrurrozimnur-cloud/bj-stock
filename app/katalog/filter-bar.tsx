@@ -15,7 +15,7 @@ export function CatalogFilterBar({ activePrice, activeSort }: { activePrice: str
   const pathname = usePathname();
   return (
     <div className="space-y-2 px-5 pt-4 md:flex md:items-center md:justify-between md:space-y-0 md:px-6 md:pt-5">
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-nowrap gap-1 md:flex-wrap md:gap-1.5">
         {prices.map((price) => {
           const params = new URLSearchParams();
           if (price.value) params.set("price", price.value);
@@ -25,7 +25,7 @@ export function CatalogFilterBar({ activePrice, activeSort }: { activePrice: str
           <Link
             key={price.value}
             href={`${pathname}${query ? `?${query}` : ""}`}
-            className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition ${
+            className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-[11.5px] font-medium transition md:px-3 md:text-[12.5px] ${
               activePrice === price.value
                 ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
                 : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]"
