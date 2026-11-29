@@ -79,7 +79,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <section className="rounded-2xl bg-[var(--brand-primary)] p-6 text-white sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-sm font-bold text-[var(--brand-accent)]">{order.data.id_servis}</p>
+                <p className="font-mono text-sm font-bold text-[var(--on-brand-accent)]">{order.data.id_servis}</p>
                 <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{order.data.brand_model}</h1>
                 <p className="mt-3 text-white/75">{order.data.jenis_servis} · {customer.data.nama}</p>
               </div>
@@ -91,7 +91,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             {isCancelled ? <p className="mt-7 rounded-xl bg-red-950/30 p-4 font-bold">Service ini dibatalkan dan tidak memiliki tahap workflow aktif.</p> : <div className="mt-7 grid grid-cols-5 gap-2 border-t border-white/25 pt-6">
               {serviceWorkflowStatuses.map((status, index) => (
                 <div className="text-center" key={status}>
-                  <div className={`mx-auto size-3 rounded-full ${index <= currentIndex ? "bg-[var(--brand-accent)]" : "bg-white/30"}`} />
+                  <div className={`mx-auto size-3 rounded-full ${index <= currentIndex ? "bg-[var(--on-brand-accent)]" : "bg-white/30"}`} />
                   <p className="mt-2 hidden text-xs font-bold sm:block">{status}</p>
                 </div>
               ))}

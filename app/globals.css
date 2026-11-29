@@ -2,11 +2,13 @@
 
 /* Tema per toko. Default (:root) = Optimus Computindo — gelap hitam/merah tua, selaras banner
    header katalog. Vision Notebook (html[data-brand="vision"], lihat lib/brand.ts) = gelap
-   navy/biru. Semua warna komponen merujuk variabel ini; versi cetak (invoice/tanda terima)
+   teal/merah sesuai logo. Semua warna komponen merujuk variabel ini; versi cetak (invoice/tanda terima)
    memakai palet terang di blok @media print di bawah. */
 :root {
   color-scheme: dark;
   --brand-glow: rgba(163, 22, 29, 0.35);
+  /* Teks aksen di atas latar --brand-primary (wordmark nav, header servis). */
+  --on-brand-accent: var(--brand-accent);
   --brand-primary: #a3161d;
   --brand-strong: #7f1015;
   --brand-text: #fca5a5;
@@ -32,23 +34,26 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Vision Notebook — palet sementara navy/biru sampai logo resmi tersedia. */
+/* Vision Notebook — dari logo resmi: teal #007D99 + merah #F81818 di atas netral gelap
+   kehijauan. Merah logo tidak terbaca di atas teal, jadi teks aksen yang berada di atas
+   --brand-primary (sidebar, header) memakai --on-brand-accent (merah pucat). */
 :root[data-brand="vision"] {
-  --brand-glow: rgba(29, 78, 216, 0.4);
-  --brand-primary: #1d4ed8;
-  --brand-strong: #1e3a8a;
-  --brand-text: #93c5fd;
-  --brand-accent: #22d3ee;
-  --ink: #03060c;
-  --background: #060b14;
-  --surface: #0b1322;
-  --surface-2: #111b2e;
-  --surface-3: #18243b;
-  --text-primary: #eef3fb;
-  --text-secondary: #a9b6cc;
-  --text-muted: #7d8aa3;
-  --border: #1f2d47;
-  --border-strong: #33456a;
+  --brand-glow: rgba(0, 125, 153, 0.4);
+  --brand-primary: #007d99;
+  --brand-strong: #00627a;
+  --brand-text: #6fd3e8;
+  --brand-accent: #ff6b6b;
+  --on-brand-accent: #ffd6d6;
+  --ink: #020809;
+  --background: #050c0f;
+  --surface: #0a1519;
+  --surface-2: #0f1e23;
+  --surface-3: #16292f;
+  --text-primary: #eef8fa;
+  --text-secondary: #a6bec4;
+  --text-muted: #7a959c;
+  --border: #1b3138;
+  --border-strong: #2d4e57;
 }
 
 ::selection {
@@ -111,20 +116,21 @@ textarea {
   }
 
   :root[data-brand="vision"] {
-    --brand-primary: #1d4ed8;
-    --brand-strong: #1e3a8a;
-    --brand-text: #1e3a8a;
-    --brand-accent: #0e7490;
-    --ink: #0a1020;
+    --brand-primary: #007d99;
+    --brand-strong: #00627a;
+    --brand-text: #005f74;
+    --brand-accent: #c81414;
+    --on-brand-accent: #c81414;
+    --ink: #04181d;
     --background: #ffffff;
     --surface: #ffffff;
-    --surface-2: #eff6ff;
-    --surface-3: #dbeafe;
-    --text-primary: #0a1020;
-    --text-secondary: #3b4a63;
-    --text-muted: #5b6b85;
-    --border: #bfdbfe;
-    --border-strong: #60a5fa;
+    --surface-2: #ecf8fa;
+    --surface-3: #d3eef3;
+    --text-primary: #04181d;
+    --text-secondary: #39555c;
+    --text-muted: #5a767d;
+    --border: #b6e0e8;
+    --border-strong: #4fb3c6;
   }
 
   html,

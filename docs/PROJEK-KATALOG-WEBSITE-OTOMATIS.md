@@ -38,10 +38,10 @@ Worker tidak bergantung pada Vercel atau GitHub. Website dan worker hanya bertem
 | Vercel | team `optimus-9c25`, project `optimus-computindo`, `syd1` | team `optimus-9c25`, project `vision-notebook`, `syd1` |
 | `NEXT_PUBLIC_STORE_BRAND` | (kosong = `optimus`) | `vision` |
 | Supabase | `hpxvwtzittvrudflwjel` (ap-southeast-2) | **sama** (database bersama) |
-| Katalog WA | `6289618165758`, `6285601055758` | sama (stok bersama) |
+| Katalog WA | `6289618165758`, `6285601055758` | sama (stok bersama); tombol WA ke `6285601055758` |
 | Kontak katalog | `app_settings.store_*` | `app_settings.vision_store_*` |
 | Prefix ID unit | `OPT` | sama |
-| Tema | gelap hitam/merah tua | gelap navy/biru (sementara, ikuti logo) |
+| Tema | gelap hitam/merah tua | gelap teal `#007D99` + merah logo |
 | Worker | laptop Windows Owner | tidak perlu (worker Optimus mengisi keduanya) |
 
 ## 3. Membuat katalog untuk toko baru — checklist

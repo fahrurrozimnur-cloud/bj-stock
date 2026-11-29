@@ -87,12 +87,12 @@ const VISION: Brand = {
   catalogTitle: "Vision Notebook — Katalog Laptop Bekas Yogyakarta",
   catalogDescription: "Katalog laptop bekas Vision Notebook, Yogyakarta. Stok lengkap dan selalu update.",
   catalogTagline: "Katalog lengkap dan update.",
-  // Logo sementara; ganti file-file ini saat logo resmi Vision Notebook tersedia.
   logo: visionLogo,
   publicLogo: "/brand/vision/logo.png",
   icon: "/brand/vision/icon.png",
   appleIcon: "/brand/vision/apple-icon.png",
-  catalogHeaderClassName: "bg-[#0b1b3f] bg-[linear-gradient(120deg,#0b1b3f_0%,#1d4ed8_60%,#0891b2_100%)]",
+  // Gradasi teal logo + garis merah logo di bawah header.
+  catalogHeaderClassName: "border-b-4 border-[#f81818] bg-[#005f74] bg-[linear-gradient(120deg,#00414f_0%,#007d99_55%,#00a0bf_100%)]",
   // Belum ada foto toko Vision; slider disembunyikan sampai foto dikirim.
   slides: [],
   settingsPrefix: "vision_",

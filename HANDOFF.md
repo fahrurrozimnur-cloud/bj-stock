@@ -38,13 +38,16 @@ Bagian dari **PROJEK KATALOG WEBSITE OTOMATIS** (playbook: `docs/PROJEK-KATALOG-
 - Produksi: RPC lama 4 argumen → tercatat `optimus`, `p_store=vision` → `vision` (baris uji dihapus). 32 event lama otomatis `optimus`.
 - **Gagal juga di base `optimus` (bukan regresi)**: `initial-migration` (tanggal arus kas tetap Juli–Agustus), `catalog-presentation`, `sales-reservation-layout`, `unit-listing-presentation` (regex lama vs tema Optimus).
 
+**Update 29 Nov 2026 (lanjutan)**
+- Logo resmi Vision terpasang (`assets/brand/vision-logo.png` 738 px, `public/brand/vision/{logo 256, icon 512, apple-icon 180}`). Palet dari logo: `--brand-primary #007d99` (teal), aksen merah logo `#ff6b6b` di latar gelap. Variabel baru `--on-brand-accent` untuk teks aksen di atas latar `--brand-primary` (wordmark nav, header servis); Optimus = `var(--brand-accent)` → tampilan Optimus identik (pixel-diff 0).
+- Kontak Vision diisi langsung via SQL atas permintaan Owner (tanpa audit log PATCH, sama seperti kontak Optimus): `vision_store_whatsapp_number=6285601055758` (nomor kedua di `WA_CATALOG_NUMBERS` worker), `vision_store_google_maps_url=https://maps.app.goo.gl/Pua6zZVZjegXqybG9`, `vision_store_instagram_url=https://www.instagram.com/dealerlaptopjogja/`, `vision_store_tiktok_url=https://www.tiktok.com/@dealerlaptopjogja` (parameter pelacak dibuang).
+- Production Branch Tracking **tidak bisa** diubah lewat Vercel MCP/REST yang tersedia untuk agent (tidak ada field/endpoint). Selama belum diubah Owner di dashboard, setiap perubahan kode Vision di-deploy manual: push `vision-notebook` lalu `create_deployment` (`project prj_20R0zH1hbf4TyMyKziMkE9RmrTzA`, `target: production`, `gitSource ref vision-notebook`). Data katalog tidak butuh deploy (dibaca langsung dari Supabase).
+
 **Belum selesai / perlu Owner**
-1. Logo resmi Vision → ganti `assets/brand/vision-logo.png` (≥512 px), `public/brand/vision/{logo.png 256, icon.png 512, apple-icon.png 180}`; sesuaikan palet `:root[data-brand="vision"]` dengan logo. Logo sekarang placeholder buatan agent.
-2. Kontak Vision kosong → tombol WhatsApp detail unit tampil "Nomor WA toko belum diatur", tombol header disembunyikan. Owner isi di vision-notebook.vercel.app → Pengaturan → Pengaturan Aplikasi (WA, Maps, Instagram, TikTok).
-3. `SUPABASE_SERVICE_ROLE_KEY` project Vercel `vision-notebook` belum diisi (Owner isi sendiri, jangan lewat chat). Sampai itu, kelola akun dari dashboard Optimus.
-4. Opsional: Vercel → Settings → Environments → Production → Branch Tracking = `vision-notebook` agar push otomatis jadi deploy **Production** (sekarang push ke `vision-notebook` hanya membuat Preview; deploy production pertama dipicu manual).
-5. Foto slider Vision belum ada (slider disembunyikan). Tambah file `public/brand/vision/slider/*.webp` + `*-blur.webp` dan isi `VISION.slides`.
-6. Merge `vision-notebook` → `optimus` aman (default brand = Optimus, tampilan identik) dan disarankan supaya satu perbaikan berlaku untuk dua website; setelah itu Vision bisa men-track `optimus` atau tetap di `vision-notebook` dengan merge rutin.
+1. `SUPABASE_SERVICE_ROLE_KEY` project Vercel `vision-notebook` (Owner sedang mengisi; centang Production + Preview + Development).
+2. Opsional: Vercel → `vision-notebook` → Settings → Environments → Production → Branch Tracking = `vision-notebook` (otomatis deploy production tiap push).
+3. Foto slider Vision belum ada (slider disembunyikan). Tambah file `public/brand/vision/slider/*.webp` + `*-blur.webp` dan isi `VISION.slides`.
+4. Merge `vision-notebook` → `optimus` aman (default brand = Optimus, tampilan identik) supaya satu perbaikan berlaku untuk dua website; menunggu keputusan Owner.
 
 **Catatan karena database bersama**: invoice/tanda terima/servis yang dibuka dari dashboard Vision memakai kop Vision, dari dashboard Optimus memakai kop Optimus — datanya satu. Teks persetujuan uji unit yang disimpan DB tetap "BJ Laptop" (constraint lama `sale_unit_tests_acknowledgement_text_check`, sudah begitu sejak fork Optimus).
 

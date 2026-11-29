@@ -720,9 +720,9 @@ Tanpa migration ini, cancel service tetap berjalan (biaya di-0-kan, parts dikemb
 - [x] Kontak katalog per toko (`vision_store_*`), pengaturan bisnis tetap bersama; test kontrak diperluas.
 - [x] Migration `202611290001_catalog_events_store.sql` (analytics per toko, kompatibel mundur) — diterapkan ke Supabase `hpxvwtzittvrudflwjel`, diverifikasi via REST.
 - [x] Vercel project `vision-notebook` (branch `vision-notebook`, `syd1`, Node 22.x, protection Preview saja) + domain `vision-notebook.vercel.app`; redirect URL Supabase Auth ditambah.
-- [ ] 👤 Owner: kirim logo resmi Vision (ganti placeholder) → sesuaikan palet tema.
-- [ ] 👤 Owner: isi WA/Maps/Instagram/TikTok Vision di Pengaturan Aplikasi website Vision.
-- [ ] 👤 Owner: isi `SUPABASE_SERVICE_ROLE_KEY` di project Vercel `vision-notebook`; set Production Branch Tracking = `vision-notebook`.
+- [x] Logo resmi Vision terpasang + palet teal/merah dari logo (Optimus tetap identik, pixel-diff).
+- [x] Kontak Vision (WA 6285601055758, Maps, Instagram, TikTok) diisi di `app_settings` `vision_store_*`.
+- [ ] 👤 Owner: isi `SUPABASE_SERVICE_ROLE_KEY` di project Vercel `vision-notebook`; opsional set Production Branch Tracking = `vision-notebook` (tidak tersedia di API agent; sementara deploy production manual).
 - [ ] Opsional: foto slider Vision; merge `vision-notebook` → `optimus` agar satu perbaikan berlaku dua website.
 
 ## Catatan Keputusan Teknis

@@ -37,7 +37,7 @@ export default async function PublicServicePage({ params }: { params: Promise<{ 
             <div className="rounded-2xl bg-[var(--surface)] p-2"><Image className="h-16 w-auto object-contain" src={BRAND.logo} alt={BRAND.name} priority /></div>
             <div><p className="text-xl font-black">{BRAND.name}</p><p className="text-sm text-white/70">Status servis publik</p></div>
           </div>
-          <p className="mt-8 font-mono text-sm font-bold text-[var(--brand-accent)]">{order.data.id_servis}</p>
+          <p className="mt-8 font-mono text-sm font-bold text-[var(--on-brand-accent)]">{order.data.id_servis}</p>
           <h1 className="mt-2 text-3xl font-black">{order.data.brand_model}</h1>
           <p className="mt-2 text-white/75">{order.data.jenis_servis}</p>
         </header>
