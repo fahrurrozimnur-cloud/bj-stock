@@ -7,6 +7,23 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 ---
 
+## Perbaikan: Foto Unit Katalog Tidak Tampil — 15 Desember 2026
+
+**Gejala**: di katalog (Optimus & Vision) semua foto unit tampil sebagai ikon gambar rusak; slider foto toko normal.
+
+**Penyebab**: kuota Vercel Image Optimization paket Hobby habis. Request `/_next/image` dijawab `402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED`. Slider tidak kena karena memakai `<img>` biasa. Data aman: 244/244 file foto di bucket publik `unit-photos` ada dan bisa diakses langsung (HTTP 200). Kuota dihitung per team, jadi project `vision-notebook` ikut kena.
+
+**Perbaikan**: `next.config.ts` → `images.unoptimized: true`. Foto dimuat langsung dari Supabase Storage. Komponen tetap memakai `next/image` + `sizes`, jadi optimizer bisa diaktifkan lagi cukup dengan menghapus satu baris itu (mis. setelah upgrade Vercel Pro). Kontrak `supabase/tests/unit-photo-optimization.test.mjs` disesuaikan: komponen dilarang `unoptimized` per gambar, keputusan ada di config.
+
+**Konsekuensi yang perlu dipantau**
+- Foto dikirim ukuran asli: foto utama rata-rata ~317 KB (p90 ~532 KB), dibanding ~20–40 KB versi teroptimasi. Halaman katalog di HP lebih berat.
+- Egress Supabase naik. Dengan trafik saat ini (~100 tampilan katalog + ~170 tampilan detail per minggu), perkiraannya ~2–3 GB/bulan, masih di bawah kuota gratis (5 GB + 5 GB cached). Kalau trafik naik berlipat, pantau Usage di dashboard Supabase.
+- Opsi lanjutan bila perlu lebih ringan: (a) upgrade Vercel Pro lalu hapus `unoptimized`, atau (b) worker membuat thumbnail kecil (webp ~480 px) saat upload. Opsi (b) butuh perubahan worker dan kontrak data, jadi belum dikerjakan.
+
+**Verifikasi**: `tsc --noEmit` & eslint lulus; `next build` lulus; build lokal terhadap DB produksi: 61 foto unit langsung mengarah ke Supabase (0 lewat `/_next/image`), semuanya termuat di 360/390 px tanpa scroll horizontal; halaman detail 6/6 gambar termuat; `npm run test:catalog-photo-sets` lulus.
+
+---
+
 ## Vision Notebook: Website Katalog Kedua di Database Bersama — 29 November 2026
 
 Bagian dari **PROJEK KATALOG WEBSITE OTOMATIS** (playbook: `docs/PROJEK-KATALOG-WEBSITE-OTOMATIS.md`). Permintaan Owner: website Vision Notebook "sama persis" dengan Optimus, **database disamakan** (konten & stok sama), bagian yang wajib terpisah dibuatkan.
