@@ -724,11 +724,24 @@ Tanpa migration ini, cancel service tetap berjalan (biaya di-0-kan, parts dikemb
 - [x] Kontak Vision (WA 6285601055758, Maps, Instagram, TikTok) diisi di `app_settings` `vision_store_*`.
 - [ ] 👤 Owner: isi `SUPABASE_SERVICE_ROLE_KEY` di project Vercel `vision-notebook`; opsional set Production Branch Tracking = `vision-notebook` (tidak tersedia di API agent; sementara deploy production manual).
 - [x] Branch digabung: `optimus` dipakai Optimus & Vision (brand dari `NEXT_PUBLIC_STORE_BRAND`).
-- [ ] 👤 Owner: Branch Tracking project `vision-notebook` = `optimus`.
+- [x] 👤 Owner: Branch Tracking project `vision-notebook` = `optimus` (terbukti 15 Des 2026: push `optimus` otomatis deploy Production kedua project).
 - [x] Slider Vision 10 foto.
+
+## Patch — Foto Katalog Tidak Tampil & Foto Lebih Ringan (Desember 2026) · 🤖 self-verify + 👤 review
+
+- [x] Foto unit katalog rusak (402 `OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED`, kuota Vercel Hobby habis) → `images.unoptimized: true`, foto dimuat langsung dari Supabase Storage. Deploy Production Optimus & Vision.
+- [x] Worker mengecilkan foto sebelum upload: WebP, sisi terpanjang maks 1280 px, q75, EXIF dibuang, ICC dipertahankan (`optimize_photo`). Sampel 7 foto produksi: 2.459 KB → 663 KB (27%).
+- [x] Backfill otomatis: set foto yang masih JPEG lama tidak dipakai ulang (`optimized` di `fetch_existing_mirror_state`), diunggah ulang sekali lalu kembali di-reuse. Posisi sisa di luar jumlah foto WA diabaikan agar tidak upload berulang.
+- [x] `check` menampilkan status kompres foto (dukungan WebP Pillow).
+- [x] Test worker: 8 test baru (7 gagal di kode lama), 21/21 lulus. Validasi path & URL WebP lolos `assert_unit_photo_object`/`unit_photo_public_url` di DB produksi (baca-saja). Tanpa migration.
+- [ ] 👤 Owner: update folder `worker` di komputer toko (README § Update worker), jalankan `3-TES-SYNC.bat`, cek katalog.
+- [ ] Opsional: upload manual dashboard (unit Stok) belum dikompres; saat ini 0 foto non-Reseller.
 
 ## Catatan Keputusan Teknis
 _(diisi berjalan, tambahkan entri baru di bawah dengan tanggal)_
+
+- 2026-12-18 — **Worker mengompres foto WA ke WebP 1280 px q75 sebelum upload**: karena optimizer Vercel dimatikan (entri 2026-12-15), ukuran file di Storage = ukuran yang diunduh pengunjung. Kompresi dilakukan di worker (Pillow sudah dependency) bukan di Next/Supabase: Supabase Image Transformation butuh Pro, `sharp` server-side pernah mengkorupsi binary di Vercel (entri 2026-07-12). 1280 px dipilih agar detail kondisi fisik laptop tetap tajam di layar HP DPR 3 (perbandingan crop 100% nyaris identik). Output deterministik → path `<pos>-<sha256>.webp` stabil. Backfill dipicu per unit dari `unit_photos.content_type` (bukan state file lokal) sehingga juga jalan di komputer worker baru dan otomatis mengulang unit yang gagal. Tidak ada perubahan skema: kontrak `assert_unit_photo_object` sudah menerima `.webp`. File JPEG lama tertinggal di Storage (tidak direferensikan, tidak memakan egress).
+- 2026-12-15 — **Vercel Image Optimization dimatikan (`images.unoptimized: true`), menyupersede entri 2026-07-18**: kuota transformasi paket Hobby habis sehingga `/_next/image` menjawab 402 dan semua foto unit rusak. Komponen tetap `next/image` + `sizes`; mengaktifkan lagi cukup hapus satu baris di `next.config.ts` (mis. setelah upgrade Vercel Pro). Kontrak `unit-photo-optimization.test.mjs` disesuaikan.
 
 - 2026-11-29 — **Vision Notebook berbagi database Optimus (keputusan Owner), dipisah hanya di identitas, kontak, dan analytics**: stok/foto/worker/akun/transaksi/pengaturan bisnis satu sumber; brand dipilih saat build (`NEXT_PUBLIC_STORE_BRAND`) bukan runtime per-host supaya satu deployment = satu toko dan tidak ada risiko kop/kontak tertukar. Kontak per toko memakai prefix kunci `app_settings` (tanpa migration; tabel key-value), sedangkan analytics butuh kolom `catalog_events.store` (migration) karena laporan dihitung di fungsi database. Parameter baru ber-default `optimus` agar deployment Optimus lama tetap benar tanpa redeploy.
 

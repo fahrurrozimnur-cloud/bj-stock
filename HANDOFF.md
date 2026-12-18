@@ -7,6 +7,29 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 ---
 
+## Worker: Foto Dikecilkan ke WebP Sebelum Upload — 18 Desember 2026
+
+Lanjutan perbaikan 15 Desember (di bawah): karena foto kini dimuat langsung dari Supabase, worker mengecilkan foto supaya katalog ringan di HP dan egress Supabase hemat.
+
+**Dibangun** (`worker/optimus_worker/mirror.py`)
+- `optimize_photo()`: foto WA divalidasi seperti sebelumnya, lalu diterapkan orientasi EXIF, metadata dibuang (profil warna ICC dipertahankan), latar transparan diisi putih, sisi terpanjang dibatasi 1280 px tanpa memperbesar foto kecil, simpan WebP q75. Hasilnya deterministik sehingga nama file `<pos>-<sha256>.webp` stabil antar sync.
+- Unggah ulang otomatis: `fetch_existing_mirror_state()` kini melaporkan `optimized` (foto posisi 1..jumlah foto WA saat ini sudah WebP). Set JPEG lama tidak dipakai ulang, jadi sync pertama setelah update mengunggah ulang semua foto sekali. Bila unggah ulang gagal, foto lama tetap tampil (perilaku fail-closed lama tidak berubah).
+- `python -m optimus_worker check` menampilkan `Kompres foto : OK` / `GAGAL`.
+- README worker: catatan sync pertama setelah update lebih lama.
+
+**Hasil ukur** (7 foto produksi, termasuk 3 terbesar): 2.459 KB → 663 KB (27%). Foto WA 1200×1600 menjadi 960×1280. Perbandingan crop 100% keyboard ThinkPad nyaris identik.
+
+**Verifikasi**
+- `cd worker && python -m unittest discover -s tests`: 21/21 lulus (8 test baru; 7 di antaranya gagal terhadap kode lama).
+- DB produksi (baca-saja): path `RS-OPT-…/<set>/1-<sha256>.webp` + `image/webp` lolos `assert_unit_photo_object`, URL publik lolos `unit_photo_public_url`. Bucket mengizinkan `image/webp`, batas 5 MB. Tidak ada migration.
+- Belum diuji end-to-end ke Storage dari sesi agent (butuh secret key yang hanya ada di `.env` worker).
+
+**Yang perlu Owner lakukan**: update folder `worker` di komputer toko (README § Update worker yang sudah terpasang), jalankan `3-TES-SYNC.bat`. Sync pertama mengunggah ulang ~250 foto, jadi butuh beberapa menit. Setelah itu cek katalog dan ukuran foto (DevTools atau `unit_photos.content_type = 'image/webp'`).
+
+**Belum dikerjakan**: upload manual dari dashboard (unit Stok) belum dikompres; saat ini belum ada foto non-Reseller. File JPEG lama tertinggal di bucket (sekitar 100 MB, di bawah kuota 1 GB, tidak memakan egress), bisa dibersihkan nanti.
+
+---
+
 ## Perbaikan: Foto Unit Katalog Tidak Tampil — 15 Desember 2026
 
 **Gejala**: di katalog (Optimus & Vision) semua foto unit tampil sebagai ikon gambar rusak; slider foto toko normal.

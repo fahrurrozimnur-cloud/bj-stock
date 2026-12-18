@@ -6,7 +6,8 @@ Worker ini menyalin **katalog WhatsApp Business Optimus** (dua nomor: `628961816
 
 1. membuka WhatsApp Web di jendela browser khusus worker,
 2. membaca katalog WA semua nomor (nama, spek, harga, harga promo, status stok, foto),
-3. menyimpan produk ke Supabase dan meng-upload fotonya,
+3. menyimpan produk ke Supabase dan meng-upload fotonya (dikecilkan otomatis ke WebP,
+   sisi terpanjang maks 1280 px, sekitar seperempat ukuran foto asli WA),
 4. produk yang stoknya habis atau disembunyikan di WA ikut hilang dari website.
 
 Worker **hanya membaca katalog**. Chat, kontak, dan pesan tidak pernah dibuka.
@@ -54,6 +55,11 @@ Penting:
 1. Jalankan `5-MATIKAN-OTOMATIS.bat`.
 2. Ganti isi folder `worker` dengan versi terbaru dari GitHub (branch `optimus`). **Jangan hapus file `.env`.**
 3. Jalankan `3-TES-SYNC.bat`, pastikan log menyebut kedua nomor, lalu `4-AKTIFKAN-OTOMATIS.bat`.
+
+Update kompres foto (Desember 2026): sync pertama setelah update mengunggah ulang **sekali**
+semua foto yang masih format lama (JPEG besar) menjadi WebP kecil, jadi bisa butuh beberapa
+menit lebih lama dari biasanya. Sync berikutnya kembali cepat. `python -m optimus_worker check`
+menampilkan baris `Kompres foto : OK` bila worker siap mengompres.
 - **Saran keamanan: pakai nomor WA cadangan** (bukan nomor utama toko). Siapa pun yang
   memegang komputer/server worker bisa membuka seluruh chat akun WA yang di-scan di sana.
   Katalog Optimus bersifat publik, jadi nomor cadangan sudah cukup untuk membacanya.

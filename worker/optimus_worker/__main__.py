@@ -54,6 +54,17 @@ def cmd_check(cfg) -> int:
         hint = " (cek SUPABASE_SECRET_KEY)" if "401" in str(error) or "403" in str(error) else ""
         print(f"Supabase         : GAGAL {error}{hint}")
     try:
+        from .mirror import PHOTO_MAX_EDGE, webp_supported
+
+        if webp_supported():
+            print(f"Kompres foto     : OK (WebP, maks {PHOTO_MAX_EDGE} px)")
+        else:
+            ok = False
+            print("Kompres foto     : GAGAL (Pillow tanpa WebP; jalankan ulang 1-INSTALL.bat)")
+    except Exception as error:  # noqa: BLE001
+        ok = False
+        print(f"Kompres foto     : GAGAL ({error}; jalankan ulang 1-INSTALL.bat)")
+    try:
         print(f"Browser          : {browser.find_browser(cfg)}")
     except Exception as error:  # noqa: BLE001
         ok = False

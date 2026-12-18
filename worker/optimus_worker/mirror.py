@@ -5,8 +5,13 @@ apa adanya; yang diubah hanya sumber kredensial (Config) dan lokasi snapshot.
 
 Alur per run:
   snapshot JSON -> RPC ingest_reseller_catalog_snapshot -> per produk: unduh foto
-  (validasi magic bytes, decode, bukan gambar hitam, SHA-256) -> upload ke bucket
-  ``unit-photos`` -> commit set foto -> unit Listed -> RPC finalize.
+  (validasi magic bytes, decode, bukan gambar hitam) -> kecilkan ke WebP (sisi
+  terpanjang maks 1280 px) -> SHA-256 -> upload ke bucket ``unit-photos`` -> commit
+  set foto -> unit Listed -> RPC finalize.
+
+Foto dikecilkan karena website memuatnya langsung dari Supabase Storage (optimizer
+gambar Vercel dimatikan, lihat next.config.ts). Unit yang fotonya masih format lama
+(JPEG asli WA) otomatis diunggah ulang sekali walaupun katalog WA tidak berubah.
 
 Fail-closed: gagal media pada sebuah produk membuat unit itu Delisted (tidak tampil
 di katalog publik). Tidak pernah menulis ke Finance/Sales.
@@ -28,6 +33,11 @@ MAX_PHOTOS = 4
 MIN_VALID_PHOTOS = 1  # Keputusan owner BJ 2026-09-02: >=1 foto valid cukup untuk Listed
 ALLOWED_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
 MIN_BYTES = 4096
+# Foto yang diunggah ke website: WebP, sisi terpanjang maks 1280 px, kualitas 75.
+# Foto WA 1200x1600 (~300 KB JPEG) menjadi 960x1280 (~30-200 KB), sekitar 27% ukuran asli.
+PHOTO_MAX_EDGE = 1280
+PHOTO_WEBP_QUALITY = 75
+PHOTO_CONTENT_TYPE = "image/webp"
 OC_PREFIX = re.compile(r"^OC\d+\s+", re.IGNORECASE)
 
 
@@ -231,6 +241,44 @@ def decode_and_validate(body: bytes) -> None:
             raise ValueError("image is effectively black")
 
 
+def webp_supported() -> bool:
+    from PIL import features
+
+    return bool(features.check("webp"))
+
+
+def optimize_photo(body: bytes) -> bytes:
+    """Kecilkan foto untuk website: WebP, sisi terpanjang maks ``PHOTO_MAX_EDGE``.
+
+    Orientasi EXIF diterapkan lalu metadata (EXIF/GPS) dibuang; profil warna ICC
+    dipertahankan. Latar transparan diisi putih. Foto kecil tidak diperbesar.
+    Hasilnya deterministik untuk input yang sama, sehingga path ``<pos>-<sha256>``
+    tetap stabil antar sync.
+    """
+    from io import BytesIO
+
+    from PIL import Image, ImageOps
+
+    if not webp_supported():
+        raise RuntimeError("Pillow tanpa dukungan WebP; jalankan ulang 1-INSTALL.bat")
+    with Image.open(BytesIO(body)) as source:
+        icc_profile = source.info.get("icc_profile")
+        image = ImageOps.exif_transpose(source)
+        if image.mode in ("RGBA", "LA", "PA") or (image.mode == "P" and "transparency" in image.info):
+            rgba = image.convert("RGBA")
+            image = Image.new("RGB", rgba.size, (255, 255, 255))
+            image.paste(rgba, mask=rgba.getchannel("A"))
+        else:
+            image = image.convert("RGB")
+        image.thumbnail((PHOTO_MAX_EDGE, PHOTO_MAX_EDGE), Image.Resampling.LANCZOS)
+        options = {"quality": PHOTO_WEBP_QUALITY, "method": 6}
+        if icc_profile:
+            options["icc_profile"] = icc_profile
+        output = BytesIO()
+        image.save(output, "WEBP", **options)
+    return output.getvalue()
+
+
 def ensure_photo_set(db: Supabase, unit_id: str) -> str:
     sets = db.get(
         "/rest/v1/unit_photo_sets?select=id_set,is_selected,deletion_pending"
@@ -264,7 +312,13 @@ def set_visibility(db: Supabase, source_product_id: str, status: str) -> None:
     db.rpc("set_reseller_visibility", {"p_source_product_id": source_product_id, "p_status": status})
 
 
-def fetch_existing_mirror_state(db: Supabase, unit_id: str) -> dict | None:
+def fetch_existing_mirror_state(db: Supabase, unit_id: str, expected_photos: int | None = None) -> dict | None:
+    """Status set foto terpilih sebuah unit.
+
+    ``optimized`` bernilai True bila foto posisi 1..``expected_photos`` (atau semua foto
+    bila None) sudah berformat ``PHOTO_CONTENT_TYPE``. Posisi lebih tinggi yang tersisa
+    dari run lama diabaikan agar unit dengan foto WA berkurang tidak diunggah ulang terus.
+    """
     try:
         sets = db.get(f"/rest/v1/unit_photo_sets?select=id_set,is_selected&id_unit=eq.{urllib.parse.quote(unit_id)}",
                       timeout=20)
@@ -274,10 +328,15 @@ def fetch_existing_mirror_state(db: Supabase, unit_id: str) -> dict | None:
         return None
     selected_set = next((s for s in sets if s.get("is_selected")), sets[0])
     try:
-        photos = db.get(f"/rest/v1/unit_photos?select=position&id_set=eq.{selected_set['id_set']}", timeout=20)
+        photos = db.get(f"/rest/v1/unit_photos?select=position,content_type&id_set=eq.{selected_set['id_set']}",
+                        timeout=20)
     except SupabaseError:
         photos = []
-    return {"has_selected_set": bool(selected_set.get("is_selected")), "photo_count": len(photos)}
+    limit = expected_photos if expected_photos is not None else len(photos)
+    relevant = [photo for photo in photos if 1 <= int(photo.get("position") or 0) <= limit]
+    optimized = all(photo.get("content_type") == PHOTO_CONTENT_TYPE for photo in relevant)
+    return {"has_selected_set": bool(selected_set.get("is_selected")), "photo_count": len(photos),
+            "optimized": optimized}
 
 
 def _healthy(existing: dict | None) -> bool:
@@ -289,8 +348,10 @@ def mirror_unit(db: Supabase, item: dict, *, reuse_complete: bool = False) -> di
     source_id = str(item["source_product_id"])
     unit_id = f"RS-OPT-{source_id}"
     if reuse_complete:
-        existing = fetch_existing_mirror_state(db, unit_id)
-        if _healthy(existing):
+        expected = min(len(item.get("image_urls") or []), MAX_PHOTOS)
+        existing = fetch_existing_mirror_state(db, unit_id, expected_photos=expected)
+        # Set foto lama (JPEG asli WA) tidak dipakai ulang: diunggah ulang sekali dalam WebP.
+        if _healthy(existing) and existing.get("optimized"):
             set_visibility(db, source_id, "Listed")
             return {"unit": unit_id, "photos": existing["photo_count"], "status": "Listed", "reused": True}
     mirrored = 0
@@ -299,8 +360,10 @@ def mirror_unit(db: Supabase, item: dict, *, reuse_complete: bool = False) -> di
     for url in item.get("image_urls") or []:
         if mirrored >= MAX_PHOTOS:
             break
-        body, content_type = fetch_image(url)
-        decode_and_validate(body)
+        original, _original_type = fetch_image(url)
+        decode_and_validate(original)
+        body = optimize_photo(original)
+        content_type = PHOTO_CONTENT_TYPE
         digest = hashlib.sha256(body).hexdigest()
         path = f"{unit_id}/{id_set}/{mirrored + 1}-{digest}.{ALLOWED_TYPES[content_type]}"
         public_url = db.upload(path, body, content_type)

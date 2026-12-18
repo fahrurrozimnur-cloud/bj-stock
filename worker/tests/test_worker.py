@@ -149,6 +149,170 @@ class MergeCatalogsTest(unittest.TestCase):
             normalize_snapshot({**merged, "product_count": len(merged["products"])})
 
 
+def make_photo(width: int, height: int, fmt: str = "JPEG", mode: str = "RGB", **save) -> bytes:
+    """Foto sintetis bertekstur (gradien + noise) agar lolos validasi dan bisa dikompres."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    base = Image.linear_gradient("L").resize((width, height))
+    noise = Image.effect_noise((width, height), 60)
+    image = Image.merge("RGB", (base, noise, base.transpose(Image.Transpose.FLIP_LEFT_RIGHT)))
+    if mode != "RGB":
+        image = image.convert(mode)
+    out = BytesIO()
+    image.save(out, fmt, **save)
+    return out.getvalue()
+
+
+def open_image(body: bytes):
+    from io import BytesIO
+
+    from PIL import Image
+
+    image = Image.open(BytesIO(body))
+    image.load()
+    return image
+
+
+class OptimizePhotoTest(unittest.TestCase):
+    def test_large_photo_becomes_smaller_webp_within_max_edge(self):
+        from optimus_worker.mirror import PHOTO_MAX_EDGE, decode_and_validate, optimize_photo
+
+        original = make_photo(1200, 1600, quality=95)
+        optimized = optimize_photo(original)
+        image = open_image(optimized)
+        self.assertEqual(image.format, "WEBP")
+        self.assertEqual(optimized[:4], b"RIFF")
+        self.assertEqual(optimized[8:12], b"WEBP")
+        self.assertEqual(max(image.size), PHOTO_MAX_EDGE)
+        self.assertEqual(image.size, (960, 1280), "rasio 3:4 dipertahankan")
+        self.assertLess(len(optimized), len(original))
+        decode_and_validate(optimized)
+
+    def test_small_photo_is_not_upscaled(self):
+        from optimus_worker.mirror import optimize_photo
+
+        self.assertEqual(open_image(optimize_photo(make_photo(640, 480))).size, (640, 480))
+
+    def test_output_is_deterministic(self):
+        from optimus_worker.mirror import optimize_photo
+
+        original = make_photo(1200, 1600)
+        self.assertEqual(optimize_photo(original), optimize_photo(original),
+                         "path <pos>-<sha256> harus stabil antar sync")
+
+    def test_exif_orientation_applied_and_metadata_dropped(self):
+        from PIL import Image
+
+        from optimus_worker.mirror import optimize_photo
+
+        exif = Image.Exif()
+        exif[0x0112] = 6  # Orientation: rotate 90 CW
+        exif[0x010F] = "PhoneMaker"  # Make
+        optimized = open_image(optimize_photo(make_photo(1600, 1200, exif=exif.tobytes())))
+        self.assertEqual(optimized.size, (960, 1280), "foto landscape ber-EXIF rotate tampil tegak")
+        self.assertEqual(len(optimized.getexif()), 0, "metadata EXIF dibuang")
+
+    def test_transparent_png_gets_white_background(self):
+        from io import BytesIO
+
+        from PIL import Image
+
+        from optimus_worker.mirror import optimize_photo
+
+        image = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
+        image.paste((200, 30, 30, 255), (100, 100, 300, 200))
+        out = BytesIO()
+        image.save(out, "PNG")
+        optimized = open_image(optimize_photo(out.getvalue())).convert("RGB")
+        self.assertEqual(optimized.mode, "RGB")
+        corner = optimized.getpixel((5, 5))
+        self.assertTrue(all(channel > 240 for channel in corner), f"latar transparan jadi putih, dapat {corner}")
+
+
+class FakeSupabase:
+    """Pengganti klien Supabase untuk mirror_unit: satu unit, satu set foto terpilih."""
+
+    def __init__(self, photos: list[dict]):
+        self.id_set = "11111111-2222-3333-4444-555555555555"
+        self.photos = {photo["position"]: dict(photo) for photo in photos}
+        self.uploads: list[tuple[str, bytes, str]] = []
+        self.rpcs: list[tuple[str, dict]] = []
+
+    def get(self, path: str, timeout: float = 30):
+        if path.startswith("/rest/v1/unit_photo_sets"):
+            return [{"id_set": self.id_set, "is_selected": True, "deletion_pending": False}]
+        if path.startswith("/rest/v1/unit_photos"):
+            return [dict(photo) for _, photo in sorted(self.photos.items())]
+        raise AssertionError(f"GET tak terduga: {path}")
+
+    def rpc(self, name: str, payload: dict):
+        self.rpcs.append((name, payload))
+        if name == "commit_reseller_photo":
+            self.photos[payload["p_position"]] = {"position": payload["p_position"],
+                                                  "content_type": payload["p_content_type"]}
+        return {"ok": True}
+
+    def patch(self, path: str, payload: dict) -> None:
+        raise AssertionError(f"PATCH tak terduga: {path}")
+
+    def upload(self, path: str, body: bytes, content_type: str) -> str:
+        self.uploads.append((path, body, content_type))
+        return f"https://x.supabase.co/storage/v1/object/public/unit-photos/{path}"
+
+
+class MirrorUnitPhotoTest(unittest.TestCase):
+    ITEM = {"source_product_id": "123", "image_urls": ["https://wa/1", "https://wa/2"]}
+
+    def _run(self, db: FakeSupabase, *, reuse_complete: bool) -> dict:
+        from unittest import mock
+
+        from optimus_worker import mirror
+
+        original = make_photo(1200, 1600, quality=95)
+        with mock.patch.object(mirror, "fetch_image", return_value=(original, "image/jpeg")):
+            return mirror.mirror_unit(db, dict(self.ITEM), reuse_complete=reuse_complete)
+
+    def test_uploads_optimized_webp_with_canonical_path(self):
+        import hashlib
+
+        db = FakeSupabase([])
+        result = self._run(db, reuse_complete=False)
+        self.assertEqual(result["photos"], 2)
+        self.assertEqual(len(db.uploads), 2)
+        for position, (path, body, content_type) in enumerate(db.uploads, start=1):
+            self.assertEqual(content_type, "image/webp")
+            self.assertRegex(path, rf"^RS-OPT-123/{db.id_set}/{position}-[0-9a-f]{{64}}\.webp$")
+            self.assertLessEqual(max(open_image(body).size), 1280)
+        commits = [payload for name, payload in db.rpcs if name == "commit_reseller_photo"]
+        self.assertEqual([c["p_content_type"] for c in commits], ["image/webp", "image/webp"])
+        for commit, (path, body, _) in zip(commits, db.uploads):
+            self.assertEqual(commit["p_storage_path"], path)
+            self.assertEqual(commit["p_byte_size"], len(body))
+            self.assertEqual(commit["p_checksum"], hashlib.sha256(body).hexdigest(),
+                             "checksum = sha256 file yang diunggah")
+            self.assertIn(commit["p_checksum"], path)
+
+    def test_old_jpeg_set_is_reuploaded_once_then_reused(self):
+        db = FakeSupabase([{"position": 1, "content_type": "image/jpeg"},
+                           {"position": 2, "content_type": "image/jpeg"}])
+        first = self._run(db, reuse_complete=True)
+        self.assertNotIn("reused", first, "set JPEG lama harus diunggah ulang dalam WebP")
+        self.assertEqual(len(db.uploads), 2)
+        second = self._run(db, reuse_complete=True)
+        self.assertTrue(second.get("reused"), "setelah WebP, sync berikutnya tidak mengunggah ulang")
+        self.assertEqual(len(db.uploads), 2)
+
+    def test_stale_extra_position_does_not_force_reupload(self):
+        db = FakeSupabase([{"position": 1, "content_type": "image/webp"},
+                           {"position": 2, "content_type": "image/webp"},
+                           {"position": 3, "content_type": "image/jpeg"}])
+        result = self._run(db, reuse_complete=True)
+        self.assertTrue(result.get("reused"), "posisi di luar jumlah foto WA saat ini diabaikan")
+        self.assertEqual(db.uploads, [])
+
+
 class ReportTest(unittest.TestCase):
     def test_short_report_has_no_urls(self):
         text = short_report({"product_count": 3, "listed": 2, "kept_hidden": 1, "changed_vs_previous": True,
