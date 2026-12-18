@@ -13,7 +13,16 @@ sys.path.insert(0, str(WORKER_DIR))
 
 from optimus_worker import config as config_module  # noqa: E402
 from optimus_worker.mirror import derive_identity, normalize_snapshot  # noqa: E402
-from optimus_worker.sync import _classify_change, _product_field_digest, exclusive_lock, short_report  # noqa: E402
+from optimus_worker.sync import (  # noqa: E402
+    _classify_change,
+    _media_by_product,
+    _previous_media_by_product,
+    _product_field_digest,
+    exclusive_lock,
+    media_changed_ids,
+    media_to_remember,
+    short_report,
+)
 
 FIXTURES = WORKER_DIR.parent / "supabase" / "tests" / "fixtures"
 
@@ -294,23 +303,148 @@ class MirrorUnitPhotoTest(unittest.TestCase):
                              "checksum = sha256 file yang diunggah")
             self.assertIn(commit["p_checksum"], path)
 
-    def test_old_jpeg_set_is_reuploaded_once_then_reused(self):
+    def test_existing_jpeg_set_is_kept_when_photos_unchanged(self):
         db = FakeSupabase([{"position": 1, "content_type": "image/jpeg"},
                            {"position": 2, "content_type": "image/jpeg"}])
-        first = self._run(db, reuse_complete=True)
-        self.assertNotIn("reused", first, "set JPEG lama harus diunggah ulang dalam WebP")
-        self.assertEqual(len(db.uploads), 2)
-        second = self._run(db, reuse_complete=True)
-        self.assertTrue(second.get("reused"), "setelah WebP, sync berikutnya tidak mengunggah ulang")
-        self.assertEqual(len(db.uploads), 2)
-
-    def test_stale_extra_position_does_not_force_reupload(self):
-        db = FakeSupabase([{"position": 1, "content_type": "image/webp"},
-                           {"position": 2, "content_type": "image/webp"},
-                           {"position": 3, "content_type": "image/jpeg"}])
         result = self._run(db, reuse_complete=True)
-        self.assertTrue(result.get("reused"), "posisi di luar jumlah foto WA saat ini diabaikan")
+        self.assertTrue(result.get("reused"), "foto lama (JPEG) dibiarkan: keputusan Owner 2026-12-18")
         self.assertEqual(db.uploads, [])
+
+    def test_changed_product_is_uploaded_as_webp_even_with_healthy_set(self):
+        db = FakeSupabase([{"position": 1, "content_type": "image/jpeg"},
+                           {"position": 2, "content_type": "image/jpeg"}])
+        result = self._run(db, reuse_complete=False)
+        self.assertNotIn("reused", result)
+        self.assertEqual([content_type for _, _, content_type in db.uploads], ["image/webp", "image/webp"])
+
+
+class MediaChangeTest(unittest.TestCase):
+    PRODUCTS = [{"source_product_id": "A", "image_hashes": ["a1", "a2"]},
+                {"source_product_id": "B", "image_hashes": ["b1"]}]
+
+    def test_only_new_or_changed_products(self):
+        previous = _media_by_product(self.PRODUCTS)
+        current = _media_by_product([{"source_product_id": "A", "image_hashes": ["a1", "a2"]},
+                                     {"source_product_id": "B", "image_hashes": ["b1", "b2"]},
+                                     {"source_product_id": "C", "image_hashes": ["c1"]}])
+        self.assertEqual(media_changed_ids(current, previous), {"B", "C"})
+
+    def test_photo_order_change_counts_as_changed(self):
+        previous = _media_by_product(self.PRODUCTS)
+        current = _media_by_product([{"source_product_id": "A", "image_hashes": ["a2", "a1"]},
+                                     {"source_product_id": "B", "image_hashes": ["b1"]}])
+        self.assertEqual(media_changed_ids(current, previous), {"A"}, "foto utama ikut urutan WA")
+
+    def test_state_map_preferred_over_history(self):
+        state = {"media_by_product": _media_by_product(self.PRODUCTS)}
+        history = {"field_digest": {"A": {"image_hashes": ["lain"]}}}
+        self.assertEqual(_previous_media_by_product(state, history), state["media_by_product"])
+
+    def test_history_digest_fallback_for_first_run_after_update(self):
+        history = {"field_digest": _product_field_digest(self.PRODUCTS)}
+        previous = _previous_media_by_product({"media_sha256": "lama"}, history)
+        self.assertEqual(previous, _media_by_product(self.PRODUCTS))
+        self.assertEqual(media_changed_ids(_media_by_product(self.PRODUCTS), previous), set())
+
+    def test_no_baseline_changes_nothing(self):
+        self.assertIsNone(_previous_media_by_product({}, None))
+        self.assertEqual(media_changed_ids(_media_by_product(self.PRODUCTS), None), set(),
+                         "tanpa pembanding, foto yang sudah tampil tidak diunggah ulang")
+
+    def test_failed_or_warned_products_are_not_remembered(self):
+        current = _media_by_product(self.PRODUCTS + [{"source_product_id": "C", "image_hashes": ["c1"]}])
+        results = [{"unit": "RS-OPT-A", "status": "Listed"},
+                   {"unit": "RS-OPT-B", "status": "Listed", "kept": True, "warning": "HTTPError: 500"},
+                   {"unit": "RS-OPT-C", "status": "Delisted", "error": "x"}]
+        self.assertEqual(set(media_to_remember(current, results)), {"A"})
+
+
+class RunMirrorReuseTest(unittest.TestCase):
+    def test_reuse_is_decided_per_product(self):
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from optimus_worker import mirror
+
+        items = [{"source_product_id": "A"}, {"source_product_id": "B"}]
+        calls: dict[str, bool] = {}
+
+        def fake_mirror_unit(db, item, *, reuse_complete=False):
+            calls[item["source_product_id"]] = reuse_complete
+            return {"unit": f"RS-OPT-{item['source_product_id']}", "status": "Listed"}
+
+        fake_db = mock.Mock()
+        fake_db.rpc.return_value = {}
+        with mock.patch.object(mirror, "normalize_snapshot", return_value=(items, items)), \
+                mock.patch.object(mirror, "Supabase", return_value=fake_db), \
+                mock.patch.object(mirror, "fetch_known_source_ids", return_value=set()), \
+                mock.patch.object(mirror, "mirror_unit", side_effect=fake_mirror_unit):
+            summary, ok = mirror.run_mirror(SimpleNamespace(source_code="optimus"),
+                                            {"products": [], "snapshot_sha256": "s"},
+                                            media_changed_ids={"B"})
+        self.assertTrue(ok)
+        self.assertEqual(calls, {"A": True, "B": False}, "hanya B (berubah) yang diunggah ulang")
+
+
+class RunOnceMediaTest(unittest.TestCase):
+    """run_once dengan browser/katalog/mirror palsu: urutan run worker lama -> baru."""
+
+    def _cfg(self, data_dir: Path):
+        from types import SimpleNamespace
+
+        return SimpleNamespace(
+            data_dir=data_dir, snapshot_file=data_dir / "optimus-catalog-live.json",
+            state_file=data_dir / "optimus_sync_state.json", history_file=data_dir / "optimus_history.jsonl",
+            lock_file=data_dir / "optimus_sync.lock", require_supabase=lambda: None)
+
+    def _run(self, cfg, products, results):
+        from unittest import mock
+
+        from optimus_worker import sync
+
+        def fake_fetch(_cfg):
+            cfg.snapshot_file.write_text(json.dumps({
+                "snapshot_sha256": json.dumps(products, sort_keys=True), "generated_at": "t",
+                "product_count": len(products), "pagination_complete": True, "products": products}),
+                encoding="utf-8")
+            return {"pagination_complete": True}
+
+        seen = {}
+
+        def fake_run_mirror(_cfg, _snapshot, *, reuse_complete=False, media_changed_ids=None):
+            seen["ids"] = set(media_changed_ids)
+            return {"media": results, "listed": len(products), "kept_hidden": 0}, True
+
+        with mock.patch.object(sync.browser, "ensure_session"), \
+                mock.patch.object(sync.catalog, "fetch_catalog", side_effect=fake_fetch), \
+                mock.patch.object(sync.mirror, "run_mirror", side_effect=fake_run_mirror):
+            summary, ok = sync.run_once(cfg)
+        self.assertTrue(ok)
+        return seen["ids"], summary
+
+    def test_old_worker_history_then_state_map(self):
+        old = [{"source_product_id": "A", "image_hashes": ["a1"]},
+               {"source_product_id": "B", "image_hashes": ["b1"]}]
+        new = [{"source_product_id": "A", "image_hashes": ["a1"]},
+               {"source_product_id": "B", "image_hashes": ["b2"]},
+               {"source_product_id": "C", "image_hashes": ["c1"]}]
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = self._cfg(Path(tmp))
+            # Jejak worker versi lama: state tanpa media_by_product + baris riwayat terakhir.
+            cfg.state_file.write_text(json.dumps({"media_sha256": "lama"}), encoding="utf-8")
+            cfg.history_file.write_text(json.dumps({"field_digest": _product_field_digest(old)}) + "\n",
+                                        encoding="utf-8")
+            listed = [{"unit": "RS-OPT-A", "status": "Listed"}, {"unit": "RS-OPT-B", "status": "Listed"},
+                      {"unit": "RS-OPT-C", "status": "Listed", "kept": True, "warning": "HTTPError: 500"}]
+            ids, summary = self._run(cfg, new, listed)
+            self.assertEqual(ids, {"B", "C"}, "A tidak berubah: fotonya tidak diunggah ulang")
+            self.assertEqual(summary["media_changed_products"], 2)
+            # Run berikutnya, katalog sama: hanya C (yang tadi gagal) dicoba lagi.
+            ids, _ = self._run(cfg, new, [dict(r, status="Listed") for r in listed[:2]]
+                               + [{"unit": "RS-OPT-C", "status": "Listed"}])
+            self.assertEqual(ids, {"C"})
+            ids, _ = self._run(cfg, new, [])
+            self.assertEqual(ids, set(), "katalog tidak berubah: tidak ada foto diunggah")
 
 
 class ReportTest(unittest.TestCase):

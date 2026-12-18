@@ -56,10 +56,11 @@ Penting:
 2. Ganti isi folder `worker` dengan versi terbaru dari GitHub (branch `optimus`). **Jangan hapus file `.env`.**
 3. Jalankan `3-TES-SYNC.bat`, pastikan log menyebut kedua nomor, lalu `4-AKTIFKAN-OTOMATIS.bat`.
 
-Update kompres foto (Desember 2026): sync pertama setelah update mengunggah ulang **sekali**
-semua foto yang masih format lama (JPEG besar) menjadi WebP kecil, jadi bisa butuh beberapa
-menit lebih lama dari biasanya. Sync berikutnya kembali cepat. `python -m optimus_worker check`
-menampilkan baris `Kompres foto : OK` bila worker siap mengompres.
+Update kompres foto (Desember 2026): foto yang sudah tampil di website **tidak** diunggah
+ulang. Worker hanya mengunggah foto produk baru atau produk yang fotonya diganti di WA, dan
+foto itu otomatis dikecilkan (WebP). Sync juga lebih ringan: dulu satu foto berubah membuat
+semua foto diunggah ulang. `python -m optimus_worker check` menampilkan baris
+`Kompres foto : OK` bila worker siap mengompres.
 - **Saran keamanan: pakai nomor WA cadangan** (bukan nomor utama toko). Siapa pun yang
   memegang komputer/server worker bisa membuka seluruh chat akun WA yang di-scan di sana.
   Katalog Optimus bersifat publik, jadi nomor cadangan sudah cukup untuk membacanya.

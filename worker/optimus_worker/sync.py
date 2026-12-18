@@ -98,6 +98,61 @@ def _product_field_digest(products) -> dict:
     return digest
 
 
+def _media_fingerprint(image_hashes) -> str:
+    hashes = [str(value) for value in image_hashes] if isinstance(image_hashes, list) else []
+    return hashlib.sha256(json.dumps(hashes, separators=(",", ":")).encode()).hexdigest()
+
+
+def _media_by_product(products) -> dict[str, str]:
+    """Sidik jari foto per produk dari ``image_hashes`` WA (urutan foto ikut dihitung)."""
+    return {
+        str(item.get("source_product_id") or ""): _media_fingerprint(item.get("image_hashes") or [])
+        for item in products or []
+        if isinstance(item, dict) and str(item.get("source_product_id") or "")
+    }
+
+
+def _previous_media_by_product(prev_state: dict, prev_history_row: dict | None) -> dict[str, str] | None:
+    """Sidik jari foto per produk dari run sebelumnya, atau None bila tidak diketahui.
+
+    Sumber utama ``state.json`` (``media_by_product``). Worker versi lama belum menyimpannya,
+    jadi sync pertama setelah update memakai ``field_digest`` di baris riwayat terakhir.
+    """
+    saved = prev_state.get("media_by_product") if isinstance(prev_state, dict) else None
+    if isinstance(saved, dict):
+        return {str(key): str(value) for key, value in saved.items()}
+    digest = prev_history_row.get("field_digest") if isinstance(prev_history_row, dict) else None
+    if isinstance(digest, dict):
+        return {
+            str(source_id): _media_fingerprint((fields or {}).get("image_hashes") or [])
+            for source_id, fields in digest.items()
+            if isinstance(fields, dict) or fields is None
+        }
+    return None
+
+
+def media_changed_ids(current: dict[str, str], previous: dict[str, str] | None) -> set[str]:
+    """Produk baru atau yang fotonya berubah sejak run sebelumnya.
+
+    Tanpa data pembanding (``previous`` None), tidak ada yang dianggap berubah: foto yang
+    sudah tampil dibiarkan, dan produk tanpa set foto sehat tetap diunggah oleh mirror_unit.
+    """
+    if previous is None:
+        return set()
+    return {source_id for source_id, fingerprint in current.items() if previous.get(source_id) != fingerprint}
+
+
+def media_to_remember(current: dict[str, str], results) -> dict[str, str]:
+    """Sidik jari yang disimpan ke state: produk yang gagal/ber-warning tidak dicatat
+    supaya fotonya dicoba diunggah lagi di run berikutnya."""
+    retry = set()
+    for result in results or []:
+        unit = str((result or {}).get("unit") or "")
+        if unit.startswith("RS-OPT-") and (result.get("status") != "Listed" or "warning" in result):
+            retry.add(unit[len("RS-OPT-"):])
+    return {source_id: fingerprint for source_id, fingerprint in current.items() if source_id not in retry}
+
+
 def _read_last_history_row(cfg: Config) -> dict | None:
     try:
         if not cfg.history_file.is_file():
@@ -198,21 +253,26 @@ def run_once(cfg: Config) -> tuple[dict, bool]:
                 prev = {}
         changed = prev.get("snapshot_sha256") != sha
         media_changed = prev.get("media_sha256") != media_sha
+        prev_row = _read_last_history_row(cfg)
+        # Hanya produk baru / yang fotonya berubah yang diunggah; foto lain dibiarkan.
+        media_by_product = _media_by_product(snapshot.get("products"))
+        changed_media = media_changed_ids(media_by_product, _previous_media_by_product(prev, prev_row))
 
         try:
-            summary, ok = mirror.run_mirror(cfg, snapshot, reuse_complete=not media_changed)
+            summary, ok = mirror.run_mirror(cfg, snapshot, media_changed_ids=changed_media)
         except Exception as error:
             return {"error": "mirror_failed", "detail": f"{type(error).__name__}: {error}"[:400]}, False
 
         summary.update({"snapshot_sha256": sha, "changed_vs_previous": changed,
                         "media_changed_vs_previous": media_changed,
+                        "media_changed_products": len(changed_media),
                         "product_count": snapshot.get("product_count")})
         state = {"snapshot_sha256": sha, "media_sha256": media_sha,
                  "generated_at": snapshot.get("generated_at"),
-                 "changed": changed, "media_changed": media_changed}
+                 "changed": changed, "media_changed": media_changed,
+                 "media_by_product": media_to_remember(media_by_product, summary.get("media"))}
         cfg.state_file.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 
-        prev_row = _read_last_history_row(cfg)
         digest = _product_field_digest(snapshot.get("products"))
         change_class, removed_ids, added_ids = _classify_change(
             prev_row.get("field_digest") if prev_row else None, digest)

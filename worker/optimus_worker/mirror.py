@@ -10,8 +10,9 @@ Alur per run:
   set foto -> unit Listed -> RPC finalize.
 
 Foto dikecilkan karena website memuatnya langsung dari Supabase Storage (optimizer
-gambar Vercel dimatikan, lihat next.config.ts). Unit yang fotonya masih format lama
-(JPEG asli WA) otomatis diunggah ulang sekali walaupun katalog WA tidak berubah.
+gambar Vercel dimatikan, lihat next.config.ts). Hanya produk baru atau produk yang
+fotonya berubah di WA yang diunggah (``media_changed_ids`` dari sync.py); foto lama
+yang sudah tampil dibiarkan apa adanya (keputusan Owner 2026-12-18).
 
 Fail-closed: gagal media pada sebuah produk membuat unit itu Delisted (tidak tampil
 di katalog publik). Tidak pernah menulis ke Finance/Sales.
@@ -312,13 +313,7 @@ def set_visibility(db: Supabase, source_product_id: str, status: str) -> None:
     db.rpc("set_reseller_visibility", {"p_source_product_id": source_product_id, "p_status": status})
 
 
-def fetch_existing_mirror_state(db: Supabase, unit_id: str, expected_photos: int | None = None) -> dict | None:
-    """Status set foto terpilih sebuah unit.
-
-    ``optimized`` bernilai True bila foto posisi 1..``expected_photos`` (atau semua foto
-    bila None) sudah berformat ``PHOTO_CONTENT_TYPE``. Posisi lebih tinggi yang tersisa
-    dari run lama diabaikan agar unit dengan foto WA berkurang tidak diunggah ulang terus.
-    """
+def fetch_existing_mirror_state(db: Supabase, unit_id: str) -> dict | None:
     try:
         sets = db.get(f"/rest/v1/unit_photo_sets?select=id_set,is_selected&id_unit=eq.{urllib.parse.quote(unit_id)}",
                       timeout=20)
@@ -328,15 +323,10 @@ def fetch_existing_mirror_state(db: Supabase, unit_id: str, expected_photos: int
         return None
     selected_set = next((s for s in sets if s.get("is_selected")), sets[0])
     try:
-        photos = db.get(f"/rest/v1/unit_photos?select=position,content_type&id_set=eq.{selected_set['id_set']}",
-                        timeout=20)
+        photos = db.get(f"/rest/v1/unit_photos?select=position&id_set=eq.{selected_set['id_set']}", timeout=20)
     except SupabaseError:
         photos = []
-    limit = expected_photos if expected_photos is not None else len(photos)
-    relevant = [photo for photo in photos if 1 <= int(photo.get("position") or 0) <= limit]
-    optimized = all(photo.get("content_type") == PHOTO_CONTENT_TYPE for photo in relevant)
-    return {"has_selected_set": bool(selected_set.get("is_selected")), "photo_count": len(photos),
-            "optimized": optimized}
+    return {"has_selected_set": bool(selected_set.get("is_selected")), "photo_count": len(photos)}
 
 
 def _healthy(existing: dict | None) -> bool:
@@ -348,10 +338,8 @@ def mirror_unit(db: Supabase, item: dict, *, reuse_complete: bool = False) -> di
     source_id = str(item["source_product_id"])
     unit_id = f"RS-OPT-{source_id}"
     if reuse_complete:
-        expected = min(len(item.get("image_urls") or []), MAX_PHOTOS)
-        existing = fetch_existing_mirror_state(db, unit_id, expected_photos=expected)
-        # Set foto lama (JPEG asli WA) tidak dipakai ulang: diunggah ulang sekali dalam WebP.
-        if _healthy(existing) and existing.get("optimized"):
+        existing = fetch_existing_mirror_state(db, unit_id)
+        if _healthy(existing):
             set_visibility(db, source_id, "Listed")
             return {"unit": unit_id, "photos": existing["photo_count"], "status": "Listed", "reused": True}
     mirrored = 0
@@ -388,8 +376,14 @@ def mirror_unit(db: Supabase, item: dict, *, reuse_complete: bool = False) -> di
     return {"unit": unit_id, "photos": mirrored, "status": "Listed"}
 
 
-def run_mirror(cfg: Config, snapshot: dict, *, reuse_complete: bool = False) -> tuple[dict, bool]:
-    """Ingest + mirror satu snapshot. Return (summary, ok)."""
+def run_mirror(cfg: Config, snapshot: dict, *, reuse_complete: bool = False,
+               media_changed_ids: set[str] | None = None) -> tuple[dict, bool]:
+    """Ingest + mirror satu snapshot. Return (summary, ok).
+
+    ``media_changed_ids``: ID produk yang fotonya berubah (atau produk baru). Bila diisi,
+    hanya produk itu yang fotonya diunggah ulang; produk lain memakai set foto yang sudah
+    ada selama masih sehat. Bila None, ``reuse_complete`` berlaku untuk semua produk.
+    """
     ingest_payload, media_items = normalize_snapshot(snapshot)
     db = Supabase(cfg)
     known_source_ids = fetch_known_source_ids(db, cfg.source_code)
@@ -406,8 +400,10 @@ def run_mirror(cfg: Config, snapshot: dict, *, reuse_complete: bool = False) -> 
 
     results = []
     for item in media_items:
+        reuse = (reuse_complete if media_changed_ids is None
+                 else str(item["source_product_id"]) not in media_changed_ids)
         try:
-            results.append(mirror_unit(db, item, reuse_complete=reuse_complete))
+            results.append(mirror_unit(db, item, reuse_complete=reuse))
         except Exception as error:  # noqa: BLE001 — fail-closed per produk
             unit_id = f"RS-OPT-{item['source_product_id']}"
             existing = fetch_existing_mirror_state(db, unit_id)

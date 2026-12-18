@@ -9,24 +9,25 @@ Tulis to-the-point. Entri terbaru di paling atas.
 
 ## Worker: Foto Dikecilkan ke WebP Sebelum Upload — 18 Desember 2026
 
-Lanjutan perbaikan 15 Desember (di bawah): karena foto kini dimuat langsung dari Supabase, worker mengecilkan foto supaya katalog ringan di HP dan egress Supabase hemat.
+Lanjutan perbaikan 15 Desember (di bawah): karena foto kini dimuat langsung dari Supabase, worker mengecilkan foto supaya katalog ringan di HP dan egress Supabase hemat. **Keputusan Owner: foto lama dibiarkan** (tidak diunggah ulang). Hanya produk baru atau produk yang fotonya diganti di WA yang diunggah, dan itulah yang menjadi WebP.
 
-**Dibangun** (`worker/optimus_worker/mirror.py`)
+**Dibangun** (`worker/optimus_worker/mirror.py`, `sync.py`)
 - `optimize_photo()`: foto WA divalidasi seperti sebelumnya, lalu diterapkan orientasi EXIF, metadata dibuang (profil warna ICC dipertahankan), latar transparan diisi putih, sisi terpanjang dibatasi 1280 px tanpa memperbesar foto kecil, simpan WebP q75. Hasilnya deterministik sehingga nama file `<pos>-<sha256>.webp` stabil antar sync.
-- Unggah ulang otomatis: `fetch_existing_mirror_state()` kini melaporkan `optimized` (foto posisi 1..jumlah foto WA saat ini sudah WebP). Set JPEG lama tidak dipakai ulang, jadi sync pertama setelah update mengunggah ulang semua foto sekali. Bila unggah ulang gagal, foto lama tetap tampil (perilaku fail-closed lama tidak berubah).
-- `python -m optimus_worker check` menampilkan `Kompres foto : OK` / `GAGAL`.
-- README worker: catatan sync pertama setelah update lebih lama.
+- Deteksi perubahan foto **per produk** (`sync.py`): sidik jari `image_hashes` tiap produk (urutan ikut) disimpan di `state.json` (`media_by_product`). `run_mirror(media_changed_ids=…)` hanya mengunggah produk baru atau yang sidik jarinya berubah; produk lain memakai set foto yang sudah ada selama masih sehat. Sebelumnya satu foto berubah di WA membuat **semua** foto (±250) diunduh dan diunggah ulang (contoh 14 Des 2026: 244 foto / 61 unit).
+- Sync pertama setelah update: `state.json` lama belum punya peta itu, jadi pembanding diambil dari `field_digest` baris terakhir `optimus_history.jsonl` (worker lama sudah mencatat `image_hashes` per produk). Tanpa pembanding sama sekali, tidak ada yang dianggap berubah: foto yang sudah tampil dibiarkan, produk tanpa set foto sehat tetap diunggah.
+- Produk yang gagal diunggah (Delisted, atau tetap Listed dengan foto lama + warning) tidak dicatat sidik jarinya, jadi dicoba lagi di sync berikutnya. Ini menutup celah lama: foto baru yang gagal sekali tidak pernah dicoba lagi.
+- `python -m optimus_worker check` menampilkan `Kompres foto : OK` / `GAGAL`. Ringkasan sync memuat `media_changed_products`.
 
 **Hasil ukur** (7 foto produksi, termasuk 3 terbesar): 2.459 KB → 663 KB (27%). Foto WA 1200×1600 menjadi 960×1280. Perbandingan crop 100% keyboard ThinkPad nyaris identik.
 
 **Verifikasi**
-- `cd worker && python -m unittest discover -s tests`: 21/21 lulus (8 test baru; 7 di antaranya gagal terhadap kode lama).
+- `cd worker && python -m unittest discover -s tests`: 29/29 lulus. Termasuk `run_once` ujung ke ujung (browser/katalog/mirror palsu): jejak worker lama (riwayat) → hanya produk berubah/baru; run kedua hanya mengulang produk yang tadi gagal; run ketiga tanpa unggahan. Tes "set JPEG lama dibiarkan" dan "keputusan reuse per produk" gagal terhadap commit sebelumnya.
 - DB produksi (baca-saja): path `RS-OPT-…/<set>/1-<sha256>.webp` + `image/webp` lolos `assert_unit_photo_object`, URL publik lolos `unit_photo_public_url`. Bucket mengizinkan `image/webp`, batas 5 MB. Tidak ada migration.
 - Belum diuji end-to-end ke Storage dari sesi agent (butuh secret key yang hanya ada di `.env` worker).
 
-**Yang perlu Owner lakukan**: update folder `worker` di komputer toko (README § Update worker yang sudah terpasang), jalankan `3-TES-SYNC.bat`. Sync pertama mengunggah ulang ~250 foto, jadi butuh beberapa menit. Setelah itu cek katalog dan ukuran foto (DevTools atau `unit_photos.content_type = 'image/webp'`).
+**Yang perlu Owner lakukan**: update folder `worker` di komputer toko (README § Update worker yang sudah terpasang), jalankan `3-TES-SYNC.bat`. Tidak ada unggah ulang massal; sync berjalan secepat biasa. Foto WebP pertama muncul saat ada produk baru atau foto produk diganti di WA (cek `unit_photos.content_type = 'image/webp'`).
 
-**Belum dikerjakan**: upload manual dari dashboard (unit Stok) belum dikompres; saat ini belum ada foto non-Reseller. File JPEG lama tertinggal di bucket (sekitar 100 MB, di bawah kuota 1 GB, tidak memakan egress), bisa dibersihkan nanti.
+**Belum dikerjakan**: upload manual dari dashboard (unit Stok) belum dikompres; saat ini belum ada foto non-Reseller. Foto lama tetap JPEG (±299 KB rata-rata) sampai produknya ganti foto. Menghapus `state.json` tidak mengonversinya (set lama yang sehat tetap dipakai); konversi massal butuh perubahan kode kecil (paksa `media_changed_ids` = semua produk satu kali) dan keputusan Owner. Saat foto sebuah produk diganti, file lamanya tertinggal di bucket seperti sebelumnya (tidak memakan egress).
 
 ---
 
