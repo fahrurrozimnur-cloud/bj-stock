@@ -280,16 +280,18 @@ def optimize_photo(body: bytes) -> bytes:
     return output.getvalue()
 
 
-def ensure_photo_set(db: Supabase, unit_id: str) -> str:
+def ensure_photo_set(db: Supabase, unit_id: str) -> tuple[str, bool]:
+    """Set tujuan upload (set terpilih bila ada). Return (id_set, sudah_terpilih)."""
     sets = db.get(
         "/rest/v1/unit_photo_sets?select=id_set,is_selected,deletion_pending"
         "&order=is_selected.desc,display_ordinal.asc"
         f"&id_unit=eq.{urllib.parse.quote(unit_id)}"
     )
     if not sets:
-        return db.rpc("create_unit_photo_set", {"p_id_unit": unit_id})["id_set"]
+        created = db.rpc("create_unit_photo_set", {"p_id_unit": unit_id})
+        return created["id_set"], bool(created.get("is_selected"))
     usable = next((row for row in sets if not row.get("deletion_pending")), sets[0])
-    return usable["id_set"]
+    return usable["id_set"], bool(usable.get("is_selected"))
 
 
 def _set_photo_count(db: Supabase, id_set: str) -> int:
@@ -343,7 +345,7 @@ def mirror_unit(db: Supabase, item: dict, *, reuse_complete: bool = False) -> di
             set_visibility(db, source_id, "Listed")
             return {"unit": unit_id, "photos": existing["photo_count"], "status": "Listed", "reused": True}
     mirrored = 0
-    id_set = ensure_photo_set(db, unit_id)
+    id_set, already_selected = ensure_photo_set(db, unit_id)
     # Jangan kosongkan set: commit_reseller_photo meng-upsert per posisi.
     for url in item.get("image_urls") or []:
         if mirrored >= MAX_PHOTOS:
@@ -370,7 +372,9 @@ def mirror_unit(db: Supabase, item: dict, *, reuse_complete: bool = False) -> di
         mirrored += 1
     if mirrored < MIN_VALID_PHOTOS:
         raise RuntimeError(f"only {mirrored} valid photos for {unit_id}")
-    if mirrored == MAX_PHOTOS:
+    if mirrored == MAX_PHOTOS or not already_selected:
+        # Set 1-3 foto juga dipilih: tanpa set terpilih foto tidak tampil di katalog
+        # (MIN_VALID_PHOTOS = 1) dan unit diunggah ulang setiap sync.
         select_photo_set(db, unit_id, id_set)
     set_visibility(db, source_id, "Listed")
     return {"unit": unit_id, "photos": mirrored, "status": "Listed"}

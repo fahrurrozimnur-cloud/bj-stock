@@ -243,15 +243,19 @@ class OptimizePhotoTest(unittest.TestCase):
 class FakeSupabase:
     """Pengganti klien Supabase untuk mirror_unit: satu unit, satu set foto terpilih."""
 
-    def __init__(self, photos: list[dict]):
+    def __init__(self, photos: list[dict], *, selected: bool = True):
         self.id_set = "11111111-2222-3333-4444-555555555555"
+        self.selected = selected
         self.photos = {photo["position"]: dict(photo) for photo in photos}
         self.uploads: list[tuple[str, bytes, str]] = []
         self.rpcs: list[tuple[str, dict]] = []
+        self.patches: list[tuple[str, dict]] = []
 
     def get(self, path: str, timeout: float = 30):
         if path.startswith("/rest/v1/unit_photo_sets"):
-            return [{"id_set": self.id_set, "is_selected": True, "deletion_pending": False}]
+            if "is_selected=eq.true" in path and not self.selected:
+                return []
+            return [{"id_set": self.id_set, "is_selected": self.selected, "deletion_pending": False}]
         if path.startswith("/rest/v1/unit_photos"):
             return [dict(photo) for _, photo in sorted(self.photos.items())]
         raise AssertionError(f"GET tak terduga: {path}")
@@ -264,6 +268,10 @@ class FakeSupabase:
         return {"ok": True}
 
     def patch(self, path: str, payload: dict) -> None:
+        if path == f"/rest/v1/unit_photo_sets?id_set=eq.{self.id_set}" and payload.get("is_selected") is True:
+            self.patches.append((path, payload))
+            self.selected = True
+            return
         raise AssertionError(f"PATCH tak terduga: {path}")
 
     def upload(self, path: str, body: bytes, content_type: str) -> str:
@@ -274,14 +282,31 @@ class FakeSupabase:
 class MirrorUnitPhotoTest(unittest.TestCase):
     ITEM = {"source_product_id": "123", "image_urls": ["https://wa/1", "https://wa/2"]}
 
-    def _run(self, db: FakeSupabase, *, reuse_complete: bool) -> dict:
+    def _run(self, db: FakeSupabase, *, reuse_complete: bool, item: dict | None = None) -> dict:
         from unittest import mock
 
         from optimus_worker import mirror
 
         original = make_photo(1200, 1600, quality=95)
         with mock.patch.object(mirror, "fetch_image", return_value=(original, "image/jpeg")):
-            return mirror.mirror_unit(db, dict(self.ITEM), reuse_complete=reuse_complete)
+            return mirror.mirror_unit(db, dict(item or self.ITEM), reuse_complete=reuse_complete)
+
+    def test_single_photo_set_is_selected_then_reused(self):
+        item = {"source_product_id": "123", "image_urls": ["https://wa/1"]}
+        db = FakeSupabase([], selected=False)
+        first = self._run(db, reuse_complete=False, item=item)
+        self.assertEqual(first["photos"], 1)
+        self.assertEqual(len(db.patches), 1, "set 1 foto harus dipilih agar fotonya tampil di katalog")
+        self.assertTrue(db.selected)
+        second = self._run(db, reuse_complete=True, item=item)
+        self.assertTrue(second.get("reused"), "setelah terpilih, sync berikutnya tidak mengunggah ulang")
+        self.assertEqual(len(db.uploads), 1)
+
+    def test_already_selected_partial_set_is_not_reselected(self):
+        db = FakeSupabase([])
+        self._run(db, reuse_complete=False)
+        self.assertEqual(db.patches, [])
+        self.assertNotIn("select_unit_photo_set", [name for name, _ in db.rpcs])
 
     def test_uploads_optimized_webp_with_canonical_path(self):
         import hashlib

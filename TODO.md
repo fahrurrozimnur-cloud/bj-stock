@@ -735,7 +735,9 @@ Tanpa migration ini, cancel service tetap berjalan (biaya di-0-kan, parts dikemb
 - [x] `check` menampilkan status kompres foto (dukungan WebP Pillow).
 - [x] Test worker 29/29 lulus, termasuk `run_once` ujung ke ujung (worker lama → baru). Validasi path & URL WebP lolos `assert_unit_photo_object`/`unit_photo_public_url` di DB produksi (baca-saja). Tanpa migration.
 - [x] `0-BERSIHKAN-WORKER-LAMA.bat` (`windows/bersihkan-lama.ps1`) untuk setup ulang: matikan tugas otomatis + proses worker, tampilkan folder yang selama ini jalan, salin `.env`, hapus folder lama dengan konfirmasi Y/N. Diuji dengan pwsh 7 (cmdlet Windows di-stub): 4 skenario.
-- [ ] 👤 Owner: setup ulang worker di komputer toko (README § Setup ulang), jalankan `3-TES-SYNC.bat`, cek katalog.
+- [x] 👤 Owner: setup ulang worker di komputer toko (18 Des 2026). Terverifikasi: sync otomatis 15 menit, foto baru WebP ±61 KB, produk lain tidak diunggah ulang, Optimus & Vision 63 unit.
+- [x] Bug lama produk berfoto 1–3: set foto tidak pernah dipilih (hanya bila 4 foto) → tampil tanpa foto + diunggah ulang tiap sync. Data produksi 1 unit diperbaiki (izin Owner), `mirror_unit` kini memilih set yang belum terpilih. Test 31/31.
+- [ ] 👤 Owner: pasang zip worker terbaru sekali lagi (perbaikan produk berfoto 1–3).
 - [ ] Opsional: upload manual dashboard (unit Stok) belum dikompres; saat ini 0 foto non-Reseller.
 
 ## Catatan Keputusan Teknis
