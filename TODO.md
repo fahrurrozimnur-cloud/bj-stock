@@ -734,7 +734,8 @@ Tanpa migration ini, cancel service tetap berjalan (biaya di-0-kan, parts dikemb
 - [x] Foto lama dibiarkan (keputusan Owner 18 Des 2026): tidak ada unggah ulang massal. Deteksi perubahan foto per produk (`media_by_product` di `state.json`, pembanding sync pertama dari `field_digest` riwayat) → hanya produk baru/berubah yang diunggah. Produk gagal tidak dicatat sehingga dicoba lagi.
 - [x] `check` menampilkan status kompres foto (dukungan WebP Pillow).
 - [x] Test worker 29/29 lulus, termasuk `run_once` ujung ke ujung (worker lama → baru). Validasi path & URL WebP lolos `assert_unit_photo_object`/`unit_photo_public_url` di DB produksi (baca-saja). Tanpa migration.
-- [ ] 👤 Owner: update folder `worker` di komputer toko (README § Update worker), jalankan `3-TES-SYNC.bat`, cek katalog.
+- [x] `0-BERSIHKAN-WORKER-LAMA.bat` (`windows/bersihkan-lama.ps1`) untuk setup ulang: matikan tugas otomatis + proses worker, tampilkan folder yang selama ini jalan, salin `.env`, hapus folder lama dengan konfirmasi Y/N. Diuji dengan pwsh 7 (cmdlet Windows di-stub): 4 skenario.
+- [ ] 👤 Owner: setup ulang worker di komputer toko (README § Setup ulang), jalankan `3-TES-SYNC.bat`, cek katalog.
 - [ ] Opsional: upload manual dashboard (unit Stok) belum dikompres; saat ini 0 foto non-Reseller.
 
 ## Catatan Keputusan Teknis

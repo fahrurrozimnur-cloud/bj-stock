@@ -30,6 +30,7 @@ Buka folder `worker` di File Explorer, lalu klik dua kali file-file ini **beruru
 
 | File | Fungsi |
 |---|---|
+| `0-BERSIHKAN-WORKER-LAMA.bat` | Hanya untuk setup ulang: mematikan dan menghapus worker lama (lihat § Setup ulang). Pemasangan pertama tidak perlu. |
 | `1-INSTALL.bat` | Memasang Python (otomatis bila belum ada) dan kebutuhan worker. Notepad akan terbuka: isi `SUPABASE_SECRET_KEY=` dengan secret key Supabase, lalu **Save** dan tutup. |
 | `2-LOGIN-WHATSAPP.bat` | Membuka WhatsApp Web di jendela browser khusus. Di HP: **WhatsApp → Perangkat tertaut → Tautkan perangkat**, lalu scan QR. Cukup sekali. |
 | `3-TES-SYNC.bat` | Menjalankan satu kali sync. Sync pertama bisa beberapa menit karena meng-upload semua foto. Setelah selesai, cek katalog di website. |
@@ -49,6 +50,25 @@ Penting:
 - Katalog digabung dalam **satu** sync. Bila salah satu nomor gagal terbaca, sync itu dibatalkan
   seluruhnya (website tidak berubah) supaya produk nomor lain tidak ikut hilang.
 - Laptop yang sama dipasang di dua nomor akan tampil dua kali di website (ID produk WA berbeda).
+
+### Setup ulang (di komputer ada beberapa folder worker)
+
+Pakai cara ini kalau tidak yakin folder worker mana yang sedang jalan.
+
+1. Ekstrak `optimus-worker.zip` ke `C:\` sehingga menjadi `C:\optimus-worker`.
+   Sebelum ekstrak: klik kanan zip → Properties → centang **Unblock** → OK, supaya Windows
+   tidak bertanya setiap kali file `.bat` dibuka.
+2. Di `C:\optimus-worker`, jalankan `0-BERSIHKAN-WORKER-LAMA.bat`. Skrip ini:
+   - mematikan worker otomatis dan semua proses worker yang masih jalan, lalu menampilkan
+     folder mana yang selama ini jalan,
+   - mencari folder worker lama dan menyalin `.env` (secret key) ke folder baru,
+   - menanyakan **Y/N** untuk tiap folder lama sebelum menghapusnya.
+
+   Login WhatsApp dan riwayat sync (di `%LOCALAPPDATA%\OptimusWorker`) tidak disentuh, jadi
+   biasanya tidak perlu scan QR lagi.
+3. Jalankan `1-INSTALL.bat`, lalu `3-TES-SYNC.bat`. Jika baris `WhatsApp Web` menyebut belum
+   login, jalankan `2-LOGIN-WHATSAPP.bat` dan scan QR, lalu ulangi `3-TES-SYNC.bat`.
+4. Jalankan `4-AKTIFKAN-OTOMATIS.bat`.
 
 ### Update worker yang sudah terpasang
 
